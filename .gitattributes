@@ -1,0 +1,2 @@
+# Preserve exact bytes for release assets, pinned source files and vendored material.
+* -text

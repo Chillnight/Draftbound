@@ -1,0 +1,1228 @@
+{
+ "formatVersion": 1,
+ "created": "2026-11-24",
+ "purpose": "Schwache Maskulina (n-Deklination) für OG-DE-KONGRUENZ-0005 und die Leser der Tabelle im Kern (KONGRUENZ-0001, -0006, Vorschläge der Kasusregeln, Konsistenzprüfung). Je Eintrag: Lemma, schwache Singularform, Pluralform nur wo sie abweicht, Merkmal „starke Singularform belegt“ (Variante: kein Befund hinter einem Dativ- oder Akkusativbegleiter), Quelle, Datum.",
+ "rule": "Ein Eintrag hat beide Beugungen, wenn die Deklinationstabelle des Lemmas auf duden.de oder die Klasse in grammis /fragen/28 die starke Singularform führt (Freigabe des Leitfadens F5c, Antwort 1). Gelesen von Hand, nur die Kandidaten der Stufe A, nur Formen übernommen. Die übrigen Einträge stammen aus dem Bestand RK-G1-020 und sind nicht einzeln gelesen. Datum: Tag der Lesung, bei Bestandseinträgen der Tag der Übernahme in diese Datei.",
+ "removed": [
+  {
+   "lemma": "Dämon",
+   "reason": "beugt stark, kein schwaches Maskulinum",
+   "source": "duden.de/deklination/substantive/Daemon (stark: den Dämon, dem Dämon, des Dämons; Plural die Dämonen); grammis /fragen/28: Dämon beugt standardsprachlich stark",
+   "date": "2026-11-24"
+  }
+ ],
+ "entries": [
+  {
+   "lemma": "Abonnent",
+   "weak": "Abonnenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Absolvent",
+   "weak": "Absolventen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Adressat",
+   "weak": "Adressaten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Advokat",
+   "weak": "Advokaten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Affe",
+   "weak": "Affen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Agent",
+   "weak": "Agenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Ahne",
+   "weak": "Ahnen",
+   "strongSingular": false,
+   "source": "duden.de/rechtschreibung/Ahne_Stammvater_Vorfahr (Grammatik: Genitiv des Ahnen, Plural die Ahnen); die grammis-Klasse nennt das Lemma Ahn, nicht Ahne",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Aktivist",
+   "weak": "Aktivisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Anarchist",
+   "weak": "Anarchisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Antagonist",
+   "weak": "Antagonisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Architekt",
+   "weak": "Architekten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Aristokrat",
+   "weak": "Aristokraten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Assistent",
+   "weak": "Assistenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Astronaut",
+   "weak": "Astronauten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Astronom",
+   "weak": "Astronomen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Atheist",
+   "weak": "Atheisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Athlet",
+   "weak": "Athleten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Automat",
+   "weak": "Automaten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Bandit",
+   "weak": "Banditen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Bauer",
+   "weak": "Bauern",
+   "strongSingular": true,
+   "source": "duden.de/deklination/substantive/Bauer_Landwirt (zwei Singularreihen: den Bauer, dem Bauer, des Bauers; den Bauern, dem Bauern, des Bauern); grammis.ids-mannheim.de/fragen/28 (nach Duden-Grammatik 2006, S. 228 ff.: Klasse mit starker und schwacher Beugung)",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Bayer",
+   "weak": "Bayern",
+   "strongSingular": false,
+   "source": "duden.de/deklination/substantive/Bayer (nur den Bayern, dem Bayern, des Bayern)",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Biograf",
+   "weak": "Biografen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Biologe",
+   "weak": "Biologen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Bote",
+   "weak": "Boten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Brite",
+   "weak": "Briten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Bube",
+   "weak": "Buben",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Buddhist",
+   "weak": "Buddhisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Bursche",
+   "weak": "Burschen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Bär",
+   "weak": "Bären",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Bürokrat",
+   "weak": "Bürokraten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Chinese",
+   "weak": "Chinesen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Chirurg",
+   "weak": "Chirurgen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Christ",
+   "weak": "Christen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Dadaist",
+   "weak": "Dadaisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Demagoge",
+   "weak": "Demagogen",
+   "strongSingular": false,
+   "source": "duden.de/deklination/substantive/Demagoge (nur den Demagogen, dem Demagogen, des Demagogen)",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Demokrat",
+   "weak": "Demokraten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Demonstrant",
+   "weak": "Demonstranten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Despot",
+   "weak": "Despoten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Diamant",
+   "weak": "Diamanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Diplomat",
+   "weak": "Diplomaten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Dirigent",
+   "weak": "Dirigenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Dissident",
+   "weak": "Dissidenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Doktorand",
+   "weak": "Doktoranden",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Dozent",
+   "weak": "Dozenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Egoist",
+   "weak": "Egoisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Elefant",
+   "weak": "Elefanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Experte",
+   "weak": "Experten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Expressionist",
+   "weak": "Expressionisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Fabrikant",
+   "weak": "Fabrikanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Faschist",
+   "weak": "Faschisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Feminist",
+   "weak": "Feministen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Fotograf",
+   "weak": "Fotografen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Franke",
+   "weak": "Franken",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Franzose",
+   "weak": "Franzosen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Friese",
+   "weak": "Friesen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Fürst",
+   "weak": "Fürsten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Gatte",
+   "weak": "Gatten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Gehilfe",
+   "weak": "Gehilfen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Geograf",
+   "weak": "Geografen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Geologe",
+   "weak": "Geologen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Geselle",
+   "weak": "Gesellen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Gigant",
+   "weak": "Giganten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Graf",
+   "weak": "Grafen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Grieche",
+   "weak": "Griechen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Gymnasiast",
+   "weak": "Gymnasiasten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Hase",
+   "weak": "Hasen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Heide",
+   "weak": "Heiden",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Held",
+   "weak": "Helden",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Herr",
+   "weak": "Herrn",
+   "plural": "Herren",
+   "strongSingular": false,
+   "source": "duden.de/rechtschreibung/Herr (Grammatik: Genitiv des Herrn, seltener Herren; Plural die Herren, seltener Herrn)",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Hirte",
+   "weak": "Hirten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Humanist",
+   "weak": "Humanisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Idealist",
+   "weak": "Idealisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Impressionist",
+   "weak": "Impressionisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Ire",
+   "weak": "Iren",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Journalist",
+   "weak": "Journalisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Jude",
+   "weak": "Juden",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Junge",
+   "weak": "Jungen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Jurist",
+   "weak": "Juristen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kamerad",
+   "weak": "Kameraden",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kandidat",
+   "weak": "Kandidaten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kapitalist",
+   "weak": "Kapitalisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Katholik",
+   "weak": "Katholiken",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Knabe",
+   "weak": "Knaben",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kollege",
+   "weak": "Kollegen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Komet",
+   "weak": "Kometen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kommandant",
+   "weak": "Kommandanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kommunist",
+   "weak": "Kommunisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Komponist",
+   "weak": "Komponisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Konkurrent",
+   "weak": "Konkurrenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Konsument",
+   "weak": "Konsumenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kosak",
+   "weak": "Kosaken",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kroate",
+   "weak": "Kroaten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kubist",
+   "weak": "Kubisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Kunde",
+   "weak": "Kunden",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Laie",
+   "weak": "Laien",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Leopard",
+   "weak": "Leoparden",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Lette",
+   "weak": "Letten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Lieferant",
+   "weak": "Lieferanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Löwe",
+   "weak": "Löwen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Magnet",
+   "weak": "Magneten",
+   "strongSingular": true,
+   "source": "duden.de/deklination/substantive/Magnet (den Magnet, Magneten; dem Magnet, Magneten; des Magneten, Magnetes, Magnets; Plural Magnete, Magneten)",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Mandant",
+   "weak": "Mandanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Marxist",
+   "weak": "Marxisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Materialist",
+   "weak": "Materialisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Matrose",
+   "weak": "Matrosen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Mensch",
+   "weak": "Menschen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Monarch",
+   "weak": "Monarchen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Mongole",
+   "weak": "Mongolen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Musikant",
+   "weak": "Musikanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Nachbar",
+   "weak": "Nachbarn",
+   "strongSingular": true,
+   "source": "duden.de/deklination/substantive/Nachbar (zwei Singularreihen: den Nachbar, dem Nachbar, des Nachbars; den Nachbarn, dem Nachbarn, des Nachbarn); grammis.ids-mannheim.de/fragen/28 (nach Duden-Grammatik 2006, S. 228 ff.: Klasse mit starker und schwacher Beugung)",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Nachfahre",
+   "weak": "Nachfahren",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Nachkomme",
+   "weak": "Nachkommen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Narr",
+   "weak": "Narren",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Nationalist",
+   "weak": "Nationalisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Neffe",
+   "weak": "Neffen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Ochse",
+   "weak": "Ochsen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Optimist",
+   "weak": "Optimisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Pate",
+   "weak": "Paten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Pathologe",
+   "weak": "Pathologen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Patient",
+   "weak": "Patienten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Pazifist",
+   "weak": "Pazifisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Pedant",
+   "weak": "Pedanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Pessimist",
+   "weak": "Pessimisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Philologe",
+   "weak": "Philologen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Philosoph",
+   "weak": "Philosophen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Pianist",
+   "weak": "Pianisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Pilot",
+   "weak": "Piloten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Pirat",
+   "weak": "Piraten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Poet",
+   "weak": "Poeten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Pole",
+   "weak": "Polen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Polizist",
+   "weak": "Polizisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Praktikant",
+   "weak": "Praktikanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Prinz",
+   "weak": "Prinzen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Prophet",
+   "weak": "Propheten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Protagonist",
+   "weak": "Protagonisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Protestant",
+   "weak": "Protestanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Präsident",
+   "weak": "Präsidenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Psychologe",
+   "weak": "Psychologen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Rabe",
+   "weak": "Raben",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Realist",
+   "weak": "Realisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Referent",
+   "weak": "Referenten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Riese",
+   "weak": "Riesen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Rivale",
+   "weak": "Rivalen",
+   "strongSingular": false,
+   "source": "duden.de/deklination/substantive/Rivale (nur den Rivalen, dem Rivalen, des Rivalen)",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Russe",
+   "weak": "Russen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Sachse",
+   "weak": "Sachsen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Schotte",
+   "weak": "Schotten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Schurke",
+   "weak": "Schurken",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Schwabe",
+   "weak": "Schwaben",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Serbe",
+   "weak": "Serben",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Slowene",
+   "weak": "Slowenen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Soldat",
+   "weak": "Soldaten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Solist",
+   "weak": "Solisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Sozialist",
+   "weak": "Sozialisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Soziologe",
+   "weak": "Soziologen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Spatz",
+   "weak": "Spatzen",
+   "strongSingular": true,
+   "source": "duden.de/deklination/substantive/Spatz (den Spatz, Spatzen; dem Spatz, Spatzen; des Spatzen, Spatzes)",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Spekulant",
+   "weak": "Spekulanten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Spezialist",
+   "weak": "Spezialisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Stalinist",
+   "weak": "Stalinisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Stenograf",
+   "weak": "Stenografen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Stratege",
+   "weak": "Strategen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Student",
+   "weak": "Studenten",
+   "strongSingular": false,
+   "source": "duden.de/deklination/substantive/Student (nur den Studenten, dem Studenten, des Studenten)",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Telegraf",
+   "weak": "Telegrafen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Terrorist",
+   "weak": "Terroristen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Theologe",
+   "weak": "Theologen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Tourist",
+   "weak": "Touristen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Tscheche",
+   "weak": "Tschechen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Tyrann",
+   "weak": "Tyrannen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Türke",
+   "weak": "Türken",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Ungar",
+   "weak": "Ungarn",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Vorfahre",
+   "weak": "Vorfahren",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Zeuge",
+   "weak": "Zeugen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Zionist",
+   "weak": "Zionisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Zivilist",
+   "weak": "Zivilisten",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  },
+  {
+   "lemma": "Ökonom",
+   "weak": "Ökonomen",
+   "strongSingular": false,
+   "source": "Bestand RK-G1-020, nicht einzeln gelesen",
+   "date": "2026-11-24"
+  }
+ ]
+}

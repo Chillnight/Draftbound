@@ -1,0 +1,1353 @@
+{
+  "schemaVersion": 1,
+  "batchId": "enrichment-spelling-policy-20261006-v1",
+  "name": "Candidate-driven spelling-status proposals; current errors kept distinct from former standard forms",
+  "generatedAt": "2026-10-06T21:09:34.863Z",
+  "model": "gpt-6-luna (max reasoning effort)",
+  "provenanceKind": "AI_CANDIDATE",
+  "lexicalApproval": false,
+  "runtimeEligible": false,
+  "databaseImported": false,
+  "policy": {
+    "currentError": "A current-standard known-misspelling proposal stays in review until a source supports the exact form-to-target relation and excludes valid alternatives. Hunspell rejection, source absence, or edit distance is insufficient.",
+    "formerStandard": "Former-standard spellings are historically valid and receive contextual warning proposals; never classify them as random typos or global forbidden strings.",
+    "definitionsCopied": false,
+    "examplesCopied": false
+  },
+  "candidateCount": 10,
+  "counts": {
+    "knownMisspellingProposals": 6,
+    "formerStandardProposals": 4,
+    "verified": 0,
+    "confidenceC": 10
+  },
+  "inspectedExistingRuntimeFile": "lexicon/rejected/common-misspellings.json",
+  "excludedExistingPairs": [
+    "warscheinlich → wahrscheinlich",
+    "Rhytmus → Rhythmus",
+    "Standart → Standard",
+    "Huas → Haus",
+    "Pakett → Paket",
+    "Algoritmus → Algorithmus",
+    "Orkss → Orks",
+    "laufenn → laufen"
+  ],
+  "excludedPairsNote": "Existing pairs were not copied into this new candidate set. Standart remains excluded pending homograph/context review. Existing QA typo fixtures are triggers only, not evidence.",
+  "existingHistoricalRuleNote": "daß → dass is already handled by a separate contextual rule in the current runtime policy; it is not duplicated here.",
+  "proposals": [
+    {
+      "surface": "nähmlich",
+      "target": "nämlich",
+      "kind": "KNOWN_MISSPELLING",
+      "runtimePolicy": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "group": "current-standard-errors",
+      "reason": "Common vowel/umlaut confusion; existing QA corpus contains the exact form, but that fixture is not evidence.",
+      "id": "enrichment-spelling-policy-20261006-v1:01",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:01:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+          "subjectKey": "nähmlich",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich"
+          ],
+          "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "KNOWN_MISSPELLING",
+        "targets": [
+          "nämlich"
+        ],
+        "runtimePolicy": "review",
+        "regions": [
+          "DE",
+          "AT",
+          "CH"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+      }
+    },
+    {
+      "surface": "seperat",
+      "target": "separat",
+      "kind": "KNOWN_MISSPELLING",
+      "runtimePolicy": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "group": "current-standard-errors",
+      "reason": "Common vowel substitution; existing QA corpus contains the exact form, but that fixture is not evidence.",
+      "id": "enrichment-spelling-policy-20261006-v1:02",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:02:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+          "subjectKey": "seperat",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat"
+          ],
+          "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "KNOWN_MISSPELLING",
+        "targets": [
+          "separat"
+        ],
+        "runtimePolicy": "review",
+        "regions": [
+          "DE",
+          "AT",
+          "CH"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+      }
+    },
+    {
+      "surface": "Maschiene",
+      "target": "Maschine",
+      "kind": "KNOWN_MISSPELLING",
+      "runtimePolicy": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "group": "current-standard-errors",
+      "reason": "Common vowel-sequence confusion in the noun; exact source must exclude a valid alternate or name use.",
+      "id": "enrichment-spelling-policy-20261006-v1:03",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:03:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+          "subjectKey": "Maschiene",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene"
+          ],
+          "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "KNOWN_MISSPELLING",
+        "targets": [
+          "Maschine"
+        ],
+        "runtimePolicy": "review",
+        "regions": [
+          "DE",
+          "AT",
+          "CH"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+      }
+    },
+    {
+      "surface": "Terasse",
+      "target": "Terrasse",
+      "kind": "KNOWN_MISSPELLING",
+      "runtimePolicy": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "group": "current-standard-errors",
+      "reason": "Duden marks the exact noun spelling Terasse as false and gives Terrasse as the current form.",
+      "id": "enrichment-spelling-policy-20261006-v1:04",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:04:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+          "subjectKey": "Terasse",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse"
+          ],
+          "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "KNOWN_MISSPELLING",
+        "targets": [
+          "Terrasse"
+        ],
+        "runtimePolicy": "review",
+        "regions": [
+          "DE",
+          "AT",
+          "CH"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+      }
+    },
+    {
+      "surface": "Intresse",
+      "target": "Interesse",
+      "kind": "KNOWN_MISSPELLING",
+      "runtimePolicy": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "group": "current-standard-errors",
+      "reason": "An official Duden spelling table lists Intresse as a false spelling of Interesse.",
+      "id": "enrichment-spelling-policy-20261006-v1:05",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:05:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+          "subjectKey": "Intresse",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse"
+          ],
+          "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "KNOWN_MISSPELLING",
+        "targets": [
+          "Interesse"
+        ],
+        "runtimePolicy": "review",
+        "regions": [
+          "DE",
+          "AT",
+          "CH"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+      }
+    },
+    {
+      "surface": "Reperatur",
+      "target": "Reparatur",
+      "kind": "KNOWN_MISSPELLING",
+      "runtimePolicy": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "group": "current-standard-errors",
+      "reason": "Common vowel-order confusion hypothesis for the noun; exact source must support the error-target pair.",
+      "id": "enrichment-spelling-policy-20261006-v1:06",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:06:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+          "subjectKey": "Reperatur",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur"
+          ],
+          "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "KNOWN_MISSPELLING",
+        "targets": [
+          "Reparatur"
+        ],
+        "runtimePolicy": "review",
+        "regions": [
+          "DE",
+          "AT",
+          "CH"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Exact source-backed error-target pair; runtime policy remains review-only pending root field and context review. No global forbid is implied."
+      }
+    },
+    {
+      "surface": "Fluß",
+      "target": "Fluss",
+      "kind": "FORMER_STANDARD",
+      "runtimePolicy": "warn",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "group": "former-standard-1996",
+      "reason": "Historical pre-reform spelling proposal; Swiss Standard German uses ss and is deliberately outside this region claim.",
+      "id": "enrichment-spelling-policy-20261006-v1:07",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:07:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+          "subjectKey": "Fluß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß"
+          ],
+          "notes": "Former-standard spelling; proposed contextual warning in DE/AT only. Swiss orthography is outside scope."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "FORMER_STANDARD",
+        "targets": [
+          "Fluss"
+        ],
+        "runtimePolicy": "warn",
+        "regions": [
+          "DE",
+          "AT"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Former-standard spelling; proposed contextual warning in DE/AT only. Swiss orthography is outside scope."
+      }
+    },
+    {
+      "surface": "Schloß",
+      "target": "Schloss",
+      "kind": "FORMER_STANDARD",
+      "runtimePolicy": "warn",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "group": "former-standard-1996",
+      "reason": "Historical pre-reform spelling proposal; Swiss Standard German uses ss and is deliberately outside this region claim.",
+      "id": "enrichment-spelling-policy-20261006-v1:08",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:08:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+          "subjectKey": "Schloß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß"
+          ],
+          "notes": "Former-standard spelling; proposed contextual warning in DE/AT only. Swiss orthography is outside scope."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "FORMER_STANDARD",
+        "targets": [
+          "Schloss"
+        ],
+        "runtimePolicy": "warn",
+        "regions": [
+          "DE",
+          "AT"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Former-standard spelling; proposed contextual warning in DE/AT only. Swiss orthography is outside scope."
+      }
+    },
+    {
+      "surface": "muß",
+      "target": "muss",
+      "kind": "FORMER_STANDARD",
+      "runtimePolicy": "warn",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "group": "former-standard-1996",
+      "reason": "Historical pre-reform spelling proposal; Swiss Standard German uses ss and is deliberately outside this region claim.",
+      "id": "enrichment-spelling-policy-20261006-v1:09",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:09:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+          "subjectKey": "muß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß"
+          ],
+          "notes": "Former-standard spelling; proposed contextual warning in DE/AT only. Swiss orthography is outside scope."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "FORMER_STANDARD",
+        "targets": [
+          "muss"
+        ],
+        "runtimePolicy": "warn",
+        "regions": [
+          "DE",
+          "AT"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Former-standard spelling; proposed contextual warning in DE/AT only. Swiss orthography is outside scope."
+      }
+    },
+    {
+      "surface": "Kuß",
+      "target": "Kuss",
+      "kind": "FORMER_STANDARD",
+      "runtimePolicy": "warn",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "group": "former-standard-1996",
+      "reason": "Historical pre-reform spelling proposal; Swiss Standard German uses ss and is deliberately outside this region claim.",
+      "id": "enrichment-spelling-policy-20261006-v1:10",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "localCoverageRef": null,
+      "localCoverageStatus": null,
+      "existingPolicyMatch": false,
+      "assertions": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:10:assertion-1",
+          "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+          "subjectKey": "Kuß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C",
+          "sourceIds": [],
+          "lookupIds": [
+            "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß"
+          ],
+          "notes": "Former-standard spelling; proposed contextual warning in DE/AT only. Swiss orthography is outside scope."
+        }
+      ],
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "policyProposal": {
+        "status": "FORMER_STANDARD",
+        "targets": [
+          "Kuss"
+        ],
+        "runtimePolicy": "warn",
+        "regions": [
+          "DE",
+          "AT"
+        ],
+        "verificationState": "UNVERIFIED",
+        "confidence": "C",
+        "origin": "AI_CANDIDATE",
+        "notes": "Former-standard spelling; proposed contextual warning in DE/AT only. Swiss orthography is outside scope."
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:01:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "subjectKey": "nähmlich",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Common vowel/umlaut confusion; existing QA corpus contains the exact form, but that fixture is not evidence."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:01:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "subjectKey": "nähmlich",
+      "fieldPath": "standardTarget",
+      "value": "nämlich",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:01:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "subjectKey": "nähmlich",
+      "fieldPath": "runtimePolicy",
+      "value": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Hold for review until authoritative evidence excludes valid current-standard alternatives."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:01:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "subjectKey": "nähmlich",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:02:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "subjectKey": "seperat",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Common vowel substitution; existing QA corpus contains the exact form, but that fixture is not evidence."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:02:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "subjectKey": "seperat",
+      "fieldPath": "standardTarget",
+      "value": "separat",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:02:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "subjectKey": "seperat",
+      "fieldPath": "runtimePolicy",
+      "value": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Hold for review until authoritative evidence excludes valid current-standard alternatives."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:02:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "subjectKey": "seperat",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:03:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "subjectKey": "Maschiene",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Common vowel-sequence confusion in the noun; exact source must exclude a valid alternate or name use."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:03:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "subjectKey": "Maschiene",
+      "fieldPath": "standardTarget",
+      "value": "Maschine",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:03:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "subjectKey": "Maschiene",
+      "fieldPath": "runtimePolicy",
+      "value": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Hold for review until authoritative evidence excludes valid current-standard alternatives."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:03:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "subjectKey": "Maschiene",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:04:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "subjectKey": "wiederspiegeln",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Potential confusion of the lexical prefix wider- with wieder-; the alternative two-word sequence and contexts must remain valid."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:04:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "subjectKey": "wiederspiegeln",
+      "fieldPath": "standardTarget",
+      "value": "widerspiegeln",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:04:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "subjectKey": "wiederspiegeln",
+      "fieldPath": "runtimePolicy",
+      "value": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Hold for review until authoritative evidence excludes valid current-standard alternatives."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:04:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "subjectKey": "wiederspiegeln",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:05:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "subjectKey": "interesant",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Common consonant omission hypothesis; exact source must support the error-target pair."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:05:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "subjectKey": "interesant",
+      "fieldPath": "standardTarget",
+      "value": "interessant",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:05:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "subjectKey": "interesant",
+      "fieldPath": "runtimePolicy",
+      "value": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Hold for review until authoritative evidence excludes valid current-standard alternatives."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:05:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "subjectKey": "interesant",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:06:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "subjectKey": "Reperatur",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Common vowel-order confusion hypothesis for the noun; exact source must support the error-target pair."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:06:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "subjectKey": "Reperatur",
+      "fieldPath": "standardTarget",
+      "value": "Reparatur",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:06:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "subjectKey": "Reperatur",
+      "fieldPath": "runtimePolicy",
+      "value": "review",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Hold for review until authoritative evidence excludes valid current-standard alternatives."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:06:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "subjectKey": "Reperatur",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:07:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "subjectKey": "Fluß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Historical pre-reform spelling proposal; Swiss Standard German uses ss and is deliberately outside this region claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:07:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "subjectKey": "Fluß",
+      "fieldPath": "standardTarget",
+      "value": "Fluss",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:07:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "subjectKey": "Fluß",
+      "fieldPath": "runtimePolicy",
+      "value": "warn",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Warn in current-standard mode while preserving historical quotation and project override paths."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:07:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "subjectKey": "Fluß",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT"
+      ],
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:08:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "subjectKey": "Schloß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Historical pre-reform spelling proposal; Swiss Standard German uses ss and is deliberately outside this region claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:08:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "subjectKey": "Schloß",
+      "fieldPath": "standardTarget",
+      "value": "Schloss",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:08:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "subjectKey": "Schloß",
+      "fieldPath": "runtimePolicy",
+      "value": "warn",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Warn in current-standard mode while preserving historical quotation and project override paths."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:08:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "subjectKey": "Schloß",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT"
+      ],
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:09:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "subjectKey": "muß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Historical pre-reform spelling proposal; Swiss Standard German uses ss and is deliberately outside this region claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:09:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "subjectKey": "muß",
+      "fieldPath": "standardTarget",
+      "value": "muss",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:09:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "subjectKey": "muß",
+      "fieldPath": "runtimePolicy",
+      "value": "warn",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Warn in current-standard mode while preserving historical quotation and project override paths."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:09:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "subjectKey": "muß",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT"
+      ],
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:10:assertion-1",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "subjectKey": "Kuß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Historical pre-reform spelling proposal; Swiss Standard German uses ss and is deliberately outside this region claim."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:10:assertion-2",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "subjectKey": "Kuß",
+      "fieldPath": "standardTarget",
+      "value": "Kuss",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Correction target is a hypothesis; only a direct source pair/rule can validate it."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:10:assertion-3",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "subjectKey": "Kuß",
+      "fieldPath": "runtimePolicy",
+      "value": "warn",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Warn in current-standard mode while preserving historical quotation and project override paths."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:10:assertion-4",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "subjectKey": "Kuß",
+      "fieldPath": "regions",
+      "value": [
+        "DE",
+        "AT"
+      ],
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "AI_CANDIDATE",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "sourceIds": [],
+      "lookupIds": [],
+      "notes": "Locale scope is a candidate restriction, not a validated regional claim."
+    }
+  ],
+  "sourceRequirements": [
+    "For each current error, record an IDS or Duden source URL/date and evidence that confirms the correction target and the current-standard status of the exact wrong form; do not infer wrongness from absence.",
+    "For each former-standard form, record the historical/current orthographic source and locale scope; retain quotation/name/project exceptions.",
+    "Any conflict or unresolved alternate remains C/UNVERIFIED for root review."
+  ],
+  "sourceLookupsStaged": {
+    "file": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+    "lookups": 10,
+    "confirmedFacts": 10,
+    "policyPairs": 10,
+    "allAssertionsRemain": "C/UNVERIFIED"
+  },
+  "assertionCount": 10,
+  "candidateIdKind": "STAGING_ONLY_NOT_DB_ID"
+}

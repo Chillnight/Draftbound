@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "lexiconVersion": "2026.10.1",
+  "entries": 8,
+  "forms": 17,
+  "confidence": {
+    "A": 1,
+    "B": 7
+  },
+  "runtimeSha256": "add05a68d8a9bca4ce31c7a802ef804ff45bf870a44eeb982de57ede0528483f",
+  "runtimeBytes": 4823,
+  "sourceRecordsSha256": "fc3168ed19e4f4da16289cc8649be485f73b2bae61ea23c274682d675d3ca04f",
+  "artifacts": [
+    {
+      "file": "suggestions.json",
+      "bytes": 1271,
+      "sha256": "bfff35c716f9b26b04272b9640db98829a5db8d3e1de9f8d17ab4e2f76cfb676"
+    },
+    {
+      "file": "misspellings.json",
+      "bytes": 1276,
+      "sha256": "d363c50b51cb6e1b4e890866f99523dd327f6cf41c65e9016b4a24722e1ab588"
+    },
+    {
+      "file": "reviewed-de-DE.dic",
+      "bytes": 154,
+      "sha256": "8785b1672829f2e1c571387df4ffe877304debf5258201e6939df3cc2af53166"
+    },
+    {
+      "file": "reviewed-de-AT.dic",
+      "bytes": 154,
+      "sha256": "8785b1672829f2e1c571387df4ffe877304debf5258201e6939df3cc2af53166"
+    },
+    {
+      "file": "reviewed-de-CH.dic",
+      "bytes": 154,
+      "sha256": "8785b1672829f2e1c571387df4ffe877304debf5258201e6939df3cc2af53166"
+    }
+  ]
+}

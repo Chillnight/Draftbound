@@ -1,0 +1,722 @@
+.mainnav{max-height:39vh;overflow-y:auto;flex-shrink:0}.mainnav button{min-height:34px;max-height:44px;padding-top:6px;padding-bottom:6px}.brandmark img,.library-brandmark img{width:100%;height:100%;object-fit:contain;border-radius:inherit}.pro-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.pro-controls input[type=search]{flex:1;min-width:160px}.cork-cards,.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}.cork-group{margin:26px 0}.cork-group>h2[draggable=true]{cursor:grab}.cork-card{border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:16px;display:flex;flex-direction:column;gap:9px}.cork-card>input,.cork-card>textarea{width:100%;color:var(--text);background:var(--input-bg);border:1px solid var(--border);padding:9px;resize:vertical}.card-meta{font-size:.82rem;margin:0;overflow-wrap:anywhere}.cork-card small{color:var(--muted)}.outliner-scroll{overflow:auto;max-width:100%}.outliner-table{border-collapse:collapse;font-size:.85rem;width:100%}.outliner-table th{position:sticky;top:0;background:var(--surface);text-align:left;padding:10px;border-bottom:1px solid var(--border)}.outliner-table td{border-bottom:1px solid var(--border);padding:7px;vertical-align:top}.outliner-table input:not([type=checkbox]),.outliner-table textarea,.outliner-table select{width:100%;min-width:115px;background:var(--input-bg);color:var(--text);border:1px solid var(--border);padding:6px}.outliner-table textarea{min-height:55px;resize:vertical}.column-options{border:1px solid var(--border);padding:12px;border-radius:7px;margin:12px 0}.column-options label{display:inline-flex;align-items:center;gap:7px;margin:7px 14px 7px 0}.column-options input[type=number]{width:76px}.collection-rules .pro-controls{flex-wrap:nowrap}.collection-rules input{min-width:60px;width:100%}.author-comments{border-top:1px solid var(--border);padding-top:14px;margin-top:16px}.author-comments article{border:1px solid var(--border);padding:10px;margin:10px 0;border-radius:7px;overflow-wrap:anywhere}.author-comments article p{white-space:pre-wrap}.author-comments button{font-size:.8rem}.revision-panel{border-bottom:1px solid var(--border);padding:12px 20px;background:var(--surface);max-height:240px;overflow:auto}.revision-panel .revision-diff{white-space:pre-wrap;line-height:1.55}.revision-panel ins{background:#13755140;text-decoration:none}.revision-panel del{background:#bc414140}.backlink-list{display:flex;flex-direction:column;gap:7px;margin-top:20px}.backlink-list button{text-align:left;white-space:pre-wrap;border:1px solid var(--border);border-radius:6px;padding:9px}.prose::highlight(author-comment){background:#bd9a2440;text-decoration:underline;text-decoration-color:#c9a44d}.prose::highlight(revision-added){background:#13755140}.stats-grid .snapshot-card{margin:0}.series-books{display:flex;flex-wrap:wrap;gap:10px}.series-notice{padding:12px;border:1px solid var(--border);border-radius:6px}.author-comment-orphan{border-left:3px solid #b98b46!important}
+
+:root{--surface:#fff;--text:#273c30;--input-bg:#fff}html[data-theme=dark]{--surface:#222d33;--text:#d9e0e1;--input-bg:#202c32}.library-logo{object-fit:contain}
+
+.corkboard-modes {
+  margin-top: 2px;
+}
+
+.corkboard-modes [aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb,var(--accent) 16%,var(--surface));
+  font-weight: 650;
+}
+
+.freeform-host {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.freeform-controls {
+  gap: 6px;
+}
+
+.freeform-controls input[type=search] {
+  flex: 1 1 180px;
+  max-width: 420px;
+}
+
+.freeform-snap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.freeform-finder,.freeform-history {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+.freeform-finder select {
+  min-width: 220px;
+  max-width: min(520px,100%);
+}
+
+.freeform-status {
+  min-height: 1.4em;
+  margin: 2px 0 6px;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.freeform-viewport {
+  position: relative;
+  flex: 1 1 clamp(360px, 52vh, 760px);
+  min-height: 300px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  background-image: radial-gradient(color-mix(in srgb,var(--muted) 24%,transparent) 1px,transparent 1px);
+  background-size: 20px 20px;
+  touch-action: none;
+  outline-offset: 2px;
+}
+
+.freeform-plane {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+  z-index: 1;
+}
+
+.freeform-card-layer {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+}
+
+.freeform-card {
+  position: absolute;
+  width: 280px;
+  height: 330px;
+  overflow: hidden;
+  padding: 10px;
+  gap: 6px;
+  box-shadow: 0 4px 16px #20352b18;
+  transform: none;
+  transition: box-shadow .12s,border-color .12s;
+}
+
+.freeform-card.is-selected {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 2px color-mix(in srgb,var(--focus-ring) 40%,transparent),0 5px 18px #20352b20;
+}
+
+.freeform-card.is-staged {
+  border-style: dashed;
+}
+
+.freeform-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.freeform-grip {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  line-height: 1;
+}
+
+.freeform-grip:active {
+  cursor: grabbing;
+}
+
+.freeform-chapter-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.freeform-card>input,.freeform-card>textarea {
+  flex: none;
+  padding: 6px;
+  font-size: .83rem;
+}
+
+.freeform-card>textarea {
+  height: 64px;
+  min-height: 64px;
+  resize: none;
+}
+
+.freeform-card .card-meta {
+  font-size: .7rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.freeform-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.freeform-card-actions .quiet-button {
+  padding: 4px 6px;
+  font-size: .7rem;
+}
+
+.freeform-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.freeform-link {
+  fill: none;
+  stroke: #55877b;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.freeform-link:hover,.freeform-link.is-selected,.freeform-link:focus {
+  stroke: #b27a28;
+  stroke-width: 4;
+  outline: none;
+}
+
+.freeform-link.is-pending {
+  stroke-dasharray: 7 5;
+  pointer-events: none;
+}
+
+.freeform-card.is-link-target {
+  border-color: #55877b;
+}
+
+html[data-theme=dark] .freeform-viewport {
+  background-color: #202c32;
+}
+
+html[data-theme=dark] .freeform-card.is-selected {
+  box-shadow: 0 0 0 2px #74aaa1,0 5px 18px #0006;
+}
+
+.freeform-staging-label {
+  margin: 2px 0 6px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.freeform-connection-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 7px;
+}
+
+.freeform-connection-controls select {
+  max-width: min(360px,100%);
+  padding: 6px;
+  font-size: .8rem;
+}
+
+.freeform-format-dialog {
+  max-width: min(30rem, calc(100vw - 2rem));
+}
+
+.freeform-format-dialog > form {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.freeform-format-dialog .modal-actions { flex-wrap: wrap; }
+
+.freeform-format-dialog p {
+  line-height: 1.5;
+}
+
+.freeform-creative-toolbar {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+
+.freeform-tool-row,.freeform-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.freeform-tool-row-secondary {
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.freeform-tool-row :is(button,select) {
+  flex: 0 0 auto;
+  min-height: 32px;
+}
+
+.freeform-tool-row :is(select,input[type=search]) {
+  min-width: 0;
+  max-width: min(22rem, 100%);
+}
+
+.freeform-tool-row :is(.freeform-finder,.freeform-history) {
+  margin: 0;
+}
+
+.freeform-tool-row [aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb,var(--accent) 15%,var(--surface));
+}
+
+.freeform-interaction-state {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.freeform-interaction-state:empty,.freeform-status:empty {
+  display: none;
+}
+
+.freeform-host [hidden] {
+  display: none !important;
+}
+
+.freeform-host .freeform-viewport {
+  isolation: isolate;
+}
+
+.freeform-host .freeform-plane {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.freeform-host .freeform-card {
+  box-sizing: border-box;
+  pointer-events: auto;
+  border-top-color: var(--card-color, var(--border));
+  user-select: none;
+}
+
+.freeform-host .freeform-card[style*="--card-color"] {
+  border-inline-start: 5px solid var(--card-color);
+}
+
+.freeform-can-move .freeform-card:not(.is-locked) {
+  cursor: grab;
+}
+
+.freeform-can-move .freeform-card:not(.is-locked):active {
+  cursor: grabbing;
+}
+
+.freeform-card :where(input,textarea,[contenteditable]:not([contenteditable="false"])) {
+  cursor: text;
+}
+
+.freeform-card-title {
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+.freeform-card-body {
+  color: var(--muted);
+  font-size: .85rem;
+  margin: 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.freeform-group-layer {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.freeform-group-frame {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--group-color);
+  border-radius: 12px;
+  background: color-mix(in srgb,var(--group-color) 11%,transparent);
+}
+
+.freeform-group-frame.is-selected {
+  outline: 2px dashed var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.freeform-group-frame .freeform-group-title {
+  display: block;
+  margin: 9px 10px 9px 51px;
+  padding: 4px 9px;
+  max-width: calc(100% - 62px);
+  overflow: hidden;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--group-color);
+  border-radius: 5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.freeform-group-frame .freeform-fold {
+  position: absolute;
+  inset: 9px auto auto 10px;
+  width: 32px;
+  min-height: 31px;
+  padding: 0;
+  pointer-events: auto;
+  border: 1px solid var(--group-color);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.15rem;
+}
+
+.freeform-group-frame.is-folded {
+  background-color: color-mix(in srgb,var(--group-color) 20%,var(--surface));
+}
+
+.freeform-group-frame.is-folded :is(.freeform-fold,.freeform-group-title) {
+  margin-block-start: 20px;
+}
+
+.freeform-group-frame.is-folded .freeform-fold {
+  top: 0;
+}
+
+.freeform-host .freeform-overview {
+  position: absolute;
+  z-index: 4;
+  bottom: 12px;
+  right: 12px;
+  width: min(185px, 35%, 32vh);
+  padding: 0;
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 2px 8px #0002;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.freeform-overview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.freeform-overview-focus {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--accent);
+  background-color: color-mix(in srgb,var(--accent) 12%,transparent);
+  pointer-events: none;
+}
+
+.freeform-usage-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.freeform-usage-row meter {
+  min-width: 4rem;
+  flex: 1;
+}
+
+.freeform-capacity.is-near-limit {
+  color: var(--text);
+  border: 2px solid var(--accent);
+  font-weight: 650;
+}
+
+.freeform-group-frame.is-locked .freeform-group-title,.freeform-card.is-locked .freeform-grip {
+  cursor: default;
+}
+
+.freeform-host .freeform-links {
+  z-index: 1;
+  transform-origin: 0 0;
+  /* The viewport clips the prefetched edge strip as the camera moves. */
+  overflow: visible;
+}
+
+.freeform-link-halo,.freeform-link-hit {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.freeform-link-halo {
+  stroke: var(--surface);
+  stroke-width: 5;
+  pointer-events: none;
+}
+
+.freeform-link-hit {
+  stroke: transparent;
+  stroke-width: 15;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.freeform-link.freeform-link-ink {
+  stroke: var(--edge-color, #55877b);
+  stroke-width: 2.25;
+  cursor: pointer;
+}
+
+.freeform-edge:hover .freeform-link-halo,.freeform-edge.is-selected .freeform-link-halo {
+  stroke: var(--focus-ring);
+  stroke-width: 5.5;
+}
+
+.freeform-edge-arrow {
+  stroke: var(--surface);
+  stroke-width: 1;
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+
+.freeform-edge-label {
+  text-anchor: middle;
+  font-size: 12px;
+  font-weight: 650;
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: 3px;
+  paint-order: stroke fill;
+  pointer-events: painted;
+  cursor: pointer;
+}
+
+.freeform-marquee {
+  position: absolute;
+  z-index: 3;
+  border: 1px solid var(--focus-ring);
+  background: color-mix(in srgb, var(--focus-ring) 14%, transparent);
+  pointer-events: none;
+}
+
+.freeform-context-menu {
+  position: fixed;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-height: calc(100dvh - 18px);
+  max-width: min(22rem, calc(100vw - 16px));
+  min-width: 13rem;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 12px 42px #0004;
+}
+
+.freeform-context-menu button {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  text-align: start;
+  white-space: normal;
+}
+
+.freeform-menu-hint {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.freeform-viewport.freeform-marquee-active {
+  cursor: crosshair;
+}
+
+.freeform-viewport.freeform-has-selection:focus {
+  outline: none;
+}
+
+.freeform-dialog {
+  width: min(38rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.freeform-dialog .modal-header, .freeform-format-dialog .modal-header {
+  padding: 12px clamp(12px, 3vw, 24px);
+}
+
+.freeform-dialog h2, .freeform-format-dialog h2 {
+  font-size: 1.35rem;
+}
+
+.freeform-dialog h3 {
+  margin: 14px 0 4px;
+  font-size: .95rem;
+}
+
+.freeform-dialog-form {
+  display: grid;
+  padding: clamp(12px, 3vw, 24px);
+  min-width: 0;
+  gap: 10px;
+}
+
+.freeform-dialog .freeform-field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+  font-size: .85rem;
+}
+
+.freeform-dialog .freeform-field input[type=checkbox] {
+  justify-self: start;
+}
+
+.freeform-dialog :is(input:not([type=checkbox]),textarea,select) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.freeform-dialog .freeform-modal-actions {
+  flex-wrap: wrap;
+}
+
+.freeform-palette {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.freeform-palette .freeform-swatch {
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  border: 2px solid var(--surface);
+  background: var(--swatch);
+  color: transparent;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.freeform-palette .freeform-swatch:hover {
+  background: var(--swatch);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.freeform-source-results,.freeform-ordered-selection {
+  max-height: min(38vh, 21rem);
+  overflow: auto;
+}
+
+.freeform-preview-count {
+  color: var(--muted);
+  font-size: .8rem;
+  margin: 0;
+}
+
+.freeform-source-result,.freeform-list-row {
+  padding: 7px;
+  border-block-end: 1px solid var(--border);
+}
+
+.freeform-source-result {
+  display: grid;
+  gap: 4px;
+}
+
+.freeform-source-result small {
+  color: var(--muted);
+}
+
+.freeform-list-row,.freeform-order-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.freeform-list-row > span:first-of-type,.freeform-order-item > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+
+.freeform-order-item {
+  padding: 3px;
+}
+
+.freeform-immersive,.freeform-immersive:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: clamp(8px, 2vw, 18px);
+  background: var(--surface);
+}
+
+.freeform-immersive .freeform-creative-toolbar {
+  flex: 0 1 auto;
+  max-height: min(45vh, 19rem);
+  overflow: auto;
+}
+
+.freeform-immersive .freeform-viewport {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.freeform-exit {
+  font-weight: 650;
+  border: 1px solid var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .freeform-card { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .freeform-group-frame,.freeform-marquee { border-color: CanvasText; }
+  .freeform-edge-label { fill: CanvasText; stroke: Canvas; }
+  .freeform-link.freeform-link-ink { stroke: LinkText; }
+  .freeform-card.is-selected,.freeform-group-frame.is-selected { outline: 2px solid Highlight; }
+}
+

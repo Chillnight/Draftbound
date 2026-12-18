@@ -1,0 +1,36 @@
+{
+ "schemaVersion": 1,
+ "artifactType": "draftbound.morphology-de",
+ "artifactVersion": "german-pos-dict-1.2.4-r1",
+ "format": "Morfologik CFSA2 (version 0xC6), separator \"_\", encoder SUFFIX",
+ "source": {
+  "component": "de.danielnaber:german-pos-dict",
+  "version": "1.2.4",
+  "jar": "resources/language/languagetool/libs/german-pos-dict.jar",
+  "jarSha256": "56f0b00adb704cbc1e86776b45f6890efe90685ab370a34b5b299593cdcaae22",
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "German POS dictionary by Daniel Naber and contributors (Morphy-derived data); used unmodified."
+ },
+ "files": {
+  "german_synth.dict": {
+   "bytes": 1608062,
+   "sha256": "60a5e31535cb45901881e157c0c59ae1c9b42f91487e75321d181b56150d7a5b"
+  },
+  "german_synth.info": {
+   "bytes": 100,
+   "sha256": "82fc3a8220009ebb2000f4b1f9e08a724de313b7c066024ac63f46c421b3010d"
+  },
+  "german.dict": {
+   "bytes": 879291,
+   "sha256": "c9e1365054bc0c507e4d4de219c6a6794ae9e5616c2f6e985eb122684a8ad58b"
+  },
+  "german.info": {
+   "bytes": 98,
+   "sha256": "836d85cd34282b15a7a553e46246f1e42ed934d03d07f512a9a1079407257725"
+  }
+ },
+ "limits": {
+  "maxFileBytes": 4194304
+ }
+}

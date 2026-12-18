@@ -1,0 +1,921 @@
+{
+  "schemaVersion": 1,
+  "policySetId": "enrichment-spelling-policy-approval-20261006-v1",
+  "policySetVersion": "2026-10-07-v1",
+  "sourceApproval": {
+    "manifestId": "enrichment-spelling-policy-approval-20261006-v1",
+    "manifestSha256": "e9d98551ac003ecc6a413aaa88dd2430781294c97a9a504b37881565a9126884",
+    "importMetadataSha256": "6cb5a14b447a8f1075d40312cf4abdb89fdc14affdc38396e1e0e03686778f19"
+  },
+  "policies": [
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:01:AT",
+      "surface": "nähmlich",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "nämlich"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status": "25d6ea540e63daca3d1ab3979d65b0a3733a10079eb800ab86b5fdaa4176399c"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich"
+      ],
+      "surfaceScope": {
+        "exactSurface": "nähmlich",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "64574921c725645e7f3c0daff1ead7d3beecdad3606270fce97106fc1bdcdc70"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:01:CH",
+      "surface": "nähmlich",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "nämlich"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status": "25d6ea540e63daca3d1ab3979d65b0a3733a10079eb800ab86b5fdaa4176399c"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich"
+      ],
+      "surfaceScope": {
+        "exactSurface": "nähmlich",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "b838739aafd06a19bba659183f4ab053a2e28e712227f33844934e7c5b6ade3c"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:01:DE",
+      "surface": "nähmlich",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "nämlich"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status": "25d6ea540e63daca3d1ab3979d65b0a3733a10079eb800ab86b5fdaa4176399c"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich"
+      ],
+      "surfaceScope": {
+        "exactSurface": "nähmlich",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "1f2b234eb0b236e89ee3d79c14019689549d96cf2440b45c24a1a91f1d5e9df6"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:02:AT",
+      "surface": "seperat",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "separat"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status": "2ed026e8f00f3ecc2b39f5e7c672f5b3a9470403ec6cf07e9fa5aa9657296a4d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat"
+      ],
+      "surfaceScope": {
+        "exactSurface": "seperat",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "3622394ae816cf264a8eecb623d83afd2f8f5478bdf875cf260eec09734e7728"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:02:CH",
+      "surface": "seperat",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "separat"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status": "2ed026e8f00f3ecc2b39f5e7c672f5b3a9470403ec6cf07e9fa5aa9657296a4d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat"
+      ],
+      "surfaceScope": {
+        "exactSurface": "seperat",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "d7c935346a91ba67ac7c4a2f9cd3f873244bbf4f207ea902a7af087278560ff9"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:02:DE",
+      "surface": "seperat",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "separat"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status": "2ed026e8f00f3ecc2b39f5e7c672f5b3a9470403ec6cf07e9fa5aa9657296a4d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat"
+      ],
+      "surfaceScope": {
+        "exactSurface": "seperat",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "01f8ee60bd0ed0052b673323813d6184b1678dd06f8d108c318e1fc086cb6fd6"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:03:AT",
+      "surface": "Maschiene",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Maschine"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status": "4c71b40dda46fcc6333d16c2295e1f47968f4855d0643e385138069bce66b3e9"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Maschiene",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "ef8b1b8f04cd10988401033c7bf725ad0dc9780b4dbf984c552429b96736c719"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:03:CH",
+      "surface": "Maschiene",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Maschine"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status": "4c71b40dda46fcc6333d16c2295e1f47968f4855d0643e385138069bce66b3e9"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Maschiene",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "ac3394d4e961d1613938b31ac7e2d8cde8cd93e5b12952683a28d7c9942f6d7b"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:03:DE",
+      "surface": "Maschiene",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Maschine"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status": "4c71b40dda46fcc6333d16c2295e1f47968f4855d0643e385138069bce66b3e9"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Maschiene",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "e6d9cbb27b4e6ad4fcd3e86c146102f24e44960d85727da844c1a913654e00a4"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:04:AT",
+      "surface": "Terasse",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Terrasse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status": "4a6f18f88eea967a4ef603e5e1a4016afd1f1ec6e8aaf6008b9d444fab4294a8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Terasse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "d64ae497946f46f3d01babb3b6b1ca13ae8be455ac089d523b094402eb177a33"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:04:CH",
+      "surface": "Terasse",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Terrasse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status": "4a6f18f88eea967a4ef603e5e1a4016afd1f1ec6e8aaf6008b9d444fab4294a8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Terasse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "8d51117977cce9e3436dfddc7fa0399894102f4dee996470470f302d3e0c6b5a"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:04:DE",
+      "surface": "Terasse",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Terrasse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status": "4a6f18f88eea967a4ef603e5e1a4016afd1f1ec6e8aaf6008b9d444fab4294a8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Terasse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "8bf9dd611c305aeaaab0b97598903b7563a48917c3100c95fb57fc9ff030589e"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:05:AT",
+      "surface": "Intresse",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Interesse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status": "1e59fbadbd97c509552709bf727146ac3cd095047db49a498c651d70f18c1e9e",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Intresse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "c6e619d760723e894424b56d7062f72d6a70fe2e93576cad3a9a1abd137d0d18"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:05:CH",
+      "surface": "Intresse",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Interesse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status": "1e59fbadbd97c509552709bf727146ac3cd095047db49a498c651d70f18c1e9e",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Intresse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "c7cf458f5b0fe541291a0090c8d4b7569bf48d3b454fcbe3f83d951f2ce40c68"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:05:DE",
+      "surface": "Intresse",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Interesse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status": "1e59fbadbd97c509552709bf727146ac3cd095047db49a498c651d70f18c1e9e",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Intresse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "121dc85a91d0cb2a4f5bba7a577aad2b1a8f1b2a429c7a701461e54b8ad325ee"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:06:AT",
+      "surface": "Reperatur",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Reparatur"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status": "3b209fcae0bfafa7687d19c917f43377a0e32e975913e409c853b7626049ecef"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Reperatur",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "024a88e2b354efb3d956a5292dc24a0f07fae7f653b2bea02a2f33821bf2f717"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:06:CH",
+      "surface": "Reperatur",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Reparatur"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status": "3b209fcae0bfafa7687d19c917f43377a0e32e975913e409c853b7626049ecef"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Reperatur",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "8f40dcf03452138f2287c24cff4f3de104bd1e1c67abdd705a9c1186fcc5bb1f"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:06:DE",
+      "surface": "Reperatur",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Reparatur"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status": "3b209fcae0bfafa7687d19c917f43377a0e32e975913e409c853b7626049ecef"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Reperatur",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "aca23036ff1e483281194293cc64100b5e2221f977fbc068bbd90e979adf46cd"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:07:AT",
+      "surface": "Fluß",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Fluss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status": "f22f46b6dc75dcd8dd96362cfcc2fb34839fcbb09f92ac960ae2832d00018d8d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Fluß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "abaeb7ed738269ed0e1728a1e64e48e75783672932348c76982360966a8a002b"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:07:DE",
+      "surface": "Fluß",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Fluss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status": "f22f46b6dc75dcd8dd96362cfcc2fb34839fcbb09f92ac960ae2832d00018d8d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Fluß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "ae2c1bee58c604ab7bed2027c9847cb0c6e19de258ca335e62943fbae3b10176"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:08:AT",
+      "surface": "Schloß",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Schloss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status": "15cf888b30b2852e0cd9afeb60c623cce94271c774e866e93f42d8983d7ec595"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Schloß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "5f570f0653964f6c9cfe844572fde0a165c504dca9acb51280becd049ad0cfe5"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:08:DE",
+      "surface": "Schloß",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Schloss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status": "15cf888b30b2852e0cd9afeb60c623cce94271c774e866e93f42d8983d7ec595"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Schloß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "59644b05b0ec94afd962f9c2bb45fa1cb5d09d52b65410fa38f49bb3f9426f99"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:09:AT",
+      "surface": "muß",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "muss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status": "8f9812fd071c09abe5f54728bcebe7be65cb70e522047e52280a33bf5dec7cc1"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "muß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "c3b5004d19ac6c333a91938977a2a0c66e659c66e0ddbcd3cdc747384248d168"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:09:DE",
+      "surface": "muß",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "muss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status": "8f9812fd071c09abe5f54728bcebe7be65cb70e522047e52280a33bf5dec7cc1"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "muß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "5d6c54c95999417c54df666b1865dabac5e5ca24f30a13b916c9e5c1c6584873"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:10:AT",
+      "surface": "Kuß",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Kuss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status": "99c3f0b5a7cd445be66bf2a9cf94820f228465d6dd3e3559fb34e419de45c1df"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Kuß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "ab8c2a38b2144a767b4f6b22683a022d2126fac857fe4f6ba9d223f40d015337"
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:10:DE",
+      "surface": "Kuß",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Kuss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status": "99c3f0b5a7cd445be66bf2a9cf94820f228465d6dd3e3559fb34e419de45c1df"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Kuß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "databasePolicyJsonSha256": "d42b953f69875205ed53ea42bf0a4900a1d21315875b8f7b54eac4007fd11b81"
+    }
+  ],
+  "sources": [
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status",
+      "sourceFactSha256": "f22f46b6dc75dcd8dd96362cfcc2fb34839fcbb09f92ac960ae2832d00018d8d",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status",
+      "sourceFactSha256": "99c3f0b5a7cd445be66bf2a9cf94820f228465d6dd3e3559fb34e419de45c1df",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status",
+      "sourceFactSha256": "8f9812fd071c09abe5f54728bcebe7be65cb70e522047e52280a33bf5dec7cc1",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status",
+      "sourceFactSha256": "15cf888b30b2852e0cd9afeb60c623cce94271c774e866e93f42d8983d7ec595",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target",
+      "sourceFactSha256": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/haeufige_fehler/Interresse",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-intresse-web-sourcefacts-v1.json",
+      "inputArtifactSha256": "0b43be5d46801bef248639800fc583ae1f8dde0d956107056818a23435d889b6",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status",
+      "sourceFactSha256": "1e59fbadbd97c509552709bf727146ac3cd095047db49a498c651d70f18c1e9e",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+      "provider": "DUDEN",
+      "url": "https://shop.duden.de/media/01/0e/4c/1687429216/Leseprobe_9783411051649_Sch%C3%BClerduden_Rechtschreibung_%28gebunden%29.pdf",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status",
+      "sourceFactSha256": "4c71b40dda46fcc6333d16c2295e1f47968f4855d0643e385138069bce66b3e9",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/haeufige_fehler/Maschiene",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status",
+      "sourceFactSha256": "25d6ea540e63daca3d1ab3979d65b0a3733a10079eb800ab86b5fdaa4176399c",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/haeufige_fehler/n%C3%A4hmlich",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status",
+      "sourceFactSha256": "3b209fcae0bfafa7687d19c917f43377a0e32e975913e409c853b7626049ecef",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/haeufige_fehler/Reperatur",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status",
+      "sourceFactSha256": "2ed026e8f00f3ecc2b39f5e7c672f5b3a9470403ec6cf07e9fa5aa9657296a4d",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/haeufige_fehler/seperat",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status",
+      "sourceFactSha256": "4a6f18f88eea967a4ef603e5e1a4016afd1f1ec6e8aaf6008b9d444fab4294a8",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse",
+      "provider": "DUDEN",
+      "url": "https://www.duden.de/haeufige_fehler/Terasse",
+      "retrieved": "2026-10-06",
+      "attribution": "Duden candidate-driven reference observation reviewed for this exact lexical field only",
+      "referenceOnly": true,
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "inputArtifactSha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "reuseLicenseStatus": "NOT_ASSESSED"
+    }
+  ],
+  "sourceNotice": "Provider references and attribution are retained for source audit. Provider-page reuse licensing was not assessed; this notice does not grant rights to provider material. No provider article text, definitions, examples, or PDFs are included."
+}

@@ -1,0 +1,200 @@
+/* The wrappers preserve the existing editor node and its direct child contract. */
+.prose a[data-draftbound-page-break="true"] {
+  display:block;
+  box-sizing:border-box;
+  block-size:1px;
+  margin-block:.65em;
+  border-top:1px dashed currentColor;
+  opacity:.35;
+  line-height:0;
+}
+.page-area.is-paginated .prose a[data-draftbound-page-break="true"] {
+  margin:0;
+  border:0;
+  break-after:column;
+}
+
+.page-area,
+.page-flow{display:contents}
+.page-sheet-layer{display:none}
+.page-context-header{display:contents}
+html .paper.page-view-active{
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+.paper.page-view-active>.page-context-header{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:var(--page-spread-width,100%);
+  max-width:none;
+  margin-left:calc(0px - var(--document-margin-left,20mm));
+  margin-right:0;
+  padding:0 0 14px var(--page-content-inset-left,var(--document-margin-left,20mm));
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+.paper.page-view-active>.page-context-header>.chapter-kicker{
+  box-sizing:border-box;
+  flex:0 0 auto;
+  width:auto;
+  max-width:none;
+  margin:0;
+}
+.paper.page-view-active>.page-context-header>.chapter-title-input{
+  box-sizing:border-box;
+  flex:0 1 var(--page-content-width,120mm);
+  width:var(--page-content-width,120mm);
+  max-width:var(--page-content-width,120mm);
+  min-height:1.35em;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  resize:none;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0;
+  font-size:1.55rem;
+  line-height:1.2;
+}
+.paper.page-view-active>.page-context-header>.chapter-title-input:focus{outline:2px solid var(--focus-ring,#286865);outline-offset:3px}
+
+.page-area.is-paginated{
+  position:relative;
+  display:block;
+  box-sizing:border-box;
+  flex:0 0 auto;
+  min-width:0;
+  max-width:none;
+  min-height:0;
+  overflow:visible;
+}
+.page-area.is-paginated>.page-sheet-layer{
+  position:absolute;
+  z-index:0;
+  inset:0 auto auto 0;
+  display:block;
+  overflow:visible;
+  pointer-events:none;
+  user-select:none;
+}
+.page-area.is-paginated>.page-flow{
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:0;
+  display:block;
+  box-sizing:border-box;
+  max-width:none;
+  min-width:0;
+  overflow:visible;
+  column-fill:auto;
+  column-wrap:wrap;
+  break-inside:auto;
+  orphans:2;
+  widows:2;
+}
+.page-area.is-paginated>.page-flow>.prose{
+  box-sizing:border-box;
+  min-height:0;
+  margin-right:auto;
+  margin-left:auto;
+  overflow:visible;
+}
+.page-area.is-paginated>.page-flow>.prose>.book-chapter{
+  content-visibility:visible!important;
+  contain:none!important;
+  contain-intrinsic-size:none!important;
+}
+.page-area.is-paginated>.page-flow>.prose>.book-chapter:not([hidden])~.book-chapter:not([hidden],.book-opening-continuation){break-before:column}
+.page-area.is-paginated>.page-flow>.prose [data-draftbound-large-prose-block]{
+  content-visibility:visible!important;
+  contain:none!important;
+  contain-intrinsic-size:none!important;
+}
+.paper.page-view-active .endmark{display:none!important}
+.page-sheet{
+  position:absolute;
+  box-sizing:border-box;
+  overflow:hidden;
+  pointer-events:none;
+  background:var(--surface,#fff);
+  border:1px solid color-mix(in srgb,var(--border,#d7dfdc) 88%,transparent);
+  box-shadow:0 3px 12px #172a2618;
+}
+.page-sheet-number{
+  position:absolute;
+  right:0;
+  bottom:calc(var(--document-margin-bottom,20mm) / 2);
+  left:0;
+  color:var(--muted,#60716b);
+  font:500 10px/1.2 "Segoe UI",system-ui,sans-serif;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+  user-select:none;
+}
+.page-view-count{white-space:nowrap;font-size:.78rem;color:var(--muted,#53665d);font-variant-numeric:tabular-nums}
+.editor-footer-statuses:has(.page-view-count:not([hidden])){grid-template-rows:minmax(2.2em,auto) auto}
+.editor-footer-statuses>.page-view-count:not([hidden]){grid-column:1/-1;grid-row:2;justify-self:start;align-self:center}
+.page-measure-host{
+  position:absolute;
+  z-index:-1;
+  top:0;
+  left:-100000px;
+  display:block;
+  width:0;
+  height:0;
+  overflow:visible;
+  visibility:hidden;
+  pointer-events:none;
+  contain:none;
+}
+.page-measure-host .page-area.is-paginated{margin-left:0!important}
+
+.page-view-toggle{
+  box-sizing:border-box;
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:6px;
+  min-height:32px;
+  margin-left:2px;
+  padding:4px 9px;
+  border:1px solid var(--border,#dce4e0);
+  border-radius:7px;
+  color:var(--muted,#53665d);
+  font-size:.8rem;
+  line-height:1.1;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background-color .12s ease,border-color .12s ease,color .12s ease;
+}
+.page-view-toggle:hover{border-color:var(--focus-ring,#286865);background:color-mix(in srgb,var(--accent,#164b50) 5%,var(--surface,#fff))}
+.page-view-toggle input{
+  flex:0 0 auto;
+  width:15px;
+  height:15px;
+  margin:0;
+  padding:0;
+  accent-color:var(--accent,#164b50);
+}
+.page-view-toggle input:focus-visible{outline:2px solid var(--focus-ring,#286865);outline-offset:2px}
+.page-view-toggle input:checked+span{color:var(--accent,#164b50);font-weight:650}
+.page-view-toggle:has(input:checked){border-color:var(--focus-ring,#286865);background:color-mix(in srgb,var(--accent,#164b50) 9%,var(--surface,#fff))}
+.page-view-toggle:focus-within{outline:2px solid var(--focus-ring,#286865);outline-offset:2px}
+
+html[data-theme=dark] .page-sheet{background:var(--surface,#202c32);border-color:color-mix(in srgb,var(--border,#455650) 88%,transparent);box-shadow:0 3px 14px #0004}
+html[data-theme=dark] .page-sheet-number{color:#aebdb8}
+html[data-theme=dark] .page-view-toggle:hover{background:#25363d}
+html[data-theme=dark] .page-view-toggle input:checked+span{color:#d2ebe6}
+html[data-theme=dark] .page-view-toggle:has(input:checked){background:#2a423f}
+
+@container editor-column (max-width:520px){
+  .page-view-toggle{min-height:29px;gap:4px;padding:3px 6px;font-size:.74rem}
+  .page-view-count{white-space:normal;font-size:.73rem}
+  .editor-footer-statuses:has(.page-view-count:not([hidden])){grid-template-rows:minmax(2.1em,auto) auto minmax(1em,auto)}
+  .editor-footer-statuses>.page-view-count:not([hidden]){grid-row:2}
+}

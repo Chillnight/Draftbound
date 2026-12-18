@@ -1,0 +1,40 @@
+{
+  "name": "draftbound",
+  "version": "0.3.31",
+  "draftboundBuildRevision": 0,
+  "main": "desktop/main.mjs",
+  "private": true,
+  "description": "A desktop writing app for novels, with scene cards and local project backups.",
+  "license": "MIT",
+  "scripts": {
+    "release:sync": "node scripts/sync-release-metadata.mjs --write",
+    "release:check": "node scripts/sync-release-metadata.mjs --check",
+    "start": "electron .",
+    "start:browser": "node server.mjs",
+    "build:windows": "node scripts/build-windows.cjs --win nsis portable --x64",
+    "test": "node scripts/test-source.mjs",
+    "test:grammar": "node scripts/test-source.mjs grammar",
+    "test:packaging": "node scripts/test-source.mjs packaging",
+    "format": "biome format --write",
+    "format:check": "biome format",
+    "lint": "biome lint",
+    "check:style": "biome ci"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "dictionary-en": "^4.0.0",
+    "hunspell-asm": "^4.0.2",
+    "pdfjs-dist": "^6.4.299"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.4",
+    "@fontsource/literata": "^5.3.0",
+    "@fontsource/lora": "^5.3.0",
+    "@fontsource/noto-sans": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.0",
+    "electron": "^44.5.1",
+    "electron-builder": "^26.15.3"
+  }
+}

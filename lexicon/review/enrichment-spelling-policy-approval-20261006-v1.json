@@ -1,0 +1,2016 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "draftbound-root-spelling-policy-approval",
+  "manifestId": "enrichment-spelling-policy-approval-20261006-v1",
+  "manifestPurpose": "Exact Root-reviewed source-fact and regional spelling-policy import plan; CLI must receive this manifest SHA-256 explicitly.",
+  "decisionSource": "Root approval messages dated 2026-10-06 and reviewed source-scope addendum",
+  "importPermission": "No database import is performed by this generator. Master import remains gated on independent review of this exact manifest SHA-256.",
+  "wholeWordAcceptanceChanged": false,
+  "runtimeEligibilityGranted": false,
+  "inputArtifacts": [
+    {
+      "path": "lexicon/candidates/enrichment-spelling-policy-20261006-v1.json",
+      "sha256": "e524ab03d3eb69f780078ae6d4474ab8d3c61dacc6c10dab086855856babdd7f",
+      "bytes": 44187
+    },
+    {
+      "path": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+      "sha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d",
+      "bytes": 23782
+    },
+    {
+      "path": "lexicon/review/enrichment-source-scope-addendum-20261006-v1.md",
+      "sha256": "40f0cd914f05292a625a368f0b35ba0cf83fac1f485ce46711821e0ccf88af85",
+      "bytes": 9756
+    },
+    {
+      "path": "lexicon/review/enrichment-spelling-policy-20261006-intresse-web-sourcefacts-v1.json",
+      "sha256": "0b43be5d46801bef248639800fc583ae1f8dde0d956107056818a23435d889b6",
+      "bytes": 3681
+    }
+  ],
+  "approvedSourceObservations": [
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:01:assertion-1"
+      ],
+      "subjectKey": "nähmlich",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:01:assertion-1",
+          "subjectKey": "nähmlich",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/n%C3%A4hmlich",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies nähmlich as a false spelling and gives nämlich.",
+      "sourceFactSha256": "25d6ea540e63daca3d1ab3979d65b0a3733a10079eb800ab86b5fdaa4176399c",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:02:assertion-1"
+      ],
+      "subjectKey": "seperat",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:02:assertion-1",
+          "subjectKey": "seperat",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/seperat",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies seperat as a false spelling and gives separat.",
+      "sourceFactSha256": "2ed026e8f00f3ecc2b39f5e7c672f5b3a9470403ec6cf07e9fa5aa9657296a4d",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:03:assertion-1"
+      ],
+      "subjectKey": "Maschiene",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:03:assertion-1",
+          "subjectKey": "Maschiene",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Maschiene",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies Maschiene as a false spelling and gives Maschine.",
+      "sourceFactSha256": "4c71b40dda46fcc6333d16c2295e1f47968f4855d0643e385138069bce66b3e9",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:04:assertion-1"
+      ],
+      "subjectKey": "Terasse",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:04:assertion-1",
+          "subjectKey": "wiederspiegeln",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Terasse",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies Terasse as a false spelling and gives Terrasse.",
+      "sourceFactSha256": "4a6f18f88eea967a4ef603e5e1a4016afd1f1ec6e8aaf6008b9d444fab4294a8",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:05:assertion-1"
+      ],
+      "subjectKey": "Intresse",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:05:assertion-1",
+          "subjectKey": "interesant",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://shop.duden.de/media/01/0e/4c/1687429216/Leseprobe_9783411051649_Sch%C3%BClerduden_Rechtschreibung_%28gebunden%29.pdf",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden spelling table lists Intresse and Interresse as false spellings under Interesse.",
+      "sourceFactSha256": "1e59fbadbd97c509552709bf727146ac3cd095047db49a498c651d70f18c1e9e",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:06:assertion-1"
+      ],
+      "subjectKey": "Reperatur",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:06:assertion-1",
+          "subjectKey": "Reperatur",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Reperatur",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies Reperatur as a false spelling and gives Reparatur.",
+      "sourceFactSha256": "3b209fcae0bfafa7687d19c917f43377a0e32e975913e409c853b7626049ecef",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:07:assertion-1"
+      ],
+      "subjectKey": "Fluß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:07:assertion-1",
+          "subjectKey": "Fluß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden documents the post-reform spelling Fluss for former Fluß.",
+      "sourceFactSha256": "f22f46b6dc75dcd8dd96362cfcc2fb34839fcbb09f92ac960ae2832d00018d8d",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:08:assertion-1"
+      ],
+      "subjectKey": "Schloß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:08:assertion-1",
+          "subjectKey": "Schloß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden lists Schloss as the post-reform form of former Schloß.",
+      "sourceFactSha256": "15cf888b30b2852e0cd9afeb60c623cce94271c774e866e93f42d8983d7ec595",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:09:assertion-1"
+      ],
+      "subjectKey": "muß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:09:assertion-1",
+          "subjectKey": "muß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden lists muss as the post-reform form of former muß.",
+      "sourceFactSha256": "8f9812fd071c09abe5f54728bcebe7be65cb70e522047e52280a33bf5dec7cc1",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:10:assertion-1"
+      ],
+      "subjectKey": "Kuß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:10:assertion-1",
+          "subjectKey": "Kuß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden documents the post-reform spelling Kuss for former Kuß.",
+      "sourceFactSha256": "99c3f0b5a7cd445be66bf2a9cf94820f228465d6dd3e3559fb34e419de45c1df",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json"
+    },
+    {
+      "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:05:assertion-1"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:05:assertion-1",
+          "subjectKey": "interesant",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and has a different subject.",
+      "subjectKey": "Intresse",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "qualifiers": {
+        "sourceRelation": "other-false-variant-listed-under-error-headword",
+        "mainErrorHeadword": "Interresse",
+        "sourceSection": "Weitere falsche Varianten",
+        "correctionTarget": "Interesse"
+      },
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Interresse",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden page heading: Interresse. Under “Weitere falsche Varianten” it lists Intresse. The correction link is Interesse and leads to the correct lemma.",
+      "sourceFactSha256": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8",
+      "inputArtifact": "lexicon/review/enrichment-spelling-policy-20261006-intresse-web-sourcefacts-v1.json"
+    }
+  ],
+  "approvedFieldAssertions": [
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:01:assertion-1"
+      ],
+      "subjectKey": "nähmlich",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status": "25d6ea540e63daca3d1ab3979d65b0a3733a10079eb800ab86b5fdaa4176399c"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:01:assertion-1",
+          "subjectKey": "nähmlich",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "nähmlich",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:02:assertion-1"
+      ],
+      "subjectKey": "seperat",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status": "2ed026e8f00f3ecc2b39f5e7c672f5b3a9470403ec6cf07e9fa5aa9657296a4d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:02:assertion-1",
+          "subjectKey": "seperat",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "seperat",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:03:assertion-1"
+      ],
+      "subjectKey": "Maschiene",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status": "4c71b40dda46fcc6333d16c2295e1f47968f4855d0643e385138069bce66b3e9"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:03:assertion-1",
+          "subjectKey": "Maschiene",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "Maschiene",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:04:assertion-1"
+      ],
+      "subjectKey": "Terasse",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status": "4a6f18f88eea967a4ef603e5e1a4016afd1f1ec6e8aaf6008b9d444fab4294a8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:04:assertion-1",
+          "subjectKey": "wiederspiegeln",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "Terasse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:05:assertion-1"
+      ],
+      "subjectKey": "Intresse",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status": "1e59fbadbd97c509552709bf727146ac3cd095047db49a498c651d70f18c1e9e"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:05:assertion-1",
+          "subjectKey": "interesant",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "Intresse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:06:assertion-1"
+      ],
+      "subjectKey": "Reperatur",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status": "3b209fcae0bfafa7687d19c917f43377a0e32e975913e409c853b7626049ecef"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:06:assertion-1",
+          "subjectKey": "Reperatur",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "Reperatur",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:07:assertion-1"
+      ],
+      "subjectKey": "Fluß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status": "f22f46b6dc75dcd8dd96362cfcc2fb34839fcbb09f92ac960ae2832d00018d8d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:07:assertion-1",
+          "subjectKey": "Fluß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "Fluß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:08:assertion-1"
+      ],
+      "subjectKey": "Schloß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status": "15cf888b30b2852e0cd9afeb60c623cce94271c774e866e93f42d8983d7ec595"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:08:assertion-1",
+          "subjectKey": "Schloß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "Schloß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:09:assertion-1"
+      ],
+      "subjectKey": "muß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status": "8f9812fd071c09abe5f54728bcebe7be65cb70e522047e52280a33bf5dec7cc1"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:09:assertion-1",
+          "subjectKey": "muß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "muß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:10:assertion-1"
+      ],
+      "subjectKey": "Kuß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD",
+      "regions": [
+        "DE",
+        "AT"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status": "99c3f0b5a7cd445be66bf2a9cf94820f228465d6dd3e3559fb34e419de45c1df"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:10:assertion-1",
+          "subjectKey": "Kuß",
+          "fieldPath": "status",
+          "value": "FORMER_STANDARD",
+          "regions": [
+            "DE",
+            "AT"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and may have a different subject or target.",
+      "surfaceScope": {
+        "exactSurface": "Kuß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    },
+    {
+      "id": "approved-sourcefact:enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target:status",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:05:assertion-1"
+      ],
+      "subjectKey": "Intresse",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "regions": [
+        "DE",
+        "AT",
+        "CH"
+      ],
+      "origin": "DUDEN_REFERENCE",
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant"
+      ],
+      "originalAiClaims": [
+        {
+          "id": "enrichment-spelling-policy-20261006-v1:05:assertion-1",
+          "subjectKey": "interesant",
+          "fieldPath": "status",
+          "value": "KNOWN_MISSPELLING",
+          "regions": [
+            "DE",
+            "AT",
+            "CH"
+          ],
+          "origin": "AI_CANDIDATE",
+          "verificationState": "UNVERIFIED",
+          "confidence": "C"
+        }
+      ],
+      "originalAiLinkage": "Candidate lineage only; the staged AI claim remains C/unverified and has a different subject.",
+      "qualifiers": {
+        "sourceRelation": "other-false-variant-listed-under-error-headword",
+        "mainErrorHeadword": "Interresse",
+        "sourceSection": "Weitere falsche Varianten",
+        "correctionTarget": "Interesse"
+      },
+      "surfaceScope": {
+        "exactSurface": "Intresse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved direct source observation; this field assertion does not approve a whole lexical record or infer morphology."
+    }
+  ],
+  "approvedSpellingPolicies": [
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:01:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:01:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:01:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:01:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:01:assertion-4"
+      ],
+      "surface": "nähmlich",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "nämlich"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status": "25d6ea540e63daca3d1ab3979d65b0a3733a10079eb800ab86b5fdaa4176399c"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich"
+      ],
+      "surfaceScope": {
+        "exactSurface": "nähmlich",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:01:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:01:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:01:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:01:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:01:assertion-4"
+      ],
+      "surface": "nähmlich",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "nämlich"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status": "25d6ea540e63daca3d1ab3979d65b0a3733a10079eb800ab86b5fdaa4176399c"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich"
+      ],
+      "surfaceScope": {
+        "exactSurface": "nähmlich",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:01:CH",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:01:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:01:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:01:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:01:assertion-4"
+      ],
+      "surface": "nähmlich",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "nämlich"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status": "25d6ea540e63daca3d1ab3979d65b0a3733a10079eb800ab86b5fdaa4176399c"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich"
+      ],
+      "surfaceScope": {
+        "exactSurface": "nähmlich",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:02:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:02:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:02:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:02:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:02:assertion-4"
+      ],
+      "surface": "seperat",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "separat"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status": "2ed026e8f00f3ecc2b39f5e7c672f5b3a9470403ec6cf07e9fa5aa9657296a4d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat"
+      ],
+      "surfaceScope": {
+        "exactSurface": "seperat",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:02:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:02:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:02:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:02:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:02:assertion-4"
+      ],
+      "surface": "seperat",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "separat"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status": "2ed026e8f00f3ecc2b39f5e7c672f5b3a9470403ec6cf07e9fa5aa9657296a4d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat"
+      ],
+      "surfaceScope": {
+        "exactSurface": "seperat",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:02:CH",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:02:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:02:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:02:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:02:assertion-4"
+      ],
+      "surface": "seperat",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "separat"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status": "2ed026e8f00f3ecc2b39f5e7c672f5b3a9470403ec6cf07e9fa5aa9657296a4d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat"
+      ],
+      "surfaceScope": {
+        "exactSurface": "seperat",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:03:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:03:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:03:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:03:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:03:assertion-4"
+      ],
+      "surface": "Maschiene",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Maschine"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status": "4c71b40dda46fcc6333d16c2295e1f47968f4855d0643e385138069bce66b3e9"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Maschiene",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:03:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:03:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:03:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:03:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:03:assertion-4"
+      ],
+      "surface": "Maschiene",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Maschine"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status": "4c71b40dda46fcc6333d16c2295e1f47968f4855d0643e385138069bce66b3e9"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Maschiene",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:03:CH",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:03:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:03:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:03:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:03:assertion-4"
+      ],
+      "surface": "Maschiene",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Maschine"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status": "4c71b40dda46fcc6333d16c2295e1f47968f4855d0643e385138069bce66b3e9"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Maschiene",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:04:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:04:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:04:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:04:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:04:assertion-4"
+      ],
+      "surface": "Terasse",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Terrasse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status": "4a6f18f88eea967a4ef603e5e1a4016afd1f1ec6e8aaf6008b9d444fab4294a8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Terasse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:04:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:04:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:04:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:04:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:04:assertion-4"
+      ],
+      "surface": "Terasse",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Terrasse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status": "4a6f18f88eea967a4ef603e5e1a4016afd1f1ec6e8aaf6008b9d444fab4294a8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Terasse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:04:CH",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:04:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:04:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:04:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:04:assertion-4"
+      ],
+      "surface": "Terasse",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Terrasse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status": "4a6f18f88eea967a4ef603e5e1a4016afd1f1ec6e8aaf6008b9d444fab4294a8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Terasse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:05:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:05:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:05:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:05:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:05:assertion-4"
+      ],
+      "surface": "Intresse",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Interesse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status": "1e59fbadbd97c509552709bf727146ac3cd095047db49a498c651d70f18c1e9e",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Intresse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:05:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:05:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:05:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:05:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:05:assertion-4"
+      ],
+      "surface": "Intresse",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Interesse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status": "1e59fbadbd97c509552709bf727146ac3cd095047db49a498c651d70f18c1e9e",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Intresse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:05:CH",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:05:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:05:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:05:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:05:assertion-4"
+      ],
+      "surface": "Intresse",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Interesse"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status": "1e59fbadbd97c509552709bf727146ac3cd095047db49a498c651d70f18c1e9e",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Intresse",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:06:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:06:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:06:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:06:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:06:assertion-4"
+      ],
+      "surface": "Reperatur",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Reparatur"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status": "3b209fcae0bfafa7687d19c917f43377a0e32e975913e409c853b7626049ecef"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Reperatur",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:06:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:06:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:06:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:06:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:06:assertion-4"
+      ],
+      "surface": "Reperatur",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Reparatur"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status": "3b209fcae0bfafa7687d19c917f43377a0e32e975913e409c853b7626049ecef"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Reperatur",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:06:CH",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:06:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:06:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:06:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:06:assertion-4"
+      ],
+      "surface": "Reperatur",
+      "region": "CH",
+      "regions": [
+        "CH"
+      ],
+      "status": "KNOWN_MISSPELLING",
+      "runtimePolicy": "FORBIDDEN_STANDARD_SPELLING",
+      "targets": [
+        "Reparatur"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status": "3b209fcae0bfafa7687d19c917f43377a0e32e975913e409c853b7626049ecef"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Reperatur",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved exact current-standard misspelling pair; scoped to the listed region and exact surface."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:07:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:07:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:07:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:07:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:07:assertion-4"
+      ],
+      "surface": "Fluß",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Fluss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status": "f22f46b6dc75dcd8dd96362cfcc2fb34839fcbb09f92ac960ae2832d00018d8d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Fluß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved former-standard warning in DE/AT only; preserve historical, quoted, name, project, and personal override paths."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:07:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:07:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:07:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:07:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:07:assertion-4"
+      ],
+      "surface": "Fluß",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Fluss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status": "f22f46b6dc75dcd8dd96362cfcc2fb34839fcbb09f92ac960ae2832d00018d8d"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Fluß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved former-standard warning in DE/AT only; preserve historical, quoted, name, project, and personal override paths."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:08:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:08:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:08:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:08:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:08:assertion-4"
+      ],
+      "surface": "Schloß",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Schloss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status": "15cf888b30b2852e0cd9afeb60c623cce94271c774e866e93f42d8983d7ec595"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Schloß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved former-standard warning in DE/AT only; preserve historical, quoted, name, project, and personal override paths."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:08:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:08:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:08:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:08:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:08:assertion-4"
+      ],
+      "surface": "Schloß",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Schloss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status": "15cf888b30b2852e0cd9afeb60c623cce94271c774e866e93f42d8983d7ec595"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Schloß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved former-standard warning in DE/AT only; preserve historical, quoted, name, project, and personal override paths."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:09:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:09:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:09:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:09:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:09:assertion-4"
+      ],
+      "surface": "muß",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "muss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status": "8f9812fd071c09abe5f54728bcebe7be65cb70e522047e52280a33bf5dec7cc1"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "muß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved former-standard warning in DE/AT only; preserve historical, quoted, name, project, and personal override paths."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:09:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:09:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:09:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:09:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:09:assertion-4"
+      ],
+      "surface": "muß",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "muss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status": "8f9812fd071c09abe5f54728bcebe7be65cb70e522047e52280a33bf5dec7cc1"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "muß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved former-standard warning in DE/AT only; preserve historical, quoted, name, project, and personal override paths."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:10:DE",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:10:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:10:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:10:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:10:assertion-4"
+      ],
+      "surface": "Kuß",
+      "region": "DE",
+      "regions": [
+        "DE"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Kuss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status": "99c3f0b5a7cd445be66bf2a9cf94820f228465d6dd3e3559fb34e419de45c1df"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Kuß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved former-standard warning in DE/AT only; preserve historical, quoted, name, project, and personal override paths."
+    },
+    {
+      "id": "approved-spelling:enrichment-spelling-policy-20261006-v1:10:AT",
+      "originalCandidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "originalAiAssertionIds": [
+        "enrichment-spelling-policy-20261006-v1:10:assertion-1",
+        "enrichment-spelling-policy-20261006-v1:10:assertion-2",
+        "enrichment-spelling-policy-20261006-v1:10:assertion-3",
+        "enrichment-spelling-policy-20261006-v1:10:assertion-4"
+      ],
+      "surface": "Kuß",
+      "region": "AT",
+      "regions": [
+        "AT"
+      ],
+      "status": "FORMER_STANDARD",
+      "runtimePolicy": "WARN",
+      "targets": [
+        "Kuss"
+      ],
+      "verificationState": "VERIFIED",
+      "confidence": "B",
+      "sourceIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status"
+      ],
+      "sourceFactHashes": {
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status": "99c3f0b5a7cd445be66bf2a9cf94820f228465d6dd3e3559fb34e419de45c1df"
+      },
+      "lookupIds": [
+        "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß"
+      ],
+      "surfaceScope": {
+        "exactSurface": "Kuß",
+        "scopeMeaning": "exact source-observed spelling item"
+      },
+      "notes": "Root-approved former-standard warning in DE/AT only; preserve historical, quoted, name, project, and personal override paths."
+    }
+  ],
+  "preservedAiProposalPackage": {
+    "path": "lexicon/candidates/enrichment-spelling-policy-20261006-v1.json",
+    "sha256": "e524ab03d3eb69f780078ae6d4474ab8d3c61dacc6c10dab086855856babdd7f",
+    "candidateCount": 10,
+    "assertionCount": 40,
+    "importAs": "AI_CANDIDATE / UNVERIFIED / C only; preserve complete original package and staging IDs"
+  },
+  "exclusions": [
+    {
+      "surface": "Interresse",
+      "reason": "The Duden page uses Interresse as the error-headword and lists Intresse as a separate false variant; no Interresse policy is approved."
+    },
+    {
+      "surface": "Standart",
+      "reason": "Remains unresolved from prior review."
+    },
+    {
+      "scope": "Swiss historical spelling",
+      "reason": "No CH historical policy for Fluß, Schloß, muß, or Kuß."
+    },
+    {
+      "scope": "whole-word acceptance",
+      "reason": "No new accepted lexical records are authorized."
+    }
+  ],
+  "counts": {
+    "sourceObservations": 11,
+    "fieldAssertions": 11,
+    "currentErrorPairs": 6,
+    "currentErrorRegionRows": 18,
+    "formerStandardPairs": 4,
+    "formerStandardRegionRows": 8,
+    "spellingPolicyRows": 26,
+    "aiCandidateProposals": 10,
+    "aiAssertionsPreserved": 40
+  }
+}

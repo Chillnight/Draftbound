@@ -1,0 +1,8 @@
+Draftbound-authored fantasy vocabulary dedication
+
+The original fantasy word, phrase, and inflection data in
+language-engine/lexicons.mjs, revision draftbound-fantasy-de-en-1, is
+dedicated to the public domain under Creative Commons CC0 1.0 Universal.
+The Draftbound project authorized this dedication. The complete CC0 text is in
+CC0-1.0.txt. This dedication covers that authored vocabulary data only; it
+does not apply to Draftbound code, third-party dictionaries, or other content.

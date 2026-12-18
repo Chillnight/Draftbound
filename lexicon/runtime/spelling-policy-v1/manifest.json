@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "draftbound.spelling-policy",
+  "artifactVersion": "2026-10-07-v1",
+  "policySetId": "enrichment-spelling-policy-approval-20261006-v1",
+  "policyCount": 26,
+  "sourceCount": 11,
+  "payloadBytes": 41564,
+  "approvedImport": {
+    "manifestId": "enrichment-spelling-policy-approval-20261006-v1",
+    "manifestSha256": "e9d98551ac003ecc6a413aaa88dd2430781294c97a9a504b37881565a9126884",
+    "importMetadataSha256": "6cb5a14b447a8f1075d40312cf4abdb89fdc14affdc38396e1e0e03686778f19",
+    "importedAt": "2026-10-07T04:19:29.085Z",
+    "acceptedLexicalRecords": 0,
+    "runtimeEligiblePromotions": 0,
+    "inputArtifactHashes": [
+      {
+        "path": "lexicon/candidates/enrichment-spelling-policy-20261006-v1.json",
+        "sha256": "e524ab03d3eb69f780078ae6d4474ab8d3c61dacc6c10dab086855856babdd7f"
+      },
+      {
+        "path": "lexicon/review/enrichment-spelling-policy-20261006-v1-sourcefacts.json",
+        "sha256": "01005881c360d4f1efda2f7d6f875bd7750b08fd0b082984e6c43fe19f7b465d"
+      },
+      {
+        "path": "lexicon/review/enrichment-source-scope-addendum-20261006-v1.md",
+        "sha256": "40f0cd914f05292a625a368f0b35ba0cf83fac1f485ce46711821e0ccf88af85"
+      },
+      {
+        "path": "lexicon/review/enrichment-spelling-policy-20261006-intresse-web-sourcefacts-v1.json",
+        "sha256": "0b43be5d46801bef248639800fc583ae1f8dde0d956107056818a23435d889b6"
+      }
+    ]
+  },
+  "sourceMasterSha256": "a58a3100d234ca4334008629a1ff5976bb2056bfb6fd98df3388902f97f9284d",
+  "files": [
+    {
+      "file": "policies.json",
+      "bytes": 37320,
+      "sha256": "e7a8cfe1c08ed5796da2613ac30b32f7f450075c568243c4873bec152865b328"
+    },
+    {
+      "file": "source-notice.txt",
+      "bytes": 4244,
+      "sha256": "3bd23ebe59cfa9bee28dc2445b9c1eac8cc6db72799c562617756c9152cbae68"
+    }
+  ],
+  "limits": {
+    "maxPolicies": 26,
+    "maxSources": 11,
+    "maxPoliciesBytes": 65536,
+    "maxNoticeBytes": 16384,
+    "maxManifestBytes": 16384,
+    "maxTotalBytes": 98304
+  }
+}

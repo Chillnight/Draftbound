@@ -1,0 +1,117 @@
+/* W7-BackupRecovery: storage overview and settings (R-50, R-53, R-54, R-70..R-73).
+   Colour tokens: light values on :root, dark values on html[data-theme=dark] (same convention as theme.css).
+   Stage colours are never the only signal: every bar has a legend, a text label and a marked current stage. */
+:root{--storage-page:#f4f5f4;--storage-card:#ffffff;--storage-text:#243134;--storage-muted:#56635f;--storage-line:#d5ddda;--storage-calm:#2e7d4f;--storage-yellow:#9a6b00;--storage-orange:#b5520a;--storage-red:#b3261e;--storage-darkred:#5c0f0f;--storage-edge:#5c0f0f;--storage-focus:#243134;--storage-error:#a13b34}
+html[data-theme=dark]{--storage-page:#171d22;--storage-card:#222d33;--storage-text:#d9e4e0;--storage-muted:#a5b8b8;--storage-line:#455b5b;--storage-calm:#5fbf86;--storage-yellow:#e0b84a;--storage-orange:#f0954a;--storage-red:#ef6f63;--storage-darkred:#9c3129;--storage-edge:#f0a39b;--storage-focus:#d9e4e0;--storage-error:#f1a097}
+.storage-page{display:grid;gap:26px;min-width:0;color:var(--storage-text)}
+.storage-overview,.storage-settings{display:grid;gap:14px;min-width:0;color:var(--storage-text)}
+.storage-run:empty{display:none}
+.storage-run-body{display:grid;gap:10px;min-width:0}
+.storage-run-note{margin:0;color:var(--storage-muted);overflow-wrap:anywhere}
+.storage-title,.storage-settings-title{margin:0;font-weight:600}
+.storage-title{font-size:1.2rem}
+.storage-settings-title{font-size:1.05rem}
+.storage-actions,.storage-plan-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.storage-measured,.storage-note,.storage-legend-note,.storage-progress,.storage-counts{margin:0;color:var(--storage-muted);overflow-wrap:anywhere}
+.storage-error{margin:0;color:var(--storage-error);font-size:.86rem;line-height:1.5;overflow-wrap:anywhere}
+.storage-content{display:grid;gap:12px;min-width:0}
+.storage-total,.storage-area,.storage-place,.storage-status,.storage-legend,.storage-plan-option{display:grid;gap:6px;min-width:0;background:var(--storage-card);border:1px solid var(--storage-line);border-radius:8px;padding:14px 16px}
+.storage-total-title,.storage-legend-title{margin:0;font-size:.95rem;font-weight:600}
+.storage-total-value{margin:0;font-size:1.25rem;font-weight:600;overflow-wrap:anywhere}
+.storage-areas{list-style:none;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.storage-area-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;min-width:0}
+.storage-area-title{font-size:.95rem;overflow-wrap:anywhere}
+.storage-area-value{font-weight:600;overflow-wrap:anywhere}
+.storage-area-detail,.storage-free,.storage-stage{margin:0;font-size:.82rem;color:var(--storage-muted);overflow-wrap:anywhere}
+.storage-bar{display:flex;align-items:center;gap:3px;margin-top:6px;min-width:0}
+.storage-seg{flex:1 1 0;height:12px;min-width:0;border-radius:3px}
+.storage-seg.is-current{height:18px;outline:2px solid var(--storage-focus);outline-offset:2px}
+.storage-band-calm{background:var(--storage-calm)}
+.storage-band-yellow{background:var(--storage-yellow)}
+.storage-band-orange{background:var(--storage-orange)}
+.storage-band-red{background:var(--storage-red)}
+.storage-band-darkred{background:var(--storage-darkred)}
+.storage-band-darkred.storage-seg,.storage-band-darkred.storage-swatch{box-shadow:inset 0 0 0 1px var(--storage-edge)}
+.storage-legend-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+.storage-legend-item{display:flex;align-items:center;gap:8px;font-size:.86rem;min-width:0;overflow-wrap:anywhere}
+.storage-swatch{display:inline-block;flex:none;width:14px;height:14px;border-radius:3px}
+.storage-place-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.storage-place-title{font-size:.95rem;overflow-wrap:anywhere}
+.storage-badge{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--storage-line);color:var(--storage-text)}
+.storage-place-path{margin:0;font-family:Consolas,"Cascadia Mono",monospace;font-size:.8rem;line-height:1.5;color:var(--storage-text);overflow-wrap:anywhere}
+.storage-hint{margin:0;padding-left:9px;border-left:3px solid var(--storage-line);font-size:.84rem;line-height:1.5;color:var(--storage-text);overflow-wrap:anywhere}
+.storage-switch{display:flex;align-items:center;gap:8px;font-size:.9rem;min-width:0}
+.storage-switch input{width:16px;height:16px;margin:0;flex:none}
+.storage-change{justify-self:start}
+.storage-status{border-left:4px solid var(--storage-orange)}
+.storage-status p{margin:0;overflow-wrap:anywhere}
+.storage-plan{display:grid;gap:12px;min-width:0}
+.storage-plan p{margin:0;overflow-wrap:anywhere}
+.storage-plan-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.storage-plan-option h3{margin:0;font-size:.92rem}
+.storage-conflicts{margin:0;padding-left:18px;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}
+.storage-run,.storage-result{display:grid;gap:12px;min-width:0}
+.storage-run p,.storage-result p{margin:0;overflow-wrap:anywhere}
+.storage-meter{width:100%;height:12px;min-width:0}
+.storage-primary,.storage-foreign-box,.storage-locks{display:grid;gap:8px;min-width:0}
+.storage-primary p,.storage-foreign-box p,.storage-running,.storage-off-note{margin:0;overflow-wrap:anywhere}
+.storage-incomplete{display:grid;gap:6px;min-width:0;background:var(--storage-card);border:1px solid var(--storage-line);border-left:4px solid var(--storage-error);border-radius:8px;padding:12px 14px}
+.storage-incomplete strong{color:var(--storage-error);font-weight:600;overflow-wrap:anywhere}
+.storage-incomplete p,.storage-incomplete li{margin:0;overflow-wrap:anywhere}
+.storage-incomplete ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.5}
+.storage-foreign{color:var(--storage-text);border-left:3px solid var(--storage-orange);padding-left:9px;line-height:1.5}
+.storage-lock-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.storage-lock{display:grid;gap:6px;min-width:0;background:var(--storage-card);border:1px solid var(--storage-line);border-radius:8px;padding:12px 14px}
+.storage-lock p{margin:0;overflow-wrap:anywhere}
+.storage-lock-warning{border-left:4px solid var(--storage-error);padding-left:10px}
+.storage-lock-warning p{color:var(--storage-text);line-height:1.5}
+@media (max-width:600px){
+ .storage-plan-options{grid-template-columns:1fr}
+ .storage-actions button,.storage-plan-actions button{flex:1 1 auto}
+}
+.conversion-backups{display:grid;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--storage-line);min-width:0;color:var(--storage-text)}
+.conversion-backups>h3,.conversion-backups>p{margin:0}
+.conversion-backup-list{display:grid;gap:10px;min-width:0}
+.conversion-backup-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;align-items:center;padding:12px 14px;background:var(--storage-card);border:1px solid var(--storage-line);border-radius:8px;min-width:0}
+.conversion-backup-card strong{overflow-wrap:anywhere;font-weight:600}
+.conversion-backup-card small{grid-column:1;color:var(--storage-muted);font-size:.82rem;overflow-wrap:anywhere}
+.conversion-backup-card button{grid-column:2;grid-row:1 / span 2}
+.conversion-backups .storage-error{color:var(--storage-error)}
+.conversion-technical-details{margin-top:8px;color:var(--storage-muted)}
+.conversion-technical-details summary{cursor:pointer}
+.conversion-technical-details pre{max-height:24vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font: .78rem/1.5 ui-monospace,Consolas,monospace}
+.conversion-progress{width:100%;height:12px;min-width:0}
+@media (max-width:600px){
+
+ .conversion-backup-card{grid-template-columns:1fr}
+ .conversion-backup-card small,.conversion-backup-card button{grid-column:1;grid-row:auto}
+}
+/* W7-BackupRecovery: "Dein Projekt sichern" in the desktop app (R-01 … R-95). Every rule carries the .backup-panel prefix; colours come from the storage tokens above. */
+.backup-panel,.backup-panel-run-body,.backup-panel-section,.backup-panel-restore,.backup-panel-legacy{display:grid;gap:10px;min-width:0;color:var(--storage-text)}
+.backup-panel{gap:16px}
+.backup-panel-run:empty{display:none}
+.backup-panel-heading{margin:0;font-size:1rem;font-weight:600;overflow-wrap:anywhere}
+.backup-panel p{margin:0;overflow-wrap:anywhere}
+.backup-panel-helper{color:var(--storage-muted);font-size:.9rem;line-height:1.5}
+.backup-panel-warning{color:var(--storage-error);font-size:.9rem;line-height:1.5}
+.backup-panel-error{color:var(--storage-error);font-size:.86rem;line-height:1.5}
+.backup-panel-note,.backup-panel-result,.backup-panel-progress,.backup-panel-counts{color:var(--storage-text);line-height:1.5}
+.backup-panel-actions,.backup-panel-options{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.backup-panel-options{flex-direction:column;align-items:flex-start}
+.backup-panel-option{display:flex;align-items:center;gap:8px;font-size:.9rem;min-width:0}
+.backup-panel-option input{width:16px;height:16px;margin:0;flex:none}
+.backup-panel-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.backup-panel-item,.backup-panel-result-box,.backup-panel-incomplete,.backup-panel-status{display:grid;gap:6px;min-width:0;background:var(--storage-card);border:1px solid var(--storage-line);border-radius:8px;padding:12px 14px}
+.backup-panel-item strong,.backup-panel-status strong,.backup-panel-incomplete strong{overflow-wrap:anywhere;font-weight:600}
+.backup-panel-item.is-incomplete,.backup-panel-incomplete,.backup-panel-status{border-left:4px solid var(--storage-error)}
+.backup-panel-item.is-invalid{border-left:4px solid var(--storage-line)}
+.backup-panel-incomplete strong{color:var(--storage-error)}
+.backup-panel-detail{margin:0;padding-left:18px;font-size:.86rem;line-height:1.5;overflow-wrap:anywhere}
+.backup-panel-badge{justify-self:start;font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--storage-line);color:var(--storage-text)}
+.backup-panel-badge.is-warning{border-color:var(--storage-error);color:var(--storage-error)}
+.backup-panel-restore{gap:8px}
+.backup-panel-meter{width:100%;height:12px;min-width:0}
+.backup-panel-dismiss{justify-self:start}
+@media (max-width:600px){
+ .backup-panel-actions button,.backup-panel-run button{flex:1 1 auto}
+}

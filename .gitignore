@@ -1,0 +1,48 @@
+# Dependencies and build output
+/node_modules/
+/release/
+/test-output/
+/test-tmp/
+/coverage/
+**/target/
+*.log
+*.tsbuildinfo
+
+# Local data and settings
+/data/*
+!/data/external/
+/data/external/*
+!/data/external/openthesaurus/
+/data/external/openthesaurus/*
+!/data/external/openthesaurus/OpenThesaurus-Textversion.zip
+/user-data/
+/backups/
+/qa032/
+*.draftbound
+*.draftbound-backup
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+release-repository.json
+electron-builder.env
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Local tooling and operating system files
+/.claude/
+/.codex/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep local compiler paths and scratch profiles out of Git.
+/language-engine/orthos-grammar/core/dist/*.wasm
+/.draftbound-dev/
+/release-config.json

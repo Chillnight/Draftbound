@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "runtimeVersion": "2026.10.5",
+  "file": "delta.json",
+  "sha256": "097491239fba55e39f1c09443e066024df7c0eea8646fd77611a52a6824ffa4b",
+  "bytes": 497872,
+  "entries": 1855,
+  "analyses": 5429,
+  "license": "CC-BY-SA-4.0",
+  "reviewBasis": "phase7 gate (12 records) + claude-language-expansion-20261009 + claude-language-corrections-20261009 LEXICON-REVIEW.json + w6-review-basis.json"
+}

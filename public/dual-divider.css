@@ -1,0 +1,56 @@
+/* The separator overlays the existing gutter: no new column, margin or
+   editor reparenting, and the natural width is unchanged until resized. */
+#manuscript-view[data-dual-divider] { position: relative; }
+#manuscript-view[data-dual-divider="tool"]:not([hidden]) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--manuscript-dual-right, 1fr));
+}
+#manuscript-view[data-dual-divider="reference"][data-dual-custom] > #inspector {
+  width: var(--manuscript-dual-right);
+  min-width: 0;
+  max-width: none;
+  flex: 0 0 var(--manuscript-dual-right);
+}
+.manuscript-dual-divider {
+  position: absolute;
+  z-index: 4;
+  inset-block: 0;
+  width: 14px;
+  transform: translateX(-50%);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  outline: 0;
+}
+.manuscript-dual-divider[hidden] { display: none; }
+.manuscript-dual-divider::before, .manuscript-dual-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 9px;
+  pointer-events: none;
+}
+.manuscript-dual-divider::before {
+  width: 1px;
+  inset-block: 8px;
+  background: transparent;
+}
+.manuscript-dual-divider::after {
+  width: 4px;
+  height: 36px;
+  top: calc(50% - 18px);
+  background: var(--muted, #777);
+  opacity: .52;
+}
+.manuscript-dual-divider:is(:hover, :focus-visible)::before,
+.dragging-dual-divider > .manuscript-dual-divider::before {
+  background: var(--accent, #427769);
+}
+.manuscript-dual-divider:is(:hover, :focus-visible)::after,
+.dragging-dual-divider > .manuscript-dual-divider::after {
+  background: var(--accent, #427769);
+  opacity: 1;
+}
+.dragging-dual-divider { cursor: col-resize; user-select: none; }
+@media (forced-colors: active) { .manuscript-dual-divider::after { background: ButtonText; } }
+@media print { .manuscript-dual-divider { display: none !important; } }

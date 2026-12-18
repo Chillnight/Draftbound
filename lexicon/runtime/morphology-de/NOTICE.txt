@@ -1,0 +1,7 @@
+Draftbound morphology data (lexicon/runtime/morphology-de)
+
+The files german.dict, german_synth.dict, german.info and german_synth.info are extracted unmodified from
+LanguageTool's dependency de.danielnaber:german-pos-dict 1.2.4, licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International license (https://creativecommons.org/licenses/by-sa/4.0/).
+Attribution: German POS dictionary by Daniel Naber and contributors (Morphy-derived data).
+The jar of the LanguageTool distribution that contained this component is no longer shipped; these extracted dictionaries are the only copy in the application.

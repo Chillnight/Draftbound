@@ -1,0 +1,55 @@
+{
+  "downloadedAt": "2026-10-03T21:52:41.920Z",
+  "files": [
+    {
+      "file": "de_AT_frami.aff",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/de_AT_frami.aff",
+      "sha256": "8b428f6215e36e145626e3d150cd0ffe273e1ad9a9ec0a1bbd31ee468ee39edc"
+    },
+    {
+      "file": "de_AT_frami.dic",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/de_AT_frami.dic",
+      "sha256": "d821e0a5a029b66df696c982a4cd55eb792139c33716ccbde364941db2448cbb"
+    },
+    {
+      "file": "de_DE_frami.aff",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/de_DE_frami.aff",
+      "sha256": "646bf3333ac69c23e9d794533ee5241d6f755c359e8fe10a648f87613743d594"
+    },
+    {
+      "file": "de_DE_frami.dic",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/de_DE_frami.dic",
+      "sha256": "4ca3c958b0e5545910999bc246f668840bf8ede3df8e5e6790d05edd5a586c38"
+    },
+    {
+      "file": "de_CH_frami.aff",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/de_CH_frami.aff",
+      "sha256": "d86884be4c3f07e5e08057884856feabf2872b4e2f90a587a11376082bc4126b"
+    },
+    {
+      "file": "de_CH_frami.dic",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/de_CH_frami.dic",
+      "sha256": "80a4df38cdc3e16d2f042f8eba4a99668ab9c075662e4262c62f8bba46c7bd16"
+    },
+    {
+      "file": "COPYING_GPLv2",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/COPYING_GPLv2",
+      "sha256": "e7431ac20e815b6797369e802f9e4bb1b0082485060d8b096235f035d741bd89"
+    },
+    {
+      "file": "COPYING_GPLv3",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/COPYING_GPLv3",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "COPYING_LGPL_v2.1.txt",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/COPYING_LGPL_v2.1.txt",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    {
+      "file": "README_de_DE_frami.txt",
+      "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/README_de_DE_frami.txt",
+      "sha256": "c141f4f79c428b7348b5012836f4ad3db4d124f288f15effc22696dc876512ae"
+    }
+  ]
+}

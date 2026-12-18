@@ -1,0 +1,57 @@
+@import url("./section-editor.css");
+
+html, body { height:100%; overflow:hidden; }
+body { display:flex; flex-direction:row; width:100%; min-width:0; margin:0; padding:0; }
+body #section-workspace { flex:1 1 auto; min-width:0; }
+.range-navigator {
+  display:flex;
+  flex:0 0 clamp(215px, 19vw, 275px);
+  flex-direction:column;
+  min-height:0;
+  gap:12px;
+  padding:18px 14px;
+  box-sizing:border-box;
+  overflow:auto;
+  background:#173136;
+  color:#e7f2ee;
+  font:14px/1.45 "Segoe UI",sans-serif;
+  overflow-wrap:anywhere;
+}
+.range-navigator :is(button,select,summary) {
+  color:inherit;
+  background:transparent;
+  font:inherit;
+  border:1px solid transparent;
+  cursor:pointer;
+  border-radius:6px;
+  text-align:left;
+  min-height:32px;
+  padding:5px 8px;
+  white-space:normal;
+}
+.range-navigator :is(button,select,summary):hover { background:#29484b; }
+.range-navigator :is(button,select,summary):focus-visible { outline:2px solid #9de0c9; }
+.range-navigator .range-brand {
+  display:flex;align-items:center;gap:10px;font-size:19px;font-weight:650;letter-spacing:-.4px
+}
+.range-navigator .range-brand img { width:32px;height:32px; }
+.range-navigator .range-title { padding:8px 8px 0; font-size:16px; }
+.range-navigator .range-mode { padding:0 8px;font-size:12px;color:#a6dacd; }
+.range-navigator .range-details { color:#bcd3d2;font-size:12px; }
+.range-navigator p { font-size:13px; white-space:pre-wrap; padding:0 8px; line-height:1.55; }
+.range-navigator select { background:#24464a;border-color:#466166;width:100%; }
+.range-navigator nav { flex:1 1 auto; min-height:100px; overflow:auto; }
+.range-navigator nav button { display:block;width:100%; padding-inline-start:18px; }
+.range-navigator nav strong { display:block;margin:10px 8px 4px; color:#bcd4d2; }
+.range-navigator .range-pages:not([hidden]) { display:flex;align-items:center;justify-content:space-between;font-size:12px; }
+.range-pages button { font-size:20px; }
+.range-navigator .range-message:empty { display:none; }
+body.hide-navigation .range-navigator { display:none; }
+@media (max-width:1050px) {
+  body:not(.show-navigation) .range-navigator { display:none; }
+  body.show-navigation .range-navigator { flex-basis:205px; }
+  .section-heading { flex-wrap:wrap; }
+}
+@media (max-width:800px) {
+  body.show-navigation .range-navigator { position:fixed;inset:50px 0 0;width:100%;z-index:10; }
+}

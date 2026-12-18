@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "reportId": "enrichment-spelling-policy-20261006-intresse-web-sourcefacts-v1",
+  "sourceBatchId": "enrichment-spelling-policy-20261006-v1",
+  "retrievedDate": "2026-10-06",
+  "referenceOnly": true,
+  "sourceIdsAreStagedLookupIds": true,
+  "sourceReviewAddendum": {
+    "path": "lexicon/review/enrichment-source-scope-addendum-20261006-v1.md",
+    "sha256": "40f0cd914f05292a625a368f0b35ba0cf83fac1f485ce46711821e0ccf88af85"
+  },
+  "observation": {
+    "source": "DUDEN",
+    "sourceURL": "https://www.duden.de/haeufige_fehler/Interresse",
+    "retrieved": "2026-10-06",
+    "mainErrorHeadword": "Interresse",
+    "sourceSection": "Weitere falsche Varianten",
+    "otherIncorrectVariant": "Intresse",
+    "correctionTarget": "Interesse",
+    "relation": "other-false-variant-listed-under-error-headword",
+    "evidence": "The page heading is Interresse; a separate “Weitere falsche Varianten” section lists Intresse; the correction link is Interesse and leads to the correct lemma.",
+    "sourceFactId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target",
+    "sourceFactSha256": "d03087149ac75d6ac64f21e9c14f132ce0b6026d5a691622b32081ccc39bb1d8",
+    "sourceFactHashMeaning": "SHA-256 of JSON.stringify(confirmedFacts[0]) in this artifact; not a hash of webpage, HTML, PDF, or downloaded source bytes."
+  },
+  "lookups": [
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "lookupKey": "DUDEN:Interresse:Weitere-falsche-Varianten:Intresse:Interesse",
+      "reference": "https://www.duden.de/haeufige_fehler/Interresse",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "KNOWN_MISSPELLING",
+        "correctionTarget": "Interesse"
+      },
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "relation": {
+        "mainErrorHeadword": "Interresse",
+        "otherIncorrectVariant": "Intresse",
+        "correctionTarget": "Interesse",
+        "sourceSection": "Weitere falsche Varianten"
+      }
+    }
+  ],
+  "confirmedFacts": [
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Interresse",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden page heading: Interresse. Under “Weitere falsche Varianten” it lists Intresse. The correction link is Interesse and leads to the correct lemma.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse-interresse-variant:fact:wrong-variant-target",
+      "subjectKey": "Intresse",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING",
+      "mainErrorHeadword": "Interresse",
+      "otherIncorrectVariant": "Intresse",
+      "correctionTarget": "Interesse",
+      "relation": "other-false-variant-listed-under-error-headword",
+      "sourceSection": "Weitere falsche Varianten"
+    }
+  ],
+  "limitations": [
+    "This is an exact source-relation observation for Intresse as a false variant under the Interresse entry. It does not create an Interresse spelling policy.",
+    "The fact checksum pins the serialized observation object only; no source-page bytes were downloaded or hashed."
+  ]
+}

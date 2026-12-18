@@ -1,0 +1,327 @@
+// W7-GrammatikEngine: Wortlisten der Regeln (Owner Paket D), vorbehaltlich C0.
+// Uebernommen aus messung/g1/wasm/orthos-grammar-g1/src/lists.rs (erzeugt aus language-engine/german-syntax.mjs,
+// SHA-256 0572592db7bb02179ffdbf543915a26448d73c360a438f747ecd0f066fd7e49b = aktueller Quelltext). Jede Liste sortiert,
+// dublettenfrei; Pruefung per binaerer Suche (JS Set.has = exakter Zeichenvergleich). Listen ohne Regelbezug entfallen.
+
+pub static INTERROGATIVES: &[&str] = &[
+    "wann", "warum", "was", "welche", "welchem", "welchen", "welcher", "welches", "wem", "wen",
+    "wer", "weshalb", "wessen", "weswegen", "wie", "wieso", "wo", "woher", "wohin", "womit",
+    "wozu",
+];
+
+pub static REPORTING: &[&str] = &[
+    "behaupte",
+    "behauptet",
+    "dachte",
+    "dachten",
+    "denke",
+    "denken",
+    "denkst",
+    "denkt",
+    "finde",
+    "finden",
+    "findest",
+    "findet",
+    "fürchte",
+    "fürchtet",
+    "glaube",
+    "glauben",
+    "glaubst",
+    "glaubt",
+    "hoffe",
+    "hoffen",
+    "hoffst",
+    "hofft",
+    "meine",
+    "meinen",
+    "meinst",
+    "meint",
+    "sage",
+    "sagen",
+    "sagst",
+    "sagt",
+    "sagte",
+    "schätze",
+    "vermute",
+    "vermutet",
+    "weiß",
+    "weißt",
+    "wette",
+    "wissen",
+    "wusste",
+];
+
+// RA: „daß“ zählt in allen Subjunktionslisten wie „dass“ (Schreibung 1996 und 1901, Ersatz „daß“); sortiert nach „dass“.
+pub static SAFE_SUBJUNCTIONS: &[&str] = &[
+    "dass",
+    "daß",
+    "falls",
+    "nachdem",
+    "ob",
+    "obgleich",
+    "obschon",
+    "obwohl",
+    "sodass",
+    "sofern",
+    "weil",
+    "wenngleich",
+];
+
+pub static LEADING_SUBJUNCTIONS: &[&str] = &[
+    "als",
+    "bevor",
+    "bis",
+    "da",
+    "damit",
+    "dass",
+    "daß",
+    "ehe",
+    "falls",
+    "indem",
+    "nachdem",
+    "ob",
+    "obgleich",
+    "obschon",
+    "obwohl",
+    "seit",
+    "seitdem",
+    "sobald",
+    "sofern",
+    "solange",
+    "weil",
+    "wenn",
+    "wenngleich",
+    "während",
+];
+
+pub static NO_COMMA_BEFORE_SUBJUNCTION: &[&str] = &[
+    "aber",
+    "allein",
+    "als",
+    "also",
+    "anstatt",
+    "auch",
+    "ausgerechnet",
+    "außer",
+    "besonders",
+    "beziehungsweise",
+    "bloß",
+    "bzw",
+    "dann",
+    "denn",
+    "doch",
+    "eben",
+    "einfach",
+    "erst",
+    "etwa",
+    "gerade",
+    "hauptsächlich",
+    "insbesondere",
+    "je",
+    "jedoch",
+    "nicht",
+    "noch",
+    "nur",
+    "oder",
+    "ohne",
+    "schon",
+    "selbst",
+    "so",
+    "sogar",
+    "sondern",
+    "sowie",
+    "spätestens",
+    "statt",
+    "und",
+    "vielleicht",
+    "vor",
+    "vorzüglich",
+    "wie",
+    "zumal",
+    "überhaupt",
+];
+
+pub static INFINITIVE_INTRODUCERS: &[&str] = &["anstatt", "ohne", "statt", "um"];
+
+pub static BARE_INFINITIVE_VERBS: &[&str] = &[
+    "bleiben", "fahren", "fühlen", "gehen", "heißen", "helfen", "hören", "kommen", "lassen",
+    "lernen", "machen", "sehen", "spüren", "werden",
+];
+
+pub static TEMPORAL_SUBJUNCTIONS: &[&str] = &[
+    "bevor", "bis", "ehe", "nachdem", "seit", "seitdem", "sobald", "wenn", "während",
+];
+
+pub static GUARDED_SUBJUNCTIONS: &[&str] = &[
+    "bevor", "bis", "ehe", "seitdem", "sobald", "solange", "wenn", "während",
+];
+
+pub static INDIRECT_QUESTION_WORDS: &[&str] = &["wann", "warum", "weshalb", "weswegen", "wieso"];
+
+pub static CLAUSE_END_REQUIRED: &[&str] = &[
+    "bevor", "bis", "ehe", "ob", "seitdem", "sobald", "solange", "wann", "wenn", "während",
+];
+
+pub static TIME_ADVERBS: &[&str] = &[
+    "bald",
+    "direkt",
+    "einfach",
+    "erst",
+    "genau",
+    "gerade",
+    "gleich",
+    "hauptsächlich",
+    "insbesondere",
+    "kaum",
+    "kurz",
+    "lange",
+    "schon",
+    "sofort",
+    "speziell",
+    "teilweise",
+    "unmittelbar",
+    "vornehmlich",
+];
+
+pub static REFLEXIVES: &[&str] = &["dich", "euch", "mich", "sich", "uns"];
+
+pub static PREP_UM_NOUNS: &[&str] = &[
+    "Angst",
+    "Bewerbung",
+    "Bitte",
+    "Ecke",
+    "Frage",
+    "Gedanken",
+    "Grad",
+    "Haaresbreite",
+    "Kampf",
+    "Prozent",
+    "Sorge",
+    "Sorgen",
+    "Streit",
+    "Stück",
+    "Wettbewerb",
+];
+
+pub static ZU_GOVERNORS: &[&str] = &[
+    "Absicht",
+    "Aufgabe",
+    "Chance",
+    "Fähigkeit",
+    "Gelegenheit",
+    "Kraft",
+    "Lust",
+    "Mut",
+    "Möglichkeit",
+    "Pflicht",
+    "Plan",
+    "Recht",
+    "Versuch",
+    "Wunsch",
+    "Zeit",
+    "Ziel",
+    "anfangen",
+    "aufhören",
+    "beginnen",
+    "beschließen",
+    "bitten",
+    "bleiben",
+    "brauchen",
+    "drohen",
+    "empfehlen",
+    "erlauben",
+    "gelingen",
+    "glauben",
+    "haben",
+    "hoffen",
+    "pflegen",
+    "planen",
+    "raten",
+    "scheinen",
+    "sein",
+    "verbieten",
+    "vergessen",
+    "vermögen",
+    "versprechen",
+    "verstehen",
+    "versuchen",
+    "vorhaben",
+    "wagen",
+    "wissen",
+    "wünschen",
+];
+
+pub static MAIN_CLAUSE_FOCUS: &[&str] = &[
+    "bestimmt",
+    "eigentlich",
+    "natürlich",
+    "nicht",
+    "sicher",
+    "vielleicht",
+    "wirklich",
+    "wohl",
+];
+
+pub static COMPLEMENT_FOCUS: &[&str] = &[
+    "allein",
+    "auch",
+    "besonders",
+    "bloß",
+    "eben",
+    "erst",
+    "etwa",
+    "gerade",
+    "noch",
+    "nur",
+    "schon",
+    "selbst",
+    "sogar",
+];
+
+pub static COMPLEMENT_VERBS: &[&str] = &[
+    "ahnen",
+    "behaupten",
+    "bemerken",
+    "bezweifeln",
+    "denken",
+    "erkennen",
+    "erklären",
+    "erzählen",
+    "finden",
+    "fragen",
+    "fühlen",
+    "fürchten",
+    "glauben",
+    "hoffen",
+    "hören",
+    "meinen",
+    "merken",
+    "sagen",
+    "sehen",
+    "spüren",
+    "vergessen",
+    "vermuten",
+    "verstehen",
+    "wissen",
+    "wünschen",
+    "zeigen",
+    "überlegen",
+];
+
+pub static COPULAS: &[&str] = &["bleiben", "scheinen", "sein", "werden", "wirken"];
+
+pub static TWO_WORD_INTRODUCERS: &[&str] = &[
+    "erst recht",
+    "jedes mal",
+    "nicht zuletzt",
+    "und zwar",
+    "unter anderem",
+    "vor allem",
+    "zum beispiel",
+    "zum teil",
+];
+
+/// Mitgliedschaft in einer sortierten Liste (binaere Suche). Exakter Zeichenvergleich, wie JS Set.has.
+pub fn has(list: &[&str], s: &str) -> bool {
+    list.binary_search(&s).is_ok()
+}

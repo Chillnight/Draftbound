@@ -1,0 +1,136 @@
+
+#draftbound-library{--paper:light-dark(#f8f8f4,#161e23);--ink:light-dark(#182d32,#eef3f1);--quiet:light-dark(#51676a,#b1c2c8);--line:light-dark(#dce4df,#304046);--panel:light-dark(#ebf2ed,#203237);--teal:light-dark(#155d57,#92cfc2);--key:light-dark(#1c675e,#99d8ca);--keytext:light-dark(#fff,#112e29);--sun:light-dark(#f1cb85,#ddba82);--reading-width:clamp(1240px,57vw,1700px);--space:max(clamp(14px,4vw,48px),calc((100% - var(--reading-width))/2));position:relative;container-type:inline-size;font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100%;overflow:clip}
+#draftbound-library *{box-sizing:border-box}
+#draftbound-library header,#draftbound-library nav,#draftbound-library .brand,#draftbound-library .resume,#draftbound-library .heading,#draftbound-library footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#draftbound-library header,#draftbound-library .heading,#draftbound-library footer{justify-content:space-between}
+#draftbound-library header{border-bottom:1px solid var(--line);padding:12px var(--space)}
+#draftbound-library .brand{font:23px Georgia,serif;letter-spacing:-.6px;gap:10px}
+#draftbound-library .brand svg{color:var(--teal)}
+#draftbound-library nav{gap:4px}
+#draftbound-library button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;font:500 13px/1.35 'Segoe UI',system-ui,sans-serif;color:inherit;background:transparent;border:0;border-radius:7px;padding:8px 11px;text-align:left;overflow-wrap:anywhere}
+#draftbound-library button:hover{background:color-mix(in srgb,var(--teal) 12%,transparent)}
+#draftbound-library button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+#draftbound-library main{padding:20px var(--space) 8px}
+#draftbound-library .focusbook{position:relative;isolation:isolate;border-radius:10px;overflow:hidden;padding:22px clamp(16px,3vw,34px);background:var(--panel)}
+#draftbound-library .art{position:absolute;height:100%;width:min(48%,440px);inset:0 0 0 auto;color:light-dark(#4e8481,#598d8b);mask-image:linear-gradient(to right,transparent,#000 38%);z-index:-1}
+#draftbound-library h1,#draftbound-library h2{color:var(--ink);text-wrap:balance;margin:0;font:normal 21px/1.2 Georgia,serif}
+#draftbound-library h1{font-size:clamp(24px,3.8vw,33px);letter-spacing:-.55px;margin:6px 0 4px;max-width:62%}
+#draftbound-library .eyebrow{font-size:11px;letter-spacing:1.55px;text-transform:uppercase;color:var(--teal);font-weight:600}
+#draftbound-library .meta,#draftbound-library .heading span,#draftbound-library time,#draftbound-library footer{color:var(--quiet);font-size:12px}
+#draftbound-library .resume{margin-top:16px;gap:6px}
+#draftbound-library .resume button:not(.write){background:var(--panel)}
+#draftbound-library .write{background:var(--key);color:var(--keytext);padding:10px 16px;font-weight:600;gap:12px}
+#draftbound-library button.write:hover{background:var(--key);color:var(--keytext);filter:brightness(.93)}
+#draftbound-library .resume button:not(.write):hover{text-decoration:underline}
+#draftbound-library .heading{padding:20px 4px 11px;border-bottom:1px solid var(--line)}
+#draftbound-library .shelf button{width:100%;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;min-height:var(--row);padding:8px 5px;border-bottom:1px solid var(--line);border-radius:0;font:400 16px/1.3 Georgia,serif}
+#draftbound-library .spine{border-radius:2px 3px 3px 2px;background:var(--book);height:23px;width:16px;box-shadow:inset 3px 0 0 #0002,inset 4px 0 0 #fff3;display:grid;align-content:center;justify-items:center}
+#draftbound-library .spine:after{content:"";width:6px;height:7px;margin-left:3px;border-block:1px solid #fff9}
+#draftbound-library time{font-family:'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#draftbound-library footer{padding-top:7px}
+#draftbound-library footer button{font-size:12px;padding-inline:4px}
+@container (max-width:620px){
+  #draftbound-library .art{width:39%;opacity:.56}
+  #draftbound-library header{gap:5px}
+  #draftbound-library nav{width:100%;justify-content:space-between}
+  #draftbound-library nav button{gap:4px;padding-inline:5px}
+  #draftbound-library .heading span{display:none}
+  #draftbound-library .shelf button{font-size:15px;gap:8px}
+  #draftbound-library .resume{gap:3px}
+}
+@container (max-width:480px){
+  #draftbound-library .art{height:85px;width:37%;opacity:.45}
+  #draftbound-library h1{max-width:85%}
+  #draftbound-library .meta{max-width:91%}
+  #draftbound-library .resume button:not(.write){padding-inline:1px}
+  #draftbound-library nav button:not([aria-label]) svg{display:none}
+  #draftbound-library header{padding-bottom:4px}
+  #draftbound-library main{padding-top:12px}
+}
+@media(pointer:coarse){#draftbound-library button{min-height:44px}}
+
+#library-screen.with-launcher{padding:0;background:var(--paper);overflow:auto;scrollbar-gutter:stable both-edges}
+#library-screen.with-launcher:not(:has(.library-navigation)){scrollbar-gutter:auto}
+#draftbound-library{color-scheme:light;--row:47px;margin:0;text-align:left;max-width:none;letter-spacing:normal}
+html[data-theme=dark] #draftbound-library{color-scheme:dark}
+#draftbound-library .brand{margin:0;background:none;padding:0;min-height:0;color:var(--ink);border:none;display:flex}
+#draftbound-library .brand span,#draftbound-library .art-host{display:contents}
+#draftbound-library nav{margin:0;justify-content:flex-end}
+#draftbound-library main{display:block;width:100%;height:auto;overflow:visible;min-width:0;background:none}
+#draftbound-library button{margin:0;box-shadow:none;cursor:pointer;letter-spacing:normal}
+#draftbound-library [hidden]{display:none!important}
+#draftbound-library .shelf button{align-items:center;justify-items:stretch;white-space:normal}
+#draftbound-library .title,#draftbound-library h1,#draftbound-library .meta{overflow-wrap:anywhere;white-space:normal}
+#draftbound-library h1,#draftbound-library .meta{max-width:60%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#draftbound-library .title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#draftbound-library .glyph{display:inline-flex;align-items:center}
+#draftbound-library .shelf time{text-align:right}
+#draftbound-library .meta{min-height:17px}
+#draftbound-library .library-navigation{position:static;padding:3px var(--space);display:flex;flex-wrap:wrap}
+#draftbound-library .retry{font-size:13px;padding:4px 0;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+#draftbound-library .retry button{text-decoration:underline;color:var(--teal)}
+#draftbound-library .heading button{font-size:12px;min-height:24px;padding:2px 6px;color:var(--quiet)}
+#draftbound-library .resume .write:focus-visible{outline-offset:3px}
+#draftbound-library .shelf button:focus-visible{outline-offset:-2px}
+#draftbound-library .hint{color:var(--quiet);font:12px/1.35 "Segoe UI",sans-serif;display:block}
+#draftbound-library .bookinfo,.shelf time{font-variant-numeric:tabular-nums}
+#draftbound-library .bookinfo>h1{cursor:default}
+#draftbound-library .art{pointer-events:none}
+#draftbound-library .retry span{color:var(--quiet)}
+#draftbound-library .library-navigation{width:100%;padding:0}
+@container(max-width:620px){
+ #draftbound-library nav{justify-content:space-between}
+ #draftbound-library .art{opacity:.42}
+}
+@container(max-width:480px){
+ #draftbound-library h1,#draftbound-library .meta{max-width:90%}
+ #draftbound-library nav .glyph{display:none}
+ #draftbound-library nav .settings .glyph{display:inline-flex}
+ #draftbound-library .shelf button{grid-template-columns:16px minmax(0,1fr) auto}
+}
+/* Keep the artwork in proportion to the banner. With little vertical space,
+   tighten gaps before reducing row height. */
+@media (min-height:820px) and (min-width:1200px){
+  #draftbound-library{--row:clamp(52px,5.5vh,68px)}
+  #draftbound-library header{padding-block:16px}
+  #draftbound-library main{padding-top:clamp(24px,3.2vh,70px)}
+  #draftbound-library .focusbook{padding-block:clamp(33px,4.2vh,65px);padding-inline:clamp(32px,2.4vw,65px)}
+  #draftbound-library .art{width:min(48%,clamp(485px,calc(350px + 17vh),645px))}
+  #draftbound-library h1{font-size:clamp(35px,2.25vw,48px)}
+  #draftbound-library h2{font-size:clamp(22px,1.3vw,30px)}
+  #draftbound-library .heading{padding:clamp(24px,3vh,44px) 5px 15px}
+  #draftbound-library .shelf button{font-size:clamp(17px,1vw,22px);gap:16px}
+  #draftbound-library button{font-size:clamp(14px,.8vw,18px)}
+  #draftbound-library .shelf time,#draftbound-library .meta,#draftbound-library .heading span,#draftbound-library footer button{font-size:clamp(13px,.8vw,17px)}
+  #draftbound-library .eyebrow{font-size:clamp(11px,.7vw,15px)}
+  #draftbound-library .brand{font-size:clamp(23px,1.35vw,32px)}
+  #draftbound-library footer{padding-top:14px}
+}
+@media (min-height:1200px) and (min-width:1800px){
+  #draftbound-library header{padding-block:23px}
+  #draftbound-library .resume{margin-top:24px}
+  #draftbound-library .write{padding:13px 22px}
+  #draftbound-library .art{width:min(48%,710px)}
+  #draftbound-library .spine{width:20px;height:29px}
+  #draftbound-library .brand svg{width:38px;height:35px}
+  #draftbound-library .glyph svg{width:21px;height:21px}
+}
+@media (max-height:680px) and (min-width:820px){
+  #draftbound-library{--row:42px}
+  #draftbound-library header{padding-block:6px}
+  #draftbound-library main{padding-block:10px 0}
+  #draftbound-library .focusbook{padding-block:11px}
+  #draftbound-library h1{font-size:28px}
+  #draftbound-library .art{width:min(46%,335px)}
+  #draftbound-library .resume{margin-top:8px}
+  #draftbound-library .heading{padding-block:9px 5px}
+  #draftbound-library footer{padding-top:0}
+  #draftbound-library .shelf button{padding-block:5px}
+}
+@media (max-height:590px) and (min-width:820px){
+  #draftbound-library .shelf button{min-height:40px}
+  #draftbound-library .focusbook{padding-block:9px}
+}
+@media (pointer:coarse){#draftbound-library .shelf button{min-height:max(44px,var(--row))}}
+@media(forced-colors:active){#draftbound-library button{border:1px solid ButtonText}#draftbound-library .art{visibility:hidden}}
+

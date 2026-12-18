@@ -1,0 +1,196 @@
+/* Keep native select popups in the same color scheme as their host. */
+html[data-theme=dark] select,html[data-theme=dark] option,html[data-theme=dark] optgroup{color-scheme:dark;background-color:#222e34;color:#eef3f2}
+html[data-theme=light] select,html[data-theme=light] option,html[data-theme=light] optgroup{color-scheme:light;background-color:#fff;color:#23342d}
+html[data-theme=dark] .font-control select{background-color:#222e34;border:1px solid var(--control-border)}
+
+/* Let the editor column absorb the height left by the app chrome and toolbar. */
+body{height:100vh;height:100dvh}
+body>main{height:100%;min-height:0}
+.workspace,.view,.manuscript-view,.editor-column{min-height:0}
+.workspace{flex:1 1 auto}
+.workspace{position:relative}
+/* Retain the existing manuscript's layout between views. Its DOM is already
+   retained; discarding all book boxes made returning to large books expensive.
+   Visibility plus the view controller's inert state keeps it inaccessible. */
+.manuscript-view[hidden]{display:flex!important;position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.manuscript-view{display:flex;height:100%;min-width:0;overflow:hidden}
+.manuscript-outline-list .outline-row{
+  display:block;
+  width:100%;
+  padding:8px 11px;
+  border:1px solid transparent;
+  border-radius:6px;
+  background:transparent;
+  color:inherit;
+  text-align:left;
+  font-family:inherit;
+  font-size:.84rem;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.manuscript-outline-list .outline-row:hover,
+.manuscript-outline-list .outline-row[aria-current=location]{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.manuscript-outline-list .outline-row[aria-current=location]{border-color:var(--accent)}
+.manuscript-outline-list .outline-chapter{font-weight:650}
+.manuscript-outline-list .outline-heading{padding-inline-start:25px}
+.manuscript-outline-list .outline-heading[data-heading-depth="1"]{padding-inline-start:39px}
+.manuscript-outline-list .outline-heading[data-heading-depth="2"]{padding-inline-start:53px}
+.manuscript-outline-list .outline-heading[data-heading-depth="3"]{padding-inline-start:67px}
+.manuscript-outline-list .outline-heading[data-heading-depth="4"]{padding-inline-start:81px}
+.manuscript-outline-list .outline-empty{margin:6px 11px 12px;font-size:.8rem;color:var(--muted)}
+.editor-column{flex:1 1 0;height:100%;min-width:0;display:flex;flex-direction:column;container-name:editor-column;container-type:inline-size}
+
+/* Workspace size controls the visible area. The sheet keeps a trim-derived width. */
+.paper-scroll{box-sizing:border-box;flex:1 1 auto;min-height:0;min-width:0;overflow:auto;display:flex;align-items:flex-start;justify-content:flex-start;scrollbar-gutter:stable;padding:clamp(16px,2.5vh,40px) clamp(12px,2.4vw,36px)}
+.editor-paper-canvas{position:relative;box-sizing:border-box;flex:0 0 auto;min-width:0;max-width:none;width:0;height:0;margin:0 auto;overflow:visible}
+.editor-paper-canvas>.paper,.focus-mode .editor-paper-canvas>.paper{position:absolute;top:0;left:0;margin:0;transform-origin:top left}
+.paper,.focus-mode .paper{--paper-text-max-width:min(var(--prose-width,120mm),calc(var(--document-width,559.37px) - var(--document-margin-left,20mm) - var(--document-margin-right,18mm) - 2px));box-sizing:border-box;flex:0 0 auto;width:var(--document-width,559.37px);max-width:none;min-width:0;height:auto;min-height:var(--document-height,210mm);margin:0 auto;padding:var(--document-margin-top,20mm) var(--document-margin-right,18mm) var(--document-margin-bottom,22mm) var(--document-margin-left,20mm);display:flex;flex-direction:column}
+.chapter-kicker,.chapter-title-input,.prose,.endmark{width:100%;max-width:var(--paper-text-max-width,var(--prose-width,120mm));margin-left:auto;margin-right:auto}
+html .paper[data-writing-mode=book]>:is(.chapter-kicker,.chapter-title-input,.page-context-header){display:none}
+.chapter-title-input{box-sizing:border-box;display:block;font-size:2.25rem;min-height:0;margin-bottom:.55em;overflow:hidden;overflow-wrap:anywhere;resize:none;white-space:pre-wrap}
+.prose,.focus-mode .prose{box-sizing:border-box;flex:0 0 auto;min-height:0;font-size:var(--prose-size,11pt);line-height:var(--prose-line-height,1.4);white-space:pre-wrap;overflow-wrap:anywhere}
+.prose p{margin:0 0 var(--paragraph-space,0pt);text-indent:var(--paragraph-indent,5mm);line-height:inherit}
+.prose li{line-height:var(--prose-line-height,1.4)}
+.prose [data-draftbound-rule-below="true"]:not(li:has(> :is(ol,ul))){border-bottom:1px solid currentColor}
+.prose li[data-draftbound-rule-below="true"] > :nth-child(1 of :is(ol,ul)){border-top:1px solid currentColor}
+.prose[data-paragraph-mode=book] p{text-align:justify}.prose[data-paragraph-mode=normal] p{text-align:left;text-indent:0}
+.prose>p:first-child,.chapter-scene>p:first-child,.prose h2+p,.prose h3+p,.prose h4+p,.prose h5+p,.prose h6+p,.prose blockquote:not([style*="border: none"][style*="padding: 0"])+p{text-indent:0}
+.prose h2,.prose h3,.prose h4,.prose h5,.prose h6{line-height:1.25;margin:1.4em 0 .65em;text-indent:0}
+.prose h2{font-size:1.8em}.prose h3{font-size:1.5em}.prose h4{font-size:1.3em}.prose h5{font-size:1.15em}.prose h6{font-size:1em;letter-spacing:.04em}
+.prose blockquote{margin:.7em 6mm;padding-left:4mm;border-left:2px solid var(--accent);font-style:italic;text-indent:0;font-size:1em;line-height:inherit}
+.prose blockquote[style*="border: none"][style*="padding: 0"]{font-style:inherit}
+/* Chromium drops pasted styles equal to the computed default. Neutralize the defaults during the native edit. */
+.prose[data-draftbound-format-transaction] :is(p,h2,h3,h4,h5,h6,li,blockquote){margin-left:0;line-height:.875;text-align:start}
+.prose .book-chapter-title{font-size:1.8em;margin:1.5em 0 .55em;line-height:1.25;overflow-wrap:anywhere}
+.prose>.book-chapter{content-visibility:auto;contain:layout style paint;contain-intrinsic-block-size:auto var(--book-chapter-intrinsic-block-size)}
+/* The chapter root now contains its first child's margin. Keep the original
+   collapsed chapter-title position: later titles use the chapter gap, while
+   the first title retains the remaining part of its old 1.5em top margin. */
+.prose>.book-chapter>.book-chapter-title{margin-top:0}
+.prose>.book-chapter:first-child>.book-chapter-title{margin-top:1.222222em}
+.prose>.book-opening-title-only{margin-block-end:0}
+.prose>.book-opening-continuation{margin-block-start:0}
+.prose>.book-opening-title-only>.chapter-scene,
+.prose>.book-opening-continuation>.book-chapter-title{display:none}
+.prose sup,.prose sub{font-size:.75em;line-height:0}
+.endmark{margin-top:0;padding-top:28px;text-align:center}
+
+/* Toolbar controls wrap at the width of the editor instead of forcing overflow. */
+.editor-toolbar{box-sizing:border-box;flex:0 0 auto;width:100%;height:auto;min-height:58px;flex-wrap:wrap;justify-content:flex-start;gap:8px 12px;padding:10px clamp(12px,2vw,24px);align-items:center;overflow:visible}
+.format-controls{display:flex;flex:1 1 auto;min-width:0;flex-wrap:wrap;gap:5px;align-items:center}
+.format-controls button{box-sizing:border-box;width:34px;min-width:34px;height:34px;border:1px solid transparent;border-radius:6px;transition:background-color .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease}
+.format-controls button:hover:not(:disabled):not([aria-pressed=true]):not([aria-pressed=mixed]){background:#e7eeea;border-color:#c8d8d0}
+.format-controls button[aria-pressed=true]{background:#d6e9e2;color:#163f38;border-color:#4e887b;box-shadow:inset 0 0 0 1px #4e887b;font-weight:650}
+.format-controls button[aria-pressed=true]:hover{background:#c7e1d8;border-color:#39766a}
+.format-controls button[aria-pressed=mixed]{background:repeating-linear-gradient(135deg,#f4f6f4 0,#f4f6f4 5px,#e5ebe7 5px,#e5ebe7 10px);color:#3e5650;border:1px dashed #748e84}
+.format-controls button:disabled{opacity:.38;background:transparent;border-color:transparent;box-shadow:none}
+.format-controls .extra-format-toggle{display:none;width:auto;max-width:100%;padding-inline:8px;white-space:normal;text-align:start}
+.extra-format-options{display:contents}
+@container editor-column (max-width:1100px){
+  .format-controls .extra-format-toggle{display:inline-flex;align-items:center}
+  .extra-format-toggle[aria-expanded=false]+.extra-format-options{display:none}
+  .extra-format-toggle[aria-expanded=true]+.extra-format-options{display:flex;flex:1 1 100%;min-width:0;gap:5px;flex-wrap:wrap;align-items:center}
+}
+.format-controls button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.font-control{display:flex!important;align-items:center;gap:6px;max-inline-size:100%;flex-wrap:wrap}
+.font-control select{min-height:32px;max-width:160px}
+.font-control input{inline-size:100px;padding:6px 7px;font-size:.875rem}
+/* Disabled native controls cannot be operated, but Chromium still reserves
+   their space. Reclaim it rather than widening the resting toolbar. */
+.font-control input:disabled::-webkit-calendar-picker-indicator,
+.font-control input:disabled::-webkit-inner-spin-button{display:none}
+/* A mixed selection is editable: leave the native picker and stepper intact. */
+.font-control input:placeholder-shown:not(:disabled){
+  flex:none;
+  inline-size:calc(9ch + 4em);
+}
+.font-control input:placeholder-shown[data-selection-state=mixed]{inline-size:calc(13ch + 4em)}
+.font-control #font-family[data-selection-state=mixed]{max-width:10.25rem}
+:is(#font-size,#font-family,#paragraph-style)[data-selection-state=unavailable]{opacity:1;color:var(--muted)}
+#font-size::placeholder{color:var(--muted);opacity:1}
+.scene-bar #writing-mode{max-width:100%;min-width:0}
+.format-controls #paragraph-style{max-width:150px;font-size:.75rem;padding:6px}
+.format-controls #paragraph-style[data-selection-state=mixed]{border-color:#748e84;border-style:dashed}
+.format-controls #paragraph-style:disabled{opacity:1}
+.format-controls #layout-button{width:auto;min-width:130px;white-space:nowrap;flex-shrink:0}
+.toolbar-separator{height:18px;width:1px;background:#dce3df;margin:0 5px}
+.spell-switch{display:flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}
+.mainnav button>.nav-label{width:auto;font-size:inherit;text-align:left;white-space:nowrap}
+.navigation-controls{display:flex;gap:3px;align-items:center}.navigation-controls button:disabled{opacity:.35;cursor:default}
+.library-navigation{position:fixed;top:24px;left:24px;display:flex;align-items:center;gap:10px;z-index:2}
+.info-label{cursor:help;text-decoration:underline dotted;text-underline-offset:4px}
+.update-status{white-space:pre-wrap;line-height:1.6}.layout-presets{display:flex;gap:8px;flex-wrap:wrap}
+.editor-footer{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:3px;flex:0 0 auto;min-height:42px;height:auto;padding:4px clamp(12px,2vw,24px);font-size:.875rem;line-height:1.1}
+.editor-footer-statuses{box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"count spell save";grid-template-rows:minmax(2.2em,auto);align-items:center;gap:3px 8px;min-width:0}
+.editor-footer-statuses>*{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+.editor-footer #chapter-count{grid-area:count}
+.editor-footer #spell-status{grid-area:spell;display:block;min-width:0;color:#3c6b5e}
+.editor-footer #save-status{grid-area:save;min-width:0}
+.editor-viewport-controls{box-sizing:border-box;display:flex;align-items:center;gap:5px;flex:0 0 auto;min-width:0;width:max-content;max-width:100%;justify-self:end;margin:0;color:inherit;font:inherit}
+.editor-viewport-controls button,.editor-viewport-controls select{box-sizing:border-box;min-height:26px;border:1px solid var(--border);border-radius:5px;background:transparent;color:inherit;font:inherit;line-height:1;padding:4px 6px}
+.editor-viewport-controls button{cursor:pointer}
+.editor-viewport-controls button:hover,.editor-viewport-controls select:hover{background:#e7eeea;border-color:#9aafa4}
+.editor-viewport-controls button:focus-visible,.editor-viewport-controls select:focus-visible,.editor-viewport-controls input:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.editor-zoom-slider{width:clamp(76px,9vw,132px);min-width:68px;margin:0;accent-color:var(--accent)}
+.editor-zoom-step{width:27px;padding:3px!important;font-weight:650}
+.editor-zoom-reset{min-width:max-content;white-space:nowrap;font-variant-numeric:tabular-nums}
+.editor-zoom-presets{inline-size:16.5ch;max-width:100%;padding-right:4px!important}
+.editor-zoom-fit-width{white-space:nowrap}
+.editor-zoom-fit-width[aria-pressed=true]{background:#d6e9e2;color:#163f38;border-color:#4e887b}
+
+@container editor-column (max-width:520px){
+  .editor-footer-statuses{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"count spell" "save save";grid-template-rows:minmax(2.1em,auto) minmax(1em,auto);gap:2px 8px}
+}
+@container editor-column (max-width:420px){
+  .editor-viewport-controls{gap:3px;flex-wrap:wrap;justify-content:flex-end}
+  .editor-zoom-slider{width:clamp(58px,9vw,78px);min-width:58px}
+  .editor-zoom-fit-width{min-width:52px;padding:3px!important}
+}
+@container editor-column (min-width:1100px){
+  .editor-footer{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+  .editor-footer-statuses{grid-column:1;grid-row:1}
+  .editor-viewport-controls{grid-column:2;grid-row:1;justify-self:end;width:max-content;max-width:100%;margin-left:0}
+}
+
+html[data-theme=dark] .format-controls button:hover:not(:disabled):not([aria-pressed=true]):not([aria-pressed=mixed]){background:#314348;border-color:#536a66}
+html[data-theme=dark] .format-controls button[aria-pressed=true]{background:#2d514b;color:#d5f1e8;border-color:#8bc5b7;box-shadow:inset 0 0 0 1px #8bc5b7}
+html[data-theme=dark] .format-controls button[aria-pressed=true]:hover{background:#38645b;border-color:#a5d6c9}
+html[data-theme=dark] .format-controls button[aria-pressed=mixed]{background:repeating-linear-gradient(135deg,#293438 0,#293438 5px,#354145 5px,#354145 10px);color:#cad8d5;border-color:#91aaa2}
+html[data-theme=dark] .format-controls button:disabled{background:transparent;border-color:transparent}
+html[data-theme=dark] .toolbar-separator{background:#415056}
+html[data-theme=dark] .editor-viewport-controls button:hover,html[data-theme=dark] .editor-viewport-controls select:hover{background:#314348;border-color:#637b74}
+html[data-theme=dark] .editor-zoom-fit-width[aria-pressed=true]{background:#2d514b;color:#d5f1e8;border-color:#8bc5b7}
+html[data-theme=dark] .editor-footer #spell-status{color:#9ac3b8}
+
+@media(max-width:1050px){.editor-toolbar{gap:7px 9px}.spell-switch{margin-left:0}.format-controls{flex:1 1 100%;width:100%}}
+@media(max-width:960px){.paper-scroll{padding:20px 16px}.font-control #font-family{max-width:120px}}
+@media(max-width:800px){.manuscript-view .inspector.split-active{width:clamp(230px,32vw,340px);min-width:clamp(220px,27vw,300px)}}
+@media(max-width:620px){
+  .manuscript-view{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+  .editor-column{flex:1 1 0;height:auto;min-height:0}
+  .editor-toolbar{gap:6px;padding:8px 12px}
+  .format-controls{gap:4px}
+  .font-control #font-family{max-width:105px}.font-control{gap:3px}
+  .paper-scroll{min-height:0;overflow:auto;padding:14px 10px}
+  .paper,.focus-mode .paper{padding:var(--document-margin-top,20mm) var(--document-margin-right,18mm) var(--document-margin-bottom,22mm) var(--document-margin-left,20mm);border:0}
+  .manuscript-view .inspector.split-active{flex:0 1 auto;width:100%;min-width:0;max-width:none;max-height:40dvh;overflow:auto}
+  .library-navigation{top:12px;left:12px}.library-panel{padding-top:50px}
+  .editor-footer{gap:6px;padding:8px 12px}
+  .editor-viewport-controls{justify-content:flex-end;gap:3px;width:max-content;max-width:100%}
+  .editor-zoom-slider{width:clamp(58px,18vw,78px);min-width:58px}
+  .editor-zoom-fit-width{width:28px;min-width:28px;padding:3px!important;overflow:hidden;font-size:0}
+  .editor-zoom-fit-width::before{content:"↔";font-size:.8rem}
+}
+@supports (content-visibility:auto) and (contain-intrinsic-block-size:auto 24px){
+@media screen{
+.paper:not(.page-view-active) #editor.prose[data-continuous-book]>.book-chapter>.chapter-scene>p[data-draftbound-large-prose-block]:not(:first-child):not(:last-child){content-visibility:auto;contain-intrinsic-block-size:auto var(--draftbound-large-prose-intrinsic-block-size)}
+}
+#editor.prose>p[data-draftbound-large-prose-block]:not(:first-child):not(:last-child),#editor.prose>section.chapter-scene>p[data-draftbound-large-prose-block]:not(:first-child):not(:last-child){content-visibility:auto;contain-intrinsic-block-size:auto var(--draftbound-large-prose-intrinsic-block-size)}
+}
+@media print{#editor.prose p[data-draftbound-large-prose-block]{content-visibility:visible}}
+
+.manuscript-format-field{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(0,1.35fr);gap:4px 12px;align-items:center}
+.manuscript-format-field small{grid-column:2}
+.manuscript-format-form{gap:14px}
+.format-controls .manuscript-format-action{width:auto;padding-inline:8px;white-space:normal}
+@media(max-width:520px){.manuscript-format-field{grid-template-columns:1fr}.manuscript-format-field small{grid-column:1}}

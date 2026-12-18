@@ -1,0 +1,82 @@
+/* W7-BackupRecovery: recovery dialog and manual snapshot manager. Colours come from the theme variables
+   (--accent, --muted, --border) and html[data-theme=dark] rules, as in studio.css. Meaning is never colour-only. */
+.snapshot-panel{display:grid;gap:10px}
+.snapshot-actions,.snapshot-scope{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.snapshot-count{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+.snapshot-list{min-height:40px}
+.snapshot-row{margin:10px 0}
+.snapshot-origin{display:inline-block;font-size:.78rem;border:1px dashed var(--accent);border-radius:999px;padding:2px 9px;color:var(--accent);width:fit-content}
+.snapshot-text{white-space:pre-wrap;font:14px/1.7 Georgia;max-height:50vh;overflow:auto;border:1px solid var(--border);padding:14px;border-radius:6px}
+.snapshot-reminder{border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;background:#f4f8f7;display:grid;gap:8px}
+.snapshot-reminder p{margin:0}
+.snapshot-reminder .quiet-button{justify-self:start}
+.snapshot-confirm{border:1px solid var(--border);border-left:4px solid #b15b2a;border-radius:8px;padding:14px;margin-bottom:12px;background:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.snapshot-confirm p{flex-basis:100%;margin:0}
+.recovery-entry{border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:14px 0;background:#fff;display:grid;gap:6px}
+.recovery-entry h3{margin:0;font:20px Georgia}
+.recovery-entry p{margin:0}
+.recovery-versions{font-size:.85rem}
+.recovery-note{color:#8a4b12;font-size:.85rem;border-left:3px solid #c97a2a;padding-left:9px}
+.recovery-form-note{font-size:.85rem}
+.recovery-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.recovery-discard{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px dashed var(--border);padding-top:10px;margin-top:6px}
+.recovery-discard p{flex:1 1 260px}
+.recovery-preview h3{font:24px Georgia;margin:0 0 4px}
+.recovery-scene{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+.recovery-scene h4{font:17px Georgia;margin:0 0 8px}
+.recovery-scene .compare-grid pre{max-height:40vh}
+.recovery-form{border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:14px}
+.recovery-field{display:grid;gap:4px;margin:8px 0;font-size:.85rem}
+.recovery-field-value{width:100%;min-height:52px;font:14px/1.6 Georgia;background:#fff;color:inherit;border:1px solid var(--border);border-radius:6px;padding:8px;resize:vertical}
+.recovery-field-label{font-weight:600}
+.recovery-field-list{display:grid;gap:4px}
+.recovery-full-form{border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:14px;display:grid;gap:6px}
+.recovery-full-form h3{margin:0;font:20px Georgia}
+.recovery-form-actions{margin-top:10px}
+html[data-theme=dark] .snapshot-reminder{background:#1f2a2e;color:#d9e0e1}
+html[data-theme=dark] .snapshot-confirm{background:#222d33;color:#d9e0e1}
+html[data-theme=dark] .snapshot-text{background:#171d22;color:#d9e0e1}
+html[data-theme=dark] .recovery-entry{background:#222d33;color:#d9e0e1}
+html[data-theme=dark] .recovery-note{color:#f0b57a;border-left-color:#c97a2a}
+html[data-theme=dark] .recovery-field-value{background:#171d22;color:#d9e0e1}
+@media(max-width:620px){.recovery-entry{padding:12px}.recovery-discard{flex-direction:column;align-items:flex-start}}
+@media print{.snapshot-panel,.recovery-entry{display:none!important}}
+/* W7-BackupRecovery N-R1 (Vorschlag): series drafts in the recovery card. Theme variables as above; text stays readable without colour. */
+.recovery-series{border-top:1px dashed var(--border);padding-top:10px;margin-top:6px;display:grid;gap:6px}
+.recovery-series h4{font:16px Georgia;margin:0}
+.recovery-series-preview,.recovery-series-status{display:grid;gap:6px}
+.recovery-series-entry{border-top:1px solid var(--border);padding-top:6px}
+.recovery-series-entry p{margin:2px 0}
+.recovery-series-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.recovery-series-target{max-width:100%;font:inherit;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:#fff;color:inherit}
+html[data-theme=dark] .recovery-series-target{background:#171d22;color:#d9e0e1}
+@media(max-width:620px){.recovery-series-actions{flex-direction:column;align-items:stretch}}
+/* W7-BackupRecovery (N-R1): long safety-copy paths and hints wrap inside the series panel. */
+.recovery-series-status p,.recovery-series-preview p{overflow-wrap:anywhere}
+/* Give recovery comparisons the available window space without resizing unrelated dialogs. */
+#modal.recovery-dialog{width:min(1600px,calc(100vw - 48px));max-width:calc(100vw - 48px);height:calc(100vh - 48px);height:calc(100dvh - 48px);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:hidden}
+#modal.recovery-dialog #modal-body{scrollbar-gutter:stable}
+.recovery-comparison{min-width:0}
+.recovery-diff-summary{margin:8px 0 12px}
+.recovery-diff-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.recovery-diff-table caption{text-align:left;font-weight:600;padding:0 0 10px}
+.recovery-diff-table th,.recovery-diff-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.recovery-diff-table thead th{background:#edf4f1;font-size:.82rem}
+.recovery-diff-table thead th:first-child{width:15%}
+.recovery-diff-table tr:last-child>th,.recovery-diff-table tr:last-child>td{border-bottom:0}
+.recovery-diff-table td{border-left:1px solid var(--border)}
+.recovery-diff-kind{font-size:.8rem;font-weight:600}
+.recovery-diff-kind small{display:block;font-size:.72rem;font-weight:400;margin-top:6px}
+.recovery-diff-text{font:15px/1.7 Georgia,serif}
+.recovery-diff-removed{background:#fbe2dc;color:#732b22;text-decoration:line-through;text-decoration-thickness:1px}
+.recovery-diff-added{background:#d9f1e5;color:#174f37;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.recovery-diff-empty{font-style:italic}
+.recovery-original-preview{margin-top:16px}
+.recovery-original-preview>summary{cursor:pointer;color:var(--accent);padding:6px 0}
+.recovery-original-preview .compare-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.recovery-original-preview .compare-grid section{min-width:0}
+.recovery-original-preview .compare-grid pre{max-height:45vh;max-height:45dvh;margin:0}
+html[data-theme=dark] .recovery-diff-table thead th{background:#263b3c}
+html[data-theme=dark] .recovery-diff-removed{background:#633a35;color:#ffe1da}
+html[data-theme=dark] .recovery-diff-added{background:#244c3a;color:#c8f3dc}
+@media(max-width:680px){#modal.recovery-dialog{width:calc(100vw - 16px);max-width:calc(100vw - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}#modal.recovery-dialog .modal-header,#modal.recovery-dialog #modal-body{padding:14px}.recovery-diff-table th,.recovery-diff-table td{padding:8px}.recovery-diff-table thead th:first-child{width:23%}.recovery-diff-text{font-size:13px}.recovery-original-preview .compare-grid{gap:8px}}

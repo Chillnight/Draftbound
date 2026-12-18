@@ -1,0 +1,327 @@
+[
+  {
+    "id": "third-party",
+    "path": "THIRD-PARTY.md",
+    "de": "Übersicht der Komponenten",
+    "en": "Component overview"
+  },
+  {
+    "id": "sources",
+    "path": "LICENSES/SOURCES.md",
+    "de": "Quellpaket und Nachbau",
+    "en": "Source companion and rebuild"
+  },
+  {
+    "id": "language",
+    "path": "THIRD_PARTY_NOTICES.md",
+    "de": "Sprachressourcen und Änderungen",
+    "en": "Language resources and changes"
+  },
+  {
+    "id": "wiktionary-credits",
+    "path": "LICENSES/text/Wiktionary-credits.txt",
+    "de": "Wiktionary-Quellen zu Schreibweisen und Verben",
+    "en": "Wiktionary sources for spellings and verbs"
+  },
+  {
+    "id": "runtime",
+    "path": "LICENSES/RUNTIME.md",
+    "de": "PDF, WebAssembly und Canvas",
+    "en": "PDF, WebAssembly and Canvas"
+  },
+  {
+    "id": "manifest",
+    "path": "language-resource-manifest.json",
+    "de": "Versionen und Prüfsummen",
+    "en": "Versions and checksums"
+  },
+  {
+    "id": "electron",
+    "path": "LICENSE.electron.txt",
+    "de": "Electron",
+    "en": "Electron"
+  },
+  {
+    "id": "chromium",
+    "path": "LICENSES.chromium.html",
+    "de": "Chromium und Abhängigkeiten (HTML-Quelltext)",
+    "en": "Chromium and dependencies (HTML source)"
+  },
+  {
+    "id": "font-literata",
+    "path": "public/fonts/literata-LICENSE.txt",
+    "de": "Literata · OFL 1.1",
+    "en": "Literata · OFL 1.1"
+  },
+  {
+    "id": "font-lora",
+    "path": "public/fonts/lora-LICENSE.txt",
+    "de": "Lora · OFL 1.1",
+    "en": "Lora · OFL 1.1"
+  },
+  {
+    "id": "font-noto-sans",
+    "path": "public/fonts/noto-sans-LICENSE.txt",
+    "de": "Noto Sans · OFL 1.1",
+    "en": "Noto Sans · OFL 1.1"
+  },
+  {
+    "id": "font-source-serif-4",
+    "path": "public/fonts/source-serif-4-LICENSE.txt",
+    "de": "Source Serif 4 · OFL 1.1",
+    "en": "Source Serif 4 · OFL 1.1"
+  },
+  {
+    "id": "frami",
+    "path": "dictionaries/README_de_DE_frami.txt",
+    "de": "frami · Deutsch (DE, AT, CH)",
+    "en": "frami · German (DE, AT, CH)",
+    "encoding": "windows-1252"
+  },
+  {
+    "id": "frami-sources",
+    "path": "dictionaries/sources.json",
+    "de": "frami · Herkunft",
+    "en": "frami · Sources"
+  },
+  {
+    "id": "orthos",
+    "path": "lexicon/runtime/orthos-de/NOTICE.txt",
+    "de": "Orthos · Herkunft und Bearbeitungen",
+    "en": "Orthos · Sources and changes"
+  },
+  {
+    "id": "pos-dict",
+    "path": "lexicon/runtime/morphology-de/NOTICE.txt",
+    "de": "German POS dictionary · Morphy",
+    "en": "German POS dictionary · Morphy"
+  },
+  {
+    "id": "policies",
+    "path": "lexicon/runtime/spelling-policy-v1/source-notice.txt",
+    "de": "Schreibweisen · Belege",
+    "en": "Spelling policies · References"
+  },
+  {
+    "id": "thesaurus",
+    "path": "lexicon/runtime/thesaurus/LICENSE-openthesaurus.txt",
+    "de": "OpenThesaurus · Daniel Naber",
+    "en": "OpenThesaurus · Daniel Naber"
+  },
+  {
+    "id": "delta",
+    "path": "lexicon/runtime/delta-sources.txt",
+    "de": "Wiktionary · Änderungen und Quellen",
+    "en": "Wiktionary · Changes and sources"
+  },
+  {
+    "id": "text-bsd",
+    "path": "LICENSES/text/BSD.txt",
+    "de": "BSD · Muster",
+    "en": "BSD · Template"
+  },
+  {
+    "id": "text-cc-by-sa-4-0",
+    "path": "LICENSES/text/CC-BY-SA-4.0.txt",
+    "de": "CC-BY-SA-4.0",
+    "en": "CC-BY-SA-4.0"
+  },
+  {
+    "id": "text-cc0-1-0",
+    "path": "LICENSES/text/CC0-1.0.txt",
+    "de": "CC0-1.0",
+    "en": "CC0-1.0"
+  },
+  {
+    "id": "text-dictionary-en-notices",
+    "path": "LICENSES/text/dictionary-en-notices.txt",
+    "de": "dictionary-en-notices",
+    "en": "dictionary-en-notices"
+  },
+  {
+    "id": "text-draftbound-fantasy-lexicon-cc0-notice",
+    "path": "LICENSES/text/Draftbound-Fantasy-Lexicon-CC0-Notice.txt",
+    "de": "Draftbound-Fantasy-Lexicon-CC0-Notice",
+    "en": "Draftbound-Fantasy-Lexicon-CC0-Notice"
+  },
+  {
+    "id": "text-draftbound-lexicon-notice",
+    "path": "LICENSES/text/Draftbound-Lexicon-Notice.txt",
+    "de": "Draftbound-Lexicon-Notice",
+    "en": "Draftbound-Lexicon-Notice"
+  },
+  {
+    "id": "text-gpl-2-0",
+    "path": "LICENSES/text/GPL-2.0.txt",
+    "de": "GPL-2.0",
+    "en": "GPL-2.0"
+  },
+  {
+    "id": "text-gpl-3-0",
+    "path": "LICENSES/text/GPL-3.0.txt",
+    "de": "GPL-3.0",
+    "en": "GPL-3.0"
+  },
+  {
+    "id": "text-hunspell-asm-mit",
+    "path": "LICENSES/text/hunspell-asm-MIT.txt",
+    "de": "hunspell-asm-MIT",
+    "en": "hunspell-asm-MIT"
+  },
+  {
+    "id": "text-lgpl-2-1",
+    "path": "LICENSES/text/LGPL-2.1.txt",
+    "de": "LGPL-2.1",
+    "en": "LGPL-2.1"
+  },
+  {
+    "id": "text-mit",
+    "path": "LICENSES/text/MIT.txt",
+    "de": "MIT · Muster",
+    "en": "MIT · Template"
+  },
+  {
+    "id": "text-morfologik-bsd",
+    "path": "LICENSES/text/Morfologik-BSD.txt",
+    "de": "Morfologik-BSD",
+    "en": "Morfologik-BSD"
+  },
+  {
+    "id": "text-mpl-1-1",
+    "path": "LICENSES/text/MPL-1.1.html",
+    "de": "MPL-1.1 · HTML-Quelltext",
+    "en": "MPL-1.1 · HTML source"
+  },
+  {
+    "id": "text-remove-trailing-separator-isc",
+    "path": "LICENSES/text/remove-trailing-separator-ISC.txt",
+    "de": "remove-trailing-separator-ISC",
+    "en": "remove-trailing-separator-ISC"
+  },
+  {
+    "id": "text-tslib-0bsd",
+    "path": "LICENSES/text/tslib-0BSD.txt",
+    "de": "tslib-0BSD",
+    "en": "tslib-0BSD"
+  },
+  {
+    "id": "npm-dictionary-en",
+    "path": "LICENSES/npm-original-notices/dictionary-en/license",
+    "de": "npm · dictionary-en",
+    "en": "npm · dictionary-en"
+  },
+  {
+    "id": "npm-getroot",
+    "path": "LICENSES/npm-original-notices/getroot/LICENSE",
+    "de": "npm · getroot",
+    "en": "npm · getroot"
+  },
+  {
+    "id": "npm-hunspell-asm",
+    "path": "LICENSES/npm-original-notices/hunspell-asm/LICENSE",
+    "de": "npm · hunspell-asm",
+    "en": "npm · hunspell-asm"
+  },
+  {
+    "id": "npm-nanoid",
+    "path": "LICENSES/npm-original-notices/nanoid/LICENSE",
+    "de": "npm · nanoid",
+    "en": "npm · nanoid"
+  },
+  {
+    "id": "npm-normalize-path",
+    "path": "LICENSES/npm-original-notices/normalize-path/LICENSE",
+    "de": "npm · normalize-path",
+    "en": "npm · normalize-path"
+  },
+  {
+    "id": "npm-remove-trailing-separator",
+    "path": "LICENSES/npm-original-notices/remove-trailing-separator/license",
+    "de": "npm · remove-trailing-separator",
+    "en": "npm · remove-trailing-separator"
+  },
+  {
+    "id": "npm-tslib",
+    "path": "LICENSES/npm-original-notices/tslib/LICENSE.txt",
+    "de": "npm · tslib",
+    "en": "npm · tslib"
+  },
+  {
+    "id": "npm-unixify",
+    "path": "LICENSES/npm-original-notices/unixify/LICENSE",
+    "de": "npm · unixify",
+    "en": "npm · unixify"
+  },
+  {
+    "id": "pdfjs-license",
+    "path": "LICENSES/runtime/pdfjs-dist/LICENSE",
+    "de": "PDF.js · Apache 2.0",
+    "en": "PDF.js · Apache 2.0"
+  },
+  {
+    "id": "pdfjs-cmaps-license",
+    "path": "LICENSES/runtime/pdfjs-dist/cmaps/LICENSE",
+    "de": "PDF.js · cmaps/LICENSE",
+    "en": "PDF.js · cmaps/LICENSE"
+  },
+  {
+    "id": "pdfjs-iccs-license",
+    "path": "LICENSES/runtime/pdfjs-dist/iccs/LICENSE",
+    "de": "PDF.js · iccs/LICENSE",
+    "en": "PDF.js · iccs/LICENSE"
+  },
+  {
+    "id": "pdfjs-standard-fonts-license-foxit",
+    "path": "LICENSES/runtime/pdfjs-dist/standard_fonts/LICENSE_FOXIT",
+    "de": "PDF.js · FOXIT",
+    "en": "PDF.js · FOXIT"
+  },
+  {
+    "id": "pdfjs-standard-fonts-license-liberation",
+    "path": "LICENSES/runtime/pdfjs-dist/standard_fonts/LICENSE_LIBERATION",
+    "de": "PDF.js · LIBERATION",
+    "en": "PDF.js · LIBERATION"
+  },
+  {
+    "id": "pdfjs-wasm-license-jbig2",
+    "path": "LICENSES/runtime/pdfjs-dist/wasm/LICENSE_JBIG2",
+    "de": "PDF.js · wasm/JBIG2",
+    "en": "PDF.js · wasm/JBIG2"
+  },
+  {
+    "id": "pdfjs-wasm-license-openjpeg",
+    "path": "LICENSES/runtime/pdfjs-dist/wasm/LICENSE_OPENJPEG",
+    "de": "PDF.js · wasm/OPENJPEG",
+    "en": "PDF.js · wasm/OPENJPEG"
+  },
+  {
+    "id": "pdfjs-wasm-license-pdfjs-jbig2",
+    "path": "LICENSES/runtime/pdfjs-dist/wasm/LICENSE_PDFJS_JBIG2",
+    "de": "PDF.js · wasm/PDFJS JBIG2",
+    "en": "PDF.js · wasm/PDFJS JBIG2"
+  },
+  {
+    "id": "pdfjs-wasm-license-pdfjs-openjpeg",
+    "path": "LICENSES/runtime/pdfjs-dist/wasm/LICENSE_PDFJS_OPENJPEG",
+    "de": "PDF.js · wasm/PDFJS OPENJPEG",
+    "en": "PDF.js · wasm/PDFJS OPENJPEG"
+  },
+  {
+    "id": "pdfjs-wasm-license-pdfjs-qcms",
+    "path": "LICENSES/runtime/pdfjs-dist/wasm/LICENSE_PDFJS_QCMS",
+    "de": "PDF.js · wasm/PDFJS QCMS",
+    "en": "PDF.js · wasm/PDFJS QCMS"
+  },
+  {
+    "id": "pdfjs-wasm-license-qcms",
+    "path": "LICENSES/runtime/pdfjs-dist/wasm/LICENSE_QCMS",
+    "de": "PDF.js · wasm/QCMS",
+    "en": "PDF.js · wasm/QCMS"
+  },
+  {
+    "id": "canvas",
+    "path": "LICENSES/runtime/canvas/LICENSE",
+    "de": "@napi-rs/canvas · MIT",
+    "en": "@napi-rs/canvas · MIT"
+  }
+]

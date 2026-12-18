@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "artifactVersion": "orthos-de-2026.11.3",
+  "product": "Draftbound Orthos",
+  "dictionary": "orthos-de",
+  "files": [
+    {
+      "name": "orthos-de.dafsa",
+      "bytes": 10331032,
+      "sha256": "a16df13cbe6bf1c48f01bc84a36171502f88d6855d872e70eda84f2214f793f1"
+    },
+    {
+      "name": "orthos-de.payloads.bin",
+      "bytes": 4276,
+      "sha256": "de9e585c584de2ad1b0f18bafd94a4ca7cc3c742e301d0551965a95a65e416b9"
+    },
+    {
+      "name": "orthos-de.ranks.bin",
+      "bytes": 1069,
+      "sha256": "57b78cd7d5687ea96522b9320b84a90d3c287328880ce240ec3a9f1595a6290a"
+    },
+    {
+      "name": "orthos-de.meta.json",
+      "bytes": 292947,
+      "sha256": "e083ccb32d207f918f705fe6ea8103cdf1379038b791f5c1f10bd3a15257a0a1"
+    },
+    {
+      "name": "NOTICE.txt",
+      "bytes": 10948,
+      "sha256": "b4567c0b677bdad1ac5409b16f35f1faf0052b74105bf7d4c402a2af81e65678"
+    }
+  ],
+  "buildTools": [
+    {
+      "path": "tools/speller/expand.mjs",
+      "sha256": "ab8605a0d281d6e95e8806aee053a5e82eedf3335d8d5f5535d98700eeea309a"
+    },
+    {
+      "path": "tools/speller/source-model.mjs",
+      "sha256": "30a5805aeb3adf22ec80a2207a375daa7d3cafc64c6a560f6e122219f86757b5"
+    },
+    {
+      "path": "tools/speller/dafsa-build.mjs",
+      "sha256": "9bdb5121b213045280097139f3c1b21cd78840bc5a91d5f09719f66499ed1532"
+    },
+    {
+      "path": "tools/speller/morph-overlay.mjs",
+      "sha256": "0ed588890893f121a2938326f740a6dda3b69413d97562ad72f3532e077a70b5"
+    },
+    {
+      "path": "tools/speller/wordfreq-read.mjs",
+      "sha256": "9a5188b9aeca95b6e57754c5429d41771081ee2ff3516f78d8ebad13ff4235f2"
+    },
+    {
+      "path": "tools/speller/compound-roles.mjs",
+      "sha256": "403191531e2a29f02db891e9ddca67802da9ed48eada3bffc9f0e131333f8612"
+    },
+    {
+      "path": "tools/speller/authored-overlay.mjs",
+      "sha256": "e7fe0085c4ef8d03b55c8116022c925f12b2c8eb9aa85f2353b1a4df46d669d9"
+    },
+    {
+      "path": "tools/speller/lt-lexik-overlay.mjs",
+      "sha256": "be8bb4f63372684b52fa7f3a3bed0ec7d8bec7f844ebf7db14da2e80ef94deec"
+    },
+    {
+      "path": "tools/speller/wiktionary-overlay.mjs",
+      "sha256": "5bac2ceefd1febd09ed93ff144308bb3627dad60b4a8336bae62b7116c4b953f"
+    },
+    {
+      "path": "tools/speller/build-artifact.mjs",
+      "sha256": "507a98912004dc54a5daf456a278f77efd9b3ea8a01d6362187cf32a89938476"
+    }
+  ],
+  "masterDb": {
+    "path": "data/master.sqlite",
+    "bytes": 316215296,
+    "sha256": "9c28ddd895a2c163002b6f9a9403c3b61aa4527ccf9c63f7818763df987d3ebf"
+  },
+  "morphology": {
+    "variant": "A-E+OT3",
+    "groups": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K"
+    ],
+    "dictionary": {
+      "file": "candidate/lexicon/runtime/morphology-de/german.dict",
+      "bytes": 879291,
+      "sha256": "c9e1365054bc0c507e4d4de219c6a6794ae9e5616c2f6e985eb122684a8ad58b"
+    },
+    "manifest": {
+      "file": "candidate/lexicon/runtime/morphology-de/manifest.json",
+      "bytes": 1206,
+      "sha256": "abd217a96ae27467cf3d4892ce8db6306d2355d23062f9b03b57ee7e3cabcab9",
+      "artifactVersion": "german-pos-dict-1.2.4-r1",
+      "source": {
+        "component": "de.danielnaber:german-pos-dict",
+        "version": "1.2.4",
+        "license": "CC-BY-SA-4.0"
+      }
+    },
+    "reviewed": {
+      "file": "tools/speller/data/morph-reviewed.json",
+      "present": true,
+      "bytes": 3783538,
+      "sha256": "3c56e98b3536a58cdae697d6d907377416a2f3e182eb615f79ff523ce18e0abc",
+      "accept": 10741,
+      "reject": 104
+    },
+    "reviewedLemmas": {
+      "file": "tools/speller/data/reviewed-lemmas.json",
+      "bytes": 102627,
+      "sha256": "7b705ec589e6378d2755dfed1ba783eb29ad285da5e309e58001d9503095d679",
+      "counts": {
+        "K2": {
+          "total": 76,
+          "included": 52
+        },
+        "K3": {
+          "total": 44,
+          "included": 38
+        },
+        "K4": {
+          "total": 85,
+          "included": 14
+        }
+      }
+    },
+    "pmDecisions": {
+      "file": "tools/speller/data/reviewed-lemmas-pm-decisions.json",
+      "bytes": 1167,
+      "sha256": "e7fb09004f0fa3021c91d6c0bcf1b6c2bae9e20457078bcd68c85dbfdc30f132",
+      "applied": [
+        {
+          "class": "K2",
+          "lemma": "adsorbierbar",
+          "reason": "Only a knowledge-based evidence (not in DWDS, Duden or Wiktionary); no dictionary evidence, not taken in."
+        }
+      ]
+    },
+    "reviewedForms": {
+      "file": "tools/speller/data/reviewed-lemmas-ot3.json",
+      "bytes": 27086,
+      "sha256": "b45fd942773c9e0ee4f824e73ab4b5dfeec448fa0a90dfe893b7e5b0abf1bb7a",
+      "counts": {
+        "total": 34,
+        "included": 18,
+        "excluded": 16
+      }
+    },
+    "reviewedFormsDecisions": {
+      "file": "tools/speller/data/reviewed-lemmas-ot3-pm-decisions.json",
+      "bytes": 6442,
+      "sha256": "fce6f084cfc911bb80319f0dcef8d2e4aaa5267de9fbf709c6f42e3eb322516d",
+      "exclusionsApplied": [
+        {
+          "lemma": "Ciprofloxacin",
+          "form": null,
+          "reason": "Evidence is knowledge only (not in Duden, DWDS or Wiktionary)."
+        },
+        {
+          "lemma": "Halsbeuge",
+          "form": null,
+          "reason": "Evidence is knowledge only (not in Duden, DWDS or Wiktionary)."
+        },
+        {
+          "lemma": "hinaufrumpeln",
+          "form": "hinaufrumpelten",
+          "reason": "No own evidence: DWDS only redirects to hinausrumpeln."
+        },
+        {
+          "lemma": "mehrsekündig",
+          "form": null,
+          "reason": "Evidence is only a computer-generated DWDS page without corpus examples (PM rework 2026-11-14)."
+        },
+        {
+          "lemma": "unübertrieben",
+          "form": null,
+          "reason": "Evidence is only a computer-generated DWDS page without corpus examples (PM rework 2026-11-14)."
+        },
+        {
+          "lemma": "goldgesprenkelt",
+          "form": null,
+          "reason": "Evidence is only a computer-generated DWDS page without corpus examples (PM rework 2026-11-14)."
+        },
+        {
+          "lemma": "lustgeladen",
+          "form": null,
+          "reason": "Evidence is only a computer-generated DWDS page without corpus examples (PM rework 2026-11-14)."
+        },
+        {
+          "lemma": "zombieinfiziert",
+          "form": null,
+          "reason": "Evidence is only a computer-generated DWDS page without corpus examples (PM rework 2026-11-14)."
+        },
+        {
+          "lemma": "Kleinkindzerstörer",
+          "form": null,
+          "reason": "Evidence is only a computer-generated DWDS page without corpus examples (PM rework 2026-11-14)."
+        }
+      ]
+    }
+  },
+  "authoredGenre": {
+    "file": "tools/speller/data/authored-genre.json",
+    "bytes": 727684,
+    "sha256": "64ee8188ee53dd954ef55a8fd4ea25d695e79fe82048f6da3cafc12c3d8c6490"
+  },
+  "ltLexik": {
+    "file": "tools/speller/data/lt-lexik-sp-lx.json",
+    "bytes": 174249,
+    "sha256": "aa86b97c3de841cd7a8348fb0156963504c3515c75e4c5fc4c3dcc168d28c1eb"
+  },
+  "framiFlagOverrides": {
+    "file": "tools/speller/data/frami-flag-overrides.json",
+    "bytes": 1174,
+    "sha256": "e8afbc4c7c96519da4211d2f995fee03692270c1895382c9363d8c21d4d35dd0",
+    "entries": 1
+  },
+  "regionalLinkers": {
+    "file": "tools/speller/data/regional-linkers.json",
+    "bytes": 2054,
+    "sha256": "e5c567f0e496b0cea8a528079507a8d6394f196e0e7e26464b7889777ee1dfdf",
+    "entries": 5
+  },
+  "regionalEquivalents": {
+    "file": "tools/speller/data/regional-equivalents.json",
+    "bytes": 469578,
+    "sha256": "33374b1f175900a4d4acdcf40aec13c8983ffd607f36a9331b1e2b3562166c53",
+    "schema": "draftbound-regional-equivalents/1",
+    "entries": 364,
+    "regionalWords": 334,
+    "sources": {
+      "wiktionary": "https://de.wiktionary.org (CC BY-SA 4.0; facts only: regional markers, revision ids)",
+      "wikipedia": [
+        "https://de.wikipedia.org/wiki/Liste_von_Austriazismen",
+        "https://de.wikipedia.org/wiki/Liste_von_Helvetismen"
+      ]
+    }
+  },
+  "wiktionaryLexicon": {
+    "file": "tools/speller/data/wiktionary-lexicon.json",
+    "bytes": 6436635,
+    "sha256": "5c291e480bd10fd7dba534b90dcebb592e73ec0200fef48a98fe3fceae3a39e5"
+  },
+  "wiktionaryFormFrequency": {
+    "file": "tools/speller/data/wiktionary-form-frequency.json",
+    "bytes": 219669,
+    "sha256": "578fd651c02c1e208097123e3a2a1a2cc28c3d669d7ec576e7675590ee16fef0",
+    "withRow": 10606,
+    "source": {
+      "name": "wordfreq large_de (CC BY-SA 4.0)",
+      "file": "data/external/wordfreq/large_de.msgpack.gz",
+      "sha256": "8ef04d3f4a28fb48d800d25fa80a96d90a5f80c8496c9a453f99f887c6ad3c12"
+    }
+  },
+  "guardReview": {
+    "file": "tools/speller/data/wiktionary-guard-review.json",
+    "bytes": 87960,
+    "sha256": "cfa469cb8d359f021bd628faafbe18cdc83b6059ced6a76f6a2b13f40b043efb"
+  },
+  "standaloneDuden": {
+    "file": "tools/speller/data/duden-standalone.json",
+    "bytes": 1322,
+    "sha256": "d078e26301bd75cee5eb5482c039a6087b281ca8d7457441e0cb1b1346cee977"
+  }
+}

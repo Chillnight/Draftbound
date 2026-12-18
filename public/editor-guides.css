@@ -1,0 +1,7 @@
+.editor-column{position:relative}
+.editor-column>.scene-bar{flex:0 0 auto;margin:0;padding:7px clamp(12px,2vw,24px);flex-wrap:wrap;border-bottom:1px solid var(--border);background:var(--surface)}
+.editor-guides{position:absolute;pointer-events:none;z-index:2;max-width:none}
+.editor-guides[hidden]{display:none}
+#formatting-marks-toggle[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+body.navigation-hidden>.sidebar{display:none}
+body.inspector-hidden .manuscript-view>.inspector{display:none}

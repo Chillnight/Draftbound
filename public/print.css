@@ -1,0 +1,35 @@
+html{color-scheme:light;background:#fff;color:#000}
+*{box-sizing:border-box}
+body{font:var(--font-size,11pt)/var(--line-height,1.4) Georgia,serif;margin:0;background:#fff;color:#000;overflow-wrap:anywhere}
+body[data-font="Times New Roman"]{font-family:"Times New Roman",serif}
+body[data-font=Cambria]{font-family:Cambria,serif}
+body[data-font=Calibri]{font-family:Calibri,sans-serif}
+body[data-font=Arial]{font-family:Arial,sans-serif}
+body[data-font=Verdana]{font-family:Verdana,sans-serif}
+body[data-font="Trebuchet MS"]{font-family:"Trebuchet MS",sans-serif}
+body[data-font="Source Serif 4"]{font-family:"Source Serif 4",serif}
+body[data-font=Literata]{font-family:Literata,serif}
+body[data-font=Lora]{font-family:Lora,serif}
+body[data-font="Noto Sans"]{font-family:"Noto Sans",sans-serif}
+.title-page{text-align:center;padding-top:35mm;break-after:page;max-width:100%}
+.title-page h1{font-size:26pt;font-weight:400;max-width:100%;overflow-wrap:anywhere}
+.title-page p{margin-top:20mm}
+.chapter{break-before:page;width:100%;max-width:100%;min-width:0;margin-inline:auto;overflow-wrap:anywhere}
+.chapter p,.chapter blockquote{margin:0 0 var(--paragraph-spacing,0pt);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;min-width:0}
+.chapter li{line-height:var(--line-height,1.4)}
+.chapter p{text-indent:var(--first-line-indent,5mm);text-align:var(--paragraph-alignment,justify);orphans:3;widows:3}
+.chapter h1+p,.chapter h2+p,.chapter h3+p,.chapter h4+p,.chapter h5+p,.chapter h6+p,.chapter blockquote+p,.chapter>p:first-child{text-indent:0}
+.chapter .align-left{text-align:left}
+.chapter .align-center{text-align:center}
+.chapter .align-right{text-align:right}
+.chapter .align-justify{text-align:justify}
+.chapter sup,.chapter sub{font-size:.75em;line-height:0}
+@page{size:A5;margin:20mm 18mm 22mm 20mm}
+@page:left{margin-left:18mm;margin-right:20mm}
+@page:right{margin-left:20mm;margin-right:18mm}
+@page paperback{size:127mm 203mm}
+body[data-trim=paperback]{page:paperback}
+body[data-breaks=false] .chapter{break-before:auto}
+.manual-page-break{display:block;height:1px;page-break-after:always;break-after:page}
+.rule-below,.rule-below-list-parent>.paragraph-rule-line{border-bottom:.5pt solid currentColor}
+.paragraph-rule-line{display:block}

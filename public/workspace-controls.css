@@ -1,0 +1,157 @@
+.pane-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.pane-toggle:hover,
+.pane-toggle:focus-visible {
+  color: var(--accent);
+}
+.pane-chevron {
+  flex: 0 0 auto;
+  color: currentColor;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.inspector-heading {
+  padding-bottom: 20px;
+  font-size: 0.95rem;
+}
+.sidebar {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.topbar {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 76px;
+  flex-wrap: wrap;
+  padding-block: 10px;
+}
+.top-actions {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+@media (max-width: 800px) {
+  .topbar {
+    height: auto;
+    min-height: 62px;
+  }
+  .top-actions {
+    max-width: 100%;
+  }
+  .sidebar {
+    visibility: hidden;
+    transition: transform 0.2s, visibility 0s linear 0.2s;
+  }
+  .nav-open .sidebar {
+    visibility: visible;
+    transition: transform 0.2s;
+  }
+}
+@media (max-width: 960px) {
+  .top-actions .quiet-button .pane-chevron {
+    display: inline;
+  }
+}
+/* Keep controls above the list. A small minimum allows the entire view to
+   scroll when an expanded control panel consumes the available height. */
+:is(#board-view, #notes-view, #world-view):not([hidden]),
+#corkboard-content, #outliner-content, #research-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#corkboard-content, #outliner-content, #research-content {
+  height: 100%;
+}
+:is(#board-view, #notes-view, #world-view, #corkboard-content, #outliner-content, #research-content) > * {
+  flex-shrink: 0;
+}
+#board-cards, #notes-cards, #world-cards, #corkboard-items, #outliner-items, .research-items {
+  flex: 1 0 8rem;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  align-content: start;
+}
+.focus-mode .topbar {
+  height: auto;
+  min-height: 60px;
+}
+.desktop-window-chrome {
+  --desktop-titlebar-height: env(titlebar-area-height, 32px);
+  padding-top: var(--desktop-titlebar-height);
+}
+
+.desktop-titlebar:not([hidden]) {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto 0;
+  height: var(--desktop-titlebar-height);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  padding-inline: 7px max(7px, calc(100% - env(titlebar-area-width, 100%)));
+  background: var(--workspace-header-background);
+  -webkit-app-region: drag;
+}
+
+body:not(.navigation-hidden, .focus-mode, .library-open) .desktop-titlebar:not([hidden])::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: var(--sidebar);
+  box-sizing: border-box;
+  background: var(--sidebar-background);
+  border-right: 1px solid var(--sidebar-divider);
+  pointer-events: none;
+}
+
+@media (max-width: 800px) {
+  body:not(.nav-open) .desktop-titlebar:not([hidden])::before {
+    content: none;
+  }
+}
+
+.desktop-menu-button {
+  flex: none;
+  height: 28px;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+  font-size: .79rem;
+  -webkit-app-region: no-drag;
+}
+
+.desktop-menu-button:hover, .desktop-menu-button[aria-expanded=true] {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.desktop-menu-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.desktop-window-chrome .library-screen {
+  top: var(--desktop-titlebar-height);
+}
+.brand-button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.brand-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}

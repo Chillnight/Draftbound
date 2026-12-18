@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "product": "Draftbound thesaurus",
+  "dictionary": "openthesaurus-de",
+  "revision": "openthesaurus-de-module-2026.10.11-1",
+  "source": {
+    "name": "OpenThesaurus-Textversion.zip (openthesaurus.txt)",
+    "url": "https://openthesaurus.de/export/OpenThesaurus-Textversion.zip",
+    "sha256": "7053fb04783895e522564ec56abe3142bcb805fda5b551c702f2cc9724506819",
+    "bytes": 4066635,
+    "generated": "2026-10-10 23:01"
+  },
+  "licence": "LGPL-2.1 or CC-BY-SA-4.0 (licensee chooses); attribution OpenThesaurus.de (Daniel Naber). See LICENSE-openthesaurus.txt.",
+  "builder": {
+    "path": "tools/thesaurus/build-thesaurus.mjs",
+    "revision": "openthesaurus-de-module-2026.10.11-1"
+  },
+  "morphology": {
+    "artifactVersion": "german-pos-dict-1.2.4-r1",
+    "dictionarySha256": "c9e1365054bc0c507e4d4de219c6a6794ae9e5616c2f6e985eb122684a8ad58b"
+  },
+  "counts": {
+    "sourceLines": 48534,
+    "sourceTerms": 201822,
+    "keptSynsets": 18123,
+    "keptOccurrences": 94995,
+    "uniqueTerms": 65913,
+    "singleWords": 48746,
+    "phrases": 17167,
+    "cut": {
+      "rule": "keep synsets with a single word of Orthos rank >= 3",
+      "bytesBefore": 4034364,
+      "bytesAfter": 1835700
+    }
+  },
+  "file": {
+    "name": "openthesaurus-de.json",
+    "bytes": 1835700,
+    "sha256": "af24a2f8a5765c38ed74c9079274bde85d5b72ddfb7c9fc3548594175d3907af"
+  }
+}

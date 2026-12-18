@@ -1,0 +1,108 @@
+appId: local.draftbound.novel
+productName: Draftbound
+buildVersion: 0.3.31.0
+buildNumber: '0'
+directories:
+  output: release/0.3.31
+  buildResources: desktop
+files:
+  - desktop/**/*
+  - "!desktop/installer.nsh"
+  - "!desktop/installer-running.nsh"
+  - "!desktop/installer-version.nsh"
+  - "!desktop/installer-updates.nsh"
+  - "!desktop/installer-storage.nsh"
+  - "!desktop/installer-header.bmp"
+  - "!desktop/installer-sidebar.bmp"
+  - "!desktop/writing.ico"
+  - public/**/*
+  - dictionaries/**/*
+  - assets/**/*
+  - archive.mjs
+  - archive-v2.mjs
+  - archive-zip-safety.mjs
+  - migrations.mjs
+  - series.mjs
+  - author-schema.mjs
+  - book-projection.mjs
+  - backend-jobs.mjs
+  - backend-worker.mjs
+  - backend-worker-transfer.mjs
+  - server.mjs
+  - corkboard-output.mjs
+  - storage-jobs.mjs
+  - storage-worker.mjs
+  - storage/**/*.mjs
+  - project.mjs
+  - library.mjs
+  - fonts.mjs
+  - export.mjs
+  - export-images.mjs
+  - export-typography.mjs
+  - spell.mjs
+  - import.mjs
+  - pdf-import-structure.mjs
+  - pdf-import-images.mjs
+  - review.mjs
+  - recovery-text-diff.mjs
+  - language-project.mjs
+  - language-engine/**/*
+  - "!language-engine/README.md"
+  - "!language-engine/orthos-grammar/core/src/**"
+  - "!language-engine/orthos-grammar/core/rust-toolchain.toml"
+  - "!language-engine/orthos-grammar/core/rustfmt.toml"
+  - "!language-engine/orthos-grammar/core/target/**"
+  - "!language-engine/orthos-grammar/core/tools/**"
+  - "!language-engine/orthos-grammar/core/Cargo.*"
+  - "!language-engine/orthos-grammar/core/build.ps1"
+  - "!language-engine/**/fixtures/**"
+  - lexicon/runtime/**/*
+  - print.mjs
+  - release-version.cjs
+  - LICENSE
+  - THIRD-PARTY.md
+  - THIRD_PARTY_NOTICES.md
+  - LICENSES/text/**/*
+  - LICENSES/npm-original-notices/**/*
+  - language-resource-manifest.json
+  - package.json
+asar: true
+extraResources:
+  - from: resources/language/licenses
+    to: language/licenses
+  - from: LICENSES/offline
+    to: notices
+npmRebuild: false
+win:
+  target:
+    - target: nsis
+      arch: x64
+    - target: portable
+      arch: x64
+  icon: desktop/draftbound.ico
+  signExecutable: false
+portable:
+  artifactName: Draftbound-0.3.31-Windows.exe
+  requestExecutionLevel: user
+publish: null
+
+nsis:
+  guid: 8c55f84a-ae34-57ff-a229-a6be0db60f1b
+  include: desktop/installer.nsh
+  installerHeader: installer-header.bmp
+  installerSidebar: installer-sidebar.bmp
+  uninstallerSidebar: installer-sidebar.bmp
+  installerIcon: desktop/draftbound.ico
+  uninstallerIcon: desktop/draftbound.ico
+  installerHeaderIcon: desktop/draftbound.ico
+  artifactName: Draftbound-0.3.31-Setup.exe
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - de_DE
+    - en_US

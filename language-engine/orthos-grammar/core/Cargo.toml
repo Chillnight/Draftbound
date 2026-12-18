@@ -1,0 +1,38 @@
+# W7-GrammatikEngine: Orthos-Grammatik-Kern (Rust/WASM), Vertrag Fassung 1, vorbehaltlich C0.
+# Owner Vertrag/Gerüst: Paket A (technische Leitung). Module: segment (B), lexical (C), rules (D).
+# Keine Abhängigkeiten: keine Crates, kein wasm-bindgen, kein wasm-pack (PM N-1).
+[package]
+name = "orthos-grammar-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.97"
+publish = false
+
+[lib]
+name = "orthos_grammar_core"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+# M5-A3 (Messung, nicht Standard): Laufzeit je Bereich nativ messen. Ohne dieses Feature enthält der Kern keinen Messcode.
+[features]
+profil = []
+# Unterbereiche (Diagnose der Ursache) nur zusätzlich zu `profil`; die offizielle Messung läuft ohne dieses Feature.
+profil_unter = ["profil"]
+# GL-K Phase A (Schattenbetrieb): Export konsistenz_schatten für die Abgleichmatrix. Ohne dieses Feature unverändert.
+schatten = []
+
+[dependencies]
+
+# CODE-STANDARD: lint levels for the crate (CODING-STANDARDS.md). Pedantic lints stay off; -D warnings is applied by tools/code-standard/check.mjs.
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "deny"
+todo = "deny"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false
+strip = true

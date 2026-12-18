@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "reportId": "enrichment-spelling-policy-20261006-v1-sourcefacts",
+  "sourceBatchId": "enrichment-spelling-policy-20261006-v1",
+  "generatedAt": "2026-10-06T21:09:34.863Z",
+  "retrievedDate": "2026-10-06",
+  "referenceOnly": true,
+  "sourceIdsAreStagedLookupIds": true,
+  "candidateCount": 10,
+  "lookupCount": 10,
+  "factCount": 10,
+  "lookups": [
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "lookupKey": "DUDEN:nähmlich:/haeufige_fehler/n%C3%A4hmlich",
+      "reference": "https://www.duden.de/haeufige_fehler/n%C3%A4hmlich",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "KNOWN_MISSPELLING"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "nähmlich",
+        "target": "nämlich",
+        "status": "KNOWN_MISSPELLING",
+        "relation": "source-listed false spelling to current target"
+      },
+      "explanation": "Duden identifies nähmlich as a false spelling and gives nämlich."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "lookupKey": "DUDEN:seperat:/haeufige_fehler/seperat",
+      "reference": "https://www.duden.de/haeufige_fehler/seperat",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "KNOWN_MISSPELLING"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "seperat",
+        "target": "separat",
+        "status": "KNOWN_MISSPELLING",
+        "relation": "source-listed false spelling to current target"
+      },
+      "explanation": "Duden identifies seperat as a false spelling and gives separat."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "lookupKey": "DUDEN:Maschiene:/haeufige_fehler/Maschiene",
+      "reference": "https://www.duden.de/haeufige_fehler/Maschiene",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "KNOWN_MISSPELLING"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "Maschiene",
+        "target": "Maschine",
+        "status": "KNOWN_MISSPELLING",
+        "relation": "source-listed false spelling to current target"
+      },
+      "explanation": "Duden identifies Maschiene as a false spelling and gives Maschine."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "lookupKey": "DUDEN:Terasse:/haeufige_fehler/Terasse",
+      "reference": "https://www.duden.de/haeufige_fehler/Terasse",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "KNOWN_MISSPELLING"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "Terasse",
+        "target": "Terrasse",
+        "status": "KNOWN_MISSPELLING",
+        "relation": "source-listed false spelling to current target"
+      },
+      "explanation": "Duden identifies Terasse as a false spelling and gives Terrasse."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "lookupKey": "DUDEN:Intresse:/1687429216/Leseprobe_9783411051649_Sch%C3%BClerduden_Rechtschreibung_%28gebunden%29.pdf",
+      "reference": "https://shop.duden.de/media/01/0e/4c/1687429216/Leseprobe_9783411051649_Sch%C3%BClerduden_Rechtschreibung_%28gebunden%29.pdf",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "KNOWN_MISSPELLING"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "Intresse",
+        "target": "Interesse",
+        "status": "KNOWN_MISSPELLING",
+        "relation": "source-listed false spelling to current target"
+      },
+      "explanation": "Duden spelling table lists Intresse and Interresse as false spellings under Interesse."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "lookupKey": "DUDEN:Reperatur:/haeufige_fehler/Reperatur",
+      "reference": "https://www.duden.de/haeufige_fehler/Reperatur",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "KNOWN_MISSPELLING"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "Reperatur",
+        "target": "Reparatur",
+        "status": "KNOWN_MISSPELLING",
+        "relation": "source-listed false spelling to current target"
+      },
+      "explanation": "Duden identifies Reperatur as a false spelling and gives Reparatur."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "lookupKey": "DUDEN:Fluß:/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "reference": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "FORMER_STANDARD"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "Fluß",
+        "target": "Fluss",
+        "status": "FORMER_STANDARD",
+        "relation": "documented former spelling to current spelling"
+      },
+      "explanation": "Duden documents the post-reform spelling Fluss for former Fluß."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "lookupKey": "DUDEN:Schloß:/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "reference": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "FORMER_STANDARD"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "Schloß",
+        "target": "Schloss",
+        "status": "FORMER_STANDARD",
+        "relation": "documented former spelling to current spelling"
+      },
+      "explanation": "Duden lists Schloss as the post-reform form of former Schloß."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "lookupKey": "DUDEN:muß:/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "reference": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "FORMER_STANDARD"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "muß",
+        "target": "muss",
+        "status": "FORMER_STANDARD",
+        "relation": "documented former spelling to current spelling"
+      },
+      "explanation": "Duden lists muss as the post-reform form of former muß."
+    },
+    {
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß",
+      "source": "DUDEN",
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "lookupKey": "DUDEN:Kuß:/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "reference": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "confirmedFields": {
+        "status": "FORMER_STANDARD"
+      },
+      "conflictingFields": [],
+      "referenceOnly": true,
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "correctionPair": {
+        "surface": "Kuß",
+        "target": "Kuss",
+        "status": "FORMER_STANDARD",
+        "relation": "documented former spelling to current spelling"
+      },
+      "explanation": "Duden documents the post-reform spelling Kuss for former Kuß."
+    }
+  ],
+  "confirmedFacts": [
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/n%C3%A4hmlich",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies nähmlich as a false spelling and gives nämlich.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich:fact:status",
+      "subjectKey": "nähmlich",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/seperat",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies seperat as a false spelling and gives separat.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat:fact:status",
+      "subjectKey": "seperat",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Maschiene",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies Maschiene as a false spelling and gives Maschine.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene:fact:status",
+      "subjectKey": "Maschiene",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Terasse",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies Terasse as a false spelling and gives Terrasse.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse:fact:status",
+      "subjectKey": "Terasse",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+      "source": "DUDEN",
+      "sourceURL": "https://shop.duden.de/media/01/0e/4c/1687429216/Leseprobe_9783411051649_Sch%C3%BClerduden_Rechtschreibung_%28gebunden%29.pdf",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden spelling table lists Intresse and Interresse as false spellings under Interesse.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse:fact:status",
+      "subjectKey": "Intresse",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Reperatur",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden identifies Reperatur as a false spelling and gives Reparatur.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur:fact:status",
+      "subjectKey": "Reperatur",
+      "fieldPath": "status",
+      "value": "KNOWN_MISSPELLING"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden documents the post-reform spelling Fluss for former Fluß.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß:fact:status",
+      "subjectKey": "Fluß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden lists Schloss as the post-reform form of former Schloß.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß:fact:status",
+      "subjectKey": "Schloß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden lists muss as the post-reform form of former muß.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß:fact:status",
+      "subjectKey": "muß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß",
+      "sourceLookupId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß",
+      "source": "DUDEN",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "evidence": "Duden documents the post-reform spelling Kuss for former Kuß.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C",
+      "id": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß:fact:status",
+      "subjectKey": "Kuß",
+      "fieldPath": "status",
+      "value": "FORMER_STANDARD"
+    }
+  ],
+  "conflicts": [],
+  "limitations": [
+    "Duden-backed named spelling pairs are exact source observations only. A correct target existing or an input being NOT_COVERED does not prove a general error; no global forbid is proposed.",
+    "Former-standard ß forms are historically valid. Proposals retain DE/AT scope and suggest contextual warn only; they do not claim Swiss ss orthography or random misspellings.",
+    "Every candidate ID in this batch is a local staging ID, not a database candidate ID. Storage mapping is required after root approval.",
+    "All spelling status and policy proposals remain C/UNVERIFIED and are not runtime eligible or imported. Lookup result enums describe the targeted source check; they do not make root policy decisions."
+  ],
+  "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+  "policyPairs": [
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:01",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "nähmlich",
+      "target": "nämlich",
+      "status": "KNOWN_MISSPELLING",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-nähmlich",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/n%C3%A4hmlich",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden identifies nähmlich as a false spelling and gives nämlich.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:02",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "seperat",
+      "target": "separat",
+      "status": "KNOWN_MISSPELLING",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-seperat",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/seperat",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden identifies seperat as a false spelling and gives separat.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:03",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "Maschiene",
+      "target": "Maschine",
+      "status": "KNOWN_MISSPELLING",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-maschiene",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Maschiene",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden identifies Maschiene as a false spelling and gives Maschine.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:04",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "Terasse",
+      "target": "Terrasse",
+      "status": "KNOWN_MISSPELLING",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-terasse",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Terasse",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden identifies Terasse as a false spelling and gives Terrasse.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:05",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "Intresse",
+      "target": "Interesse",
+      "status": "KNOWN_MISSPELLING",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-intresse",
+      "sourceURL": "https://shop.duden.de/media/01/0e/4c/1687429216/Leseprobe_9783411051649_Sch%C3%BClerduden_Rechtschreibung_%28gebunden%29.pdf",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden spelling table lists Intresse and Interresse as false spellings under Interesse.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:06",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "Reperatur",
+      "target": "Reparatur",
+      "status": "KNOWN_MISSPELLING",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-reperatur",
+      "sourceURL": "https://www.duden.de/haeufige_fehler/Reperatur",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden identifies Reperatur as a false spelling and gives Reparatur.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:07",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "Fluß",
+      "target": "Fluss",
+      "status": "FORMER_STANDARD",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-fluß",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden documents the post-reform spelling Fluss for former Fluß.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:08",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "Schloß",
+      "target": "Schloss",
+      "status": "FORMER_STANDARD",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-schloß",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden lists Schloss as the post-reform form of former Schloß.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:09",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "muß",
+      "target": "muss",
+      "status": "FORMER_STANDARD",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-muß",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/beispiele-zur-neuen-rechtschreibung",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden lists muss as the post-reform form of former muß.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    },
+    {
+      "candidateId": "enrichment-spelling-policy-20261006-v1:10",
+      "candidateIdKind": "STAGING_ONLY_NOT_DB_ID",
+      "surface": "Kuß",
+      "target": "Kuss",
+      "status": "FORMER_STANDARD",
+      "sourceId": "enrichment-spelling-policy-20261006-v1:lookup:duden-former-kuß",
+      "sourceURL": "https://www.duden.de/sprachwissen/sprachratgeber/Crashkurs-25-Schritten-zur-neuen-Rechtschreibung",
+      "retrieved": "2026-10-06",
+      "result": "CONFIRMED",
+      "explanation": "Duden documents the post-reform spelling Kuss for former Kuß.",
+      "verificationState": "UNVERIFIED",
+      "confidence": "C"
+    }
+  ]
+}

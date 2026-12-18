@@ -1,0 +1,109 @@
+.prose figure[data-draftbound-manuscript-image] {
+  --image-width: var(--manuscript-image-width, 60%);
+  box-sizing: border-box;
+  break-inside: avoid;
+  clear: both;
+  display: block;
+  line-height: 0;
+  margin: .55em auto .85em;
+  max-width: 100%;
+  width: var(--image-width);
+  cursor: pointer;
+}
+.prose figure[data-draftbound-manuscript-image] > img {
+  display: block;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+}
+.prose figure[data-draftbound-manuscript-image]:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.prose figure[data-image-align="left"] { margin-left: 0; }
+.prose figure[data-image-align="right"] { margin-right: 0; }
+.prose figure[data-image-layout="wrap-left"] {
+  float: left;
+  margin: .25em .9em .45em 0;
+  max-width: calc(80% - .9em);
+}
+.prose figure[data-image-layout="wrap-right"] {
+  float: right;
+  margin: .25em 0 .45em .9em;
+  max-width: calc(80% - .9em);
+}
+.prose:has(figure[data-draftbound-manuscript-image]) section[data-scene-id]:has(figure[data-draftbound-manuscript-image]) {
+  display: flow-root;
+}
+.prose:has(figure[data-draftbound-manuscript-image])::after {
+  clear: both;
+  content: "";
+  display: block;
+}
+#editor.manuscript-image-drop-target { outline: 2px dashed currentColor; outline-offset: 4px; }
+.manuscript-image-options { display: grid; gap: .75rem; }
+.manuscript-image-options label { display: grid; gap: .25rem; }
+.manuscript-image-position-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Free editor placement is not projected into a paginated DOM flow. Retain the
+   authored fallback wrapping/anchor there, and in generated print documents. */
+#editor { --manuscript-free-image-limit: clamp(12rem, 55vh, 30rem); }
+#editor:not(.is-paginated #editor).manuscript-image-free-drop-surface,
+#editor:not(.is-paginated #editor):has(> figure[data-image-position-x]),
+#editor:not(.is-paginated #editor) section[data-scene-id].manuscript-image-free-drop-surface,
+#editor:not(.is-paginated #editor) section[data-scene-id]:has(> figure[data-image-position-x]) {
+  min-block-size: var(--manuscript-free-image-limit);
+}
+#editor:not(.is-paginated #editor) figure:is([data-image-position-x],.manuscript-image-drag-source-free) {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 0;
+  float: none;
+  clear: none;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+}
+#editor:not(.is-paginated #editor) figure:is([data-image-position-x],.manuscript-image-drag-source-free) > img {
+  position: absolute;
+  left: var(--manuscript-image-x, 0%);
+  top: var(--manuscript-image-y, 0px);
+  transform: translateX(calc(-1 * var(--manuscript-image-x, 0%)));
+  width: min(var(--manuscript-image-width), calc(var(--manuscript-free-image-limit) * var(--manuscript-image-aspect)));
+  height: auto;
+  cursor: grab;
+}
+#editor:not(.is-paginated #editor) figure[data-image-position-x]:focus > img {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#editor figure.manuscript-image-drag-source { pointer-events: none; opacity: .25; }
+#editor figure.manuscript-image-drag-source-free { opacity: 0; }
+#editor figure > img { cursor: grab; }
+.manuscript-image-drag-ghost, .manuscript-image-drop-indicator {
+  z-index: 9000;
+  pointer-events: none;
+}
+.manuscript-image-drag-ghost {
+  box-shadow: 0 0 0 2px #4e90a3, 0 7px 22px #0005;
+  object-fit: fill;
+}
+.manuscript-image-drag-ghost.is-outside { box-shadow: none; }
+.manuscript-image-drop-indicator {
+  height: 3px;
+  background: #4e90a3;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #fff9;
+}
+.manuscript-image-options small { line-height: 1.4; }
+
+/* Page drags use a single pointer ghost. Removing just the source from
+   layout shows the pagination it would have after moving, without DOM edits. */
+#editor figure.manuscript-image-drag-source-page { display: none !important; }
+.is-paginated .prose figure[data-draftbound-manuscript-image] {
+  width: min(var(--image-width), calc(max(1px, var(--page-content-height, 700px) - 1.65em) * var(--manuscript-image-aspect, 1)));
+}

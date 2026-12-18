@@ -1,0 +1,97 @@
+Draftbound German morphology seed 2026.10.1
+
+Selected morphology facts adapted from the German Wiktionary by its contributors.
+License: Creative Commons Attribution-ShareAlike 4.0 International.
+Full license: CC-BY-SA-4.0.txt in this directory.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Ork: https://de.wiktionary.org/w/index.php?title=Ork&oldid=10397805
+Mensch: https://de.wiktionary.org/w/index.php?title=Mensch&oldid=10759171
+laufen: https://de.wiktionary.org/w/index.php?title=laufen&oldid=10704605
+Hashtag: https://de.wiktionary.org/w/index.php?title=Hashtag&oldid=10555362
+Chatbot: https://de.wiktionary.org/w/index.php?title=Chatbot&oldid=9738492
+Livestream: https://de.wiktionary.org/w/index.php?title=Livestream&oldid=10595248
+Mikrobiom: https://de.wiktionary.org/w/index.php?title=Mikrobiom&oldid=9663741
+Epigenetik: https://de.wiktionary.org/w/index.php?title=Epigenetik&oldid=10539072
+Authors and earlier revisions: each linked entry's history page.
+
+Changes: selected nominative singular/plural and third-person present
+indicative forms converted to metadata, plus individually checked untagged
+modern/scientific surface forms. No definitions or example sentences copied.
+Schema, tools and checking code are separate from this data.
+Ork nominative forms additionally checked against the independent targeted
+reference https://www.duden.de/rechtschreibung/Ork (2026-10-06). No definitions,
+examples or commercial database rows copied. Confidence A for Ork, B for the
+other records. The five modern/scientific entries received targeted spelling
+and form corroboration at the corresponding Duden /rechtschreibung/<lemma>
+entry (2026-10-06), recorded as reference-only evidence. Those references are
+not automatically independent of Wiktionary. Livestream base spelling also
+appears in the official 2024 word list, section 37 E3; no rulebook prose copied.
+The original seed contains eight records and seventeen explicitly selected
+forms. The current metadata index contains 1,863 entries and 5,446 explicit
+analyses in total: that seed plus the separately reviewed runtime
+delta below. No suffix-based forms are guessed. The data is not a complete
+German dictionary or grammar model.
+
+Reviewed delta 2026.10.5: 1,778 additional records, 5,155 explicit
+analyses (the 77 records and 274 analyses of 2026.10.4 are kept in it).
+ These data adaptations are CC BY-SA 4.0; the individual pinned
+revisions, contributors, changes and targeted reference-only corroboration
+are listed in lexicon/runtime/delta-sources.txt. Definitions and examples
+are not included. Ambiguous and sense-restricted analyses were withheld.
+
+The 2026-10-07 spelling-policy bundle contains twenty-six exact-surface
+correction policies compiled from verified, attributed source observations.
+Eighteen entries mark a known misspelling as forbidden only in its reviewed
+region. Eight entries mark historical spellings as warnings, never as current
+spelling errors, and only for Germany and Austria. Swiss spelling is scoped
+separately; no Swiss sharp-s form is inferred from the German/Austrian rows.
+The bundle contains source references and hashes, not provider article text,
+definitions, examples, or PDFs. Provider-page reuse licensing was not assessed;
+this notice does not grant rights to provider material. The exact rows, source
+references and bundle hashes are recorded in lexicon/runtime/spelling-policy-v1.
+These surface policies do not approve whole lemmas or additional word forms.
+
+Narrow contextual grammar rules also consulted the German Wiktionary
+contributors' Flexion:bleiben revision 10239903 and Flexion:machen revision
+7749364, licensed CC BY-SA 4.0:
+https://de.wiktionary.org/w/index.php?title=Flexion%3Ableiben&oldid=10239903
+https://de.wiktionary.org/w/index.php?title=Flexion%3Amachen&oldid=7749364
+Authors and earlier revisions are available from each page's history.
+Changes: only explicitly inspected finite forms were selected for two
+original limited contextual heuristics; no table prose or examples copied.
+The page revisions are pinned; template expansion was separately captured
+on 2026-10-06, not asserted to reproduce historical template revisions.
+The separate development manifest records both raw and rendered hashes.
+Orthographic reference for the verb connection stehen bleiben:
+https://grammis.ids-mannheim.de/rechtschreibung/6793 (entry stehen), with
+https://grammis.ids-mannheim.de/rechtschreibung/6153 (official rule 34(4)).
+The heuristics are advisory and do not provide general syntax analysis.
+
+Development-only official source expansion (not shipped in this release):
+Geschäftsstelle des Rats für deutsche Rechtschreibung (ed.), Amtliches
+Regelwerk der deutschen Rechtschreibung. Regeln und Wörterverzeichnis.
+Mannheim: IDS-Verlag, 2024. DOI 10.14618/s99n-fk38.
+https://www.rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024.pdf
+Text licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+The development import records 7,836 source-listed items, ninety official
+rule references, and thirteen unresolved/source-review holds. These source
+records are not lemma/POS approvals or runtime entries. The ninety references
+are not implemented grammar rules. Cover/design separately CC BY-ND 4.0 and
+is excluded from adaptations and product redistribution. No endorsement by
+the Rat is implied. The selective list is not a complete German lexicon.
+
+The 144 source-scoped field assertions imported on 2026-10-07 have explicitly
+unspecified regional applicability. Candidate-proposed regions are not
+source-declared or verified. These assertions remain in the development
+Master only; they are not shipped runtime data and do not promote words,
+policies, or morphology. Candidate observations, AI-authored claims, held
+C-level facts, derived facts, and unresolved or conflicting source
+observations remain review material unless a separate explicit approval says
+otherwise. The raw development Master and source-review artifacts are not
+included in the application package.
+
+Separate misspellings.json contains eight original synthetic typo/correction
+pairs designated CC0-1.0 (see CC0-1.0.txt). This designation applies only to
+those authored examples, not Wiktionary data, frami data, application code or
+user documents. The examples are advisory and require context/review.
