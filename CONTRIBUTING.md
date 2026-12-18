@@ -8,10 +8,11 @@ Please keep actual books, backup archives, local paths and unedited logs out of 
 
 Follow the [setup instructions](README.md#trying-it-on-windows) to keep your development preferences and library separate. Use a disposable project for storage, import and recovery changes. For an editor change, try typing, undoing, switching scenes and opening the project again. If you change a label, check the German and English views.
 
-Before opening a pull request, run
+After `npm ci`, fetch the pinned Electron runtime once so the license check can read its bundled notices. Starting the app also downloads it. Before opening a pull request, run
 
 ```powershell
 npm run release:check
+node node_modules/electron/install.js
 node scripts/audit-language-licenses.mjs --w6-source-root .
 npm test
 ```

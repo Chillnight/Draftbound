@@ -22,5 +22,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm run release:check
+      - name: Fetch the pinned Electron runtime and its notices
+        run: node node_modules/electron/install.js
       - run: node scripts/audit-language-licenses.mjs --w6-source-root .
       - run: npm test
