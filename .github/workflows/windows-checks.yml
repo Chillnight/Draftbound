@@ -26,3 +26,7 @@ jobs:
         run: node node_modules/electron/install.js
       - run: node scripts/audit-language-licenses.mjs --w6-source-root .
       - run: npm test
+        # The default Windows profile uses a short alias. Test with the runner's full path.
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
