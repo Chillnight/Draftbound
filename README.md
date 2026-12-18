@@ -1,6 +1,6 @@
 # Draftbound
 
-[Deutsch](README.de.md) · [Contributing](CONTRIBUTING.md) · [Releases](https://github.com/Chillnight/Draftbound/releases)
+[Deutsch](README.de.md) · [Contributing](CONTRIBUTING.md) · [Latest release](https://github.com/Chillnight/Draftbound/releases/latest)
 
 Draftbound is a Windows writing app for novels. You can work on one scene at a time, read the whole manuscript, or step back and move scenes around on a corkboard. Your books stay on your computer. You can write offline without an account.
 
@@ -16,11 +16,13 @@ The interface is available in English and German. The German edition of this pag
 
 ## Trying it on Windows
 
-Download **Draftbound-0.3.31.1-Setup.exe** from the [0.3.31.1 release](https://github.com/Chillnight/Draftbound/releases/tag/v0.3.31.1). The Windows x64 installer includes the German grammar checker. This build is unsigned, so Windows may show an unknown publisher warning.
+Download the latest version of Draftbound for Windows x64 from [GitHub Releases](https://github.com/Chillnight/Draftbound/releases/latest). Under **Assets**, choose the file ending in `-Setup.exe`.
 
-Already using Draftbound? Save your project, make a backup and close the app. Run setup with the same Windows account and confirm the upgrade in your existing folder. You can upgrade directly from 0.3.29, 0.3.30 through 0.3.30.4, or 0.3.31.
+The installer includes the German grammar checker. It’s currently unsigned, so Windows may show an unknown publisher warning.
 
-On startup, Draftbound checks GitHub once for a newer version. Your project data stays on your computer. To turn this off, clear **Updates → Check for updates at startup**. You can still select **Check for updates** at any time. Choose **Download manually** to open [GitHub Releases](https://github.com/Chillnight/Draftbound/releases). No account is required.
+Already using Draftbound? Check the release notes to see if you can upgrade directly from your version. Save your project, make a backup and close the app. Run setup with the same Windows account and confirm the upgrade in your existing folder.
+
+On startup, Draftbound checks GitHub once for a newer version. Your project data stays on your computer. To turn this off, clear **Updates → Check for updates at startup**. You can still select **Check for updates** at any time. Choose **Download manually** to open GitHub Releases. No account is required.
 
 ## Running from source
 
