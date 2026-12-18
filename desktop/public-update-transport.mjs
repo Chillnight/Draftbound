@@ -5,6 +5,7 @@ import { UpdaterError } from './updater.mjs';
 
 const REQUIRED_GROUP = 'X25519MLKEM768';
 const REQUIRED_CIPHER = 'TLS_AES_256_GCM_SHA384';
+const RELEASE_INFO_URL = 'https://api.github.com/repos/Chillnight/Draftbound/releases/latest';
 const DEFAULT_TIMEOUT_MS = 12_000;
 const MAX_TIMEOUT_MS = 15 * 60_000;
 const MAX_HEADER_BYTES = 16 * 1024;
@@ -26,15 +27,16 @@ function transportError(error, operationSignal, callerSignal) {
   return new UpdaterError('NETWORK_ERROR', 'Could not reach the Draftbound update server.');
 }
 
-function verifyConnection(socket) {
-  const cipher = socket.getCipher();
-  return socket.authorized
-    && socket.getProtocol() === 'TLSv1.3'
-    && socket.getEphemeralKeyInfo()?.name === REQUIRED_GROUP
-    && (cipher?.standardName ?? cipher?.name) === REQUIRED_CIPHER;
+function verifyConnection(socket, advisory) {
+  if (!socket.authorized || socket.getProtocol() !== 'TLSv1.3') return false;
+  const group = socket.getEphemeralKeyInfo()?.name;
+  const negotiated = socket.getCipher();
+  const cipher = negotiated?.standardName ?? negotiated?.name;
+  return (group === REQUIRED_GROUP || (advisory && group === 'X25519'))
+    && (cipher === REQUIRED_CIPHER || (advisory && cipher === 'TLS_AES_128_GCM_SHA256'));
 }
 
-function createAgent(url, operationSignal, callerSignal, ca) {
+function createAgent(url, operationSignal, callerSignal, ca, advisory) {
   const agent = new Agent({ keepAlive: false, maxCachedSessions: 0 });
   agent.createConnection = (_options, callback) => {
     let socket;
@@ -45,8 +47,8 @@ function createAgent(url, operationSignal, callerSignal, ca) {
         servername: url.hostname,
         minVersion: 'TLSv1.3',
         maxVersion: 'TLSv1.3',
-        ecdhCurve: REQUIRED_GROUP,
-        ciphers: REQUIRED_CIPHER,
+        ecdhCurve: advisory ? REQUIRED_GROUP + ':X25519' : REQUIRED_GROUP,
+        ciphers: advisory ? REQUIRED_CIPHER + ':TLS_AES_128_GCM_SHA256' : REQUIRED_CIPHER,
         ALPNProtocols: ['http/1.1'],
         rejectUnauthorized: true,
         ...(ca === undefined ? {} : { ca }),
@@ -72,14 +74,14 @@ function createAgent(url, operationSignal, callerSignal, ca) {
     const abort = () => finish(operationSignal.reason);
     const authorize = () => {
       try {
-        if (verifyConnection(socket)) {
+        if (verifyConnection(socket, advisory)) {
           finish();
           return;
         }
       } catch {
         // A runtime that cannot report the negotiated policy cannot authorize a request.
       }
-      finish(new UpdaterError('TLS_POLICY_UNAVAILABLE', 'The update server did not negotiate the required post-quantum TLS settings.'));
+      finish(new UpdaterError('TLS_POLICY_UNAVAILABLE', 'The update server did not negotiate the required TLS settings.'));
     };
     socket.once('error', finish);
     socket.once('secureConnect', authorize);
@@ -119,9 +121,14 @@ async function* completeBody(response, operationSignal, callerSignal) {
 
 /** Tests may inject an isolated CA. The desktop entry point uses the default system trust. */
 export function createPublicUpdateRequest({ ca } = {}) {
+  return createRequest(ca, false);
+}
+
+function createRequest(ca, advisory) {
   return async function requestPublicUpdate(input, { signal, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
     const url = URL.parse(input);
-    if (!url || url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
+    if (!url || url.protocol !== 'https:' || url.username || url.password || url.search || url.hash ||
+        (advisory && url.href !== RELEASE_INFO_URL)) {
       throw new UpdaterError('INVALID_RESPONSE', 'The update URL could not be verified.');
     }
     if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > MAX_TIMEOUT_MS) {
@@ -129,7 +136,7 @@ export function createPublicUpdateRequest({ ca } = {}) {
     }
     const deadline = AbortSignal.timeout(timeoutMs);
     const operationSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
-    const agent = createAgent(url, operationSignal, signal, ca);
+    const agent = createAgent(url, operationSignal, signal, ca, advisory);
     return new Promise((resolve, reject) => {
       let receivedResponse = false;
       const fail = (error) => {
@@ -141,7 +148,9 @@ export function createPublicUpdateRequest({ ca } = {}) {
         agent,
         signal: operationSignal,
         maxHeaderSize: MAX_HEADER_BYTES,
-        headers: { Accept: '*/*', 'Accept-Encoding': 'identity' },
+        headers: advisory
+          ? { Accept: 'application/vnd.github+json', 'User-Agent': 'Draftbound', 'Accept-Encoding': 'identity' }
+          : { Accept: '*/*', 'Accept-Encoding': 'identity' },
       });
       // The byte cap bounds headers without letting Node hide trailing fields.
       outgoing.maxHeadersCount = 0;
@@ -184,3 +193,9 @@ export function createPublicUpdateRequest({ ca } = {}) {
 }
 
 export const requestPublicUpdate = createPublicUpdateRequest();
+
+// Only this fixed, anonymous version lookup may negotiate GitHub's conventional TLS suite.
+const requestAdvisory = createRequest(undefined, true);
+export function requestGitHubRelease(signal) {
+  return requestAdvisory(RELEASE_INFO_URL, { signal });
+}

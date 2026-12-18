@@ -33,6 +33,9 @@ test('alte Update-Einstellungen k√∂nnen keinen Netzwerk- oder Setup-Aufruf ausl√
 
   const startup = section(studio, ' async function ready() {', '  mount();return');
   assert.match(startup, /const info = await desktop\.library\(\)/);
+  assert.match(startup, /await libraryScreen\(true, info\);\s*void beginStartupUpdateCheck\(\);/u);
+  assert.match(preload, /checkStartupUpdates/u);
+  assert.match(preload, /setStartupUpdateCheck/u);
   assert.doesNotMatch(startup, /checkUpdates|scheduleStartupUpdateCheck|updateCheckMode|updateConfigured|downloadUpdate/u);
 });
 

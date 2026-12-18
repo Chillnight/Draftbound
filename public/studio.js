@@ -22,6 +22,7 @@ export function createStudio(ctx) {
  const { getProject:project, getChapter:chapter, getScene:scene, changed, refresh, load, save, toast, openModal, field, formActions, applyTheme, editWorld, editNote }=ctx;
  const desktop=window.writingDesktop;
  let libraryInfo, splitReference, opening;
+ let startupUpdateResult, updateStatus, startupSuperseded = false;
  // W7-BackupRecovery: manual snapshots live in the snapshot store and are reached over HTTP (snapshot-client.mjs).
  const snapshotClient=ctx.snapshotClient||createSnapshotClient({getSession:()=>({sessionId:ctx.getSessionId?.(),projectId:project()?.id,storeId:ctx.getSnapshotStoreId?.()})});
  const snapshotManager=createSnapshotManager({client:snapshotClient,background:ctx.background,getProject:project,getChapter:chapter,getScene:scene,
@@ -43,6 +44,7 @@ export function createStudio(ctx) {
   if (opening || revision!==libraryRevision) return;
   disposeLauncher?.();
   libraryInfo=info;
+  if ($('#startup-update-notice')) showStartupNotice();
   document.body.classList.add('library-open');
   ctx.navigationChanged();
   const host=$('#library-screen')||n('section','library-screen');host.id='library-screen';document.body.append(host);host.replaceChildren();
@@ -119,6 +121,49 @@ export function createStudio(ctx) {
         close:async()=>{await flush();if(!(await ctx.prepareProjectSwitch()))return;await desktop.closeProject();location.reload();}})
     }});
   ctx.navigationChanged();
+ }
+ function availableMessage(result) {
+  return 'Draftbound ' + result.latestVersion + tr(' ist verfügbar.', ' is available.');
+ }
+ function updateHint(result) {
+  return availableMessage(result) + (result.source === 'github'
+   ? tr(' Das Setup findest du auf GitHub.', ' Download the installer from GitHub.')
+   : tr(' Prüfe das Update, um die Installation vorzubereiten.', ' Check for updates to prepare the installation.'));
+ }
+ function dismissStartupNotice() {
+  $('#startup-update-notice')?.remove();
+ }
+ function clearStartupUpdate() {
+  startupSuperseded = true;
+  startupUpdateResult = undefined;
+  dismissStartupNotice();
+ }
+ function showStartupNotice() {
+  dismissStartupNotice();
+  if (updateStatus?.isConnected) {
+   updateStatus.textContent = updateHint(startupUpdateResult);
+   return;
+  }
+  const notice = n('aside','startup-update-notice');
+  notice.id = 'startup-update-notice';
+  notice.setAttribute('role','status');
+  const dismiss = button('×','×',dismissStartupNotice,'quiet-button');
+  dismiss.setAttribute('aria-label',tr('Hinweis schließen','Dismiss notification'));
+  notice.append(n('span','',availableMessage(startupUpdateResult)),
+   button('Details','Details',updates,'quiet-button'),dismiss);
+  document.body.append(notice);
+ }
+ async function beginStartupUpdateCheck() {
+  if (!desktop?.checkStartupUpdates || libraryInfo?.checkForUpdatesOnStartup !== true) return;
+  try {
+   const result = await desktop.checkStartupUpdates();
+   if (startupSuperseded || result?.status !== 'available' || result.canInstall !== false ||
+       result.source !== libraryInfo.updateSource || !libraryInfo.checkForUpdatesOnStartup) return;
+   startupUpdateResult = result;
+   showStartupNotice();
+  } catch {
+   // A background check must never interrupt the library or project recovery.
+  }
  }
  async function conversionDialog(inspection,start){
   const result=await runProjectConversion({
@@ -501,6 +546,9 @@ export function createStudio(ctx) {
   const installed = n('p','helper',tr('Installierte Version ', 'Installed version ') + version);
   const status = n('p','update-status',tr('Du kannst hier nach einer neuen Version suchen.', 'Check here for a new version.'));
   status.setAttribute('role','status');
+  dismissStartupNotice();
+  updateStatus = status;
+  if (startupUpdateResult) status.textContent = updateHint(startupUpdateResult);
   const check = button('Update prüfen','Check for updates',checkUpdates,'primary-button');
   const install = button('Installieren','Install',installUpdate,'primary-button');
   const manual = button('Manuell herunterladen','Download manually',openReleases);
@@ -513,6 +561,40 @@ export function createStudio(ctx) {
   actions.append(install,check,button('Schließen','Close',()=>ctx.closeModal()));
   fallback.append(manual,copy);
   host.append(installed,status,progress,actions,fallback);
+  if (desktop?.setStartupUpdateCheck && ['github','signed'].includes(libraryInfo?.updateSource)) {
+   const setting = n('div','startup-update-setting');
+   const label = n('label');
+   const checkbox = n('input');
+   checkbox.type = 'checkbox';
+   checkbox.id = 'startup-update-check';
+   checkbox.checked = libraryInfo.checkForUpdatesOnStartup === true;
+   label.htmlFor = checkbox.id;
+   label.append(checkbox,n('span','',tr('Beim Start nach Updates suchen','Check for updates at startup')));
+   const explanation = libraryInfo.updateSource === 'github'
+    ? tr('Draftbound fragt bei GitHub nach der neuesten Version. Es werden keine Projektdaten gesendet. Den Download startest du selbst.',
+        'Draftbound checks GitHub for the latest version without sending any project data. You decide when to download it.')
+    : tr('Draftbound prüft beim Start nur die Version. Den Download startest du selbst.',
+        'Draftbound only checks the version at startup. You decide when to download it.');
+   const feedback = n('p','update-setting-status');
+   feedback.setAttribute('role','status');
+   setting.append(label,n('p','helper',explanation),feedback);
+   host.append(setting);
+   checkbox.addEventListener('change',async () => {
+    const previous = libraryInfo.checkForUpdatesOnStartup;
+    checkbox.disabled = true;
+    feedback.textContent = '';
+    try {
+     const saved = await desktop.setStartupUpdateCheck(checkbox.checked);
+     if (typeof saved !== 'boolean') throw new Error('Invalid setting response');
+     libraryInfo = { ...libraryInfo, checkForUpdatesOnStartup: saved };
+     checkbox.checked = saved;
+     if (!saved) clearStartupUpdate();
+    } catch {
+     checkbox.checked = previous;
+     feedback.textContent = tr('Die Einstellung konnte nicht gespeichert werden.','The setting could not be saved.');
+    } finally { checkbox.disabled = false; }
+   });
+  }
   progress.hidden = install.hidden = true;
 
   let phase = 'idle', offer, disposed = false;
@@ -521,6 +603,7 @@ export function createStudio(ctx) {
   function dispose() {
    if (disposed || active()) return;
    disposed = true;
+   if (updateStatus === status) updateStatus = undefined;
    observer.disconnect();
    dialog.removeEventListener('close',dispose);
    if (offer || phase === 'check') void cancel(offer?.offerId);
@@ -563,6 +646,7 @@ export function createStudio(ctx) {
   }
   async function checkUpdates() {
    if (!active() || phase !== 'idle' || offer) return;
+   clearStartupUpdate();
    phase = 'check';
    showActions();
    status.textContent = tr('Suche nach Updates …','Checking for updates …');
@@ -580,7 +664,7 @@ export function createStudio(ctx) {
        'Draftbound will download the update, back up your project and close. Confirm the installation in setup.');
      } else {
       if (result.offerId) void cancel(result.offerId);
-      status.textContent = intro + failure('TARGET_UNAVAILABLE');
+      status.textContent = result.source === 'github' ? updateHint(result) : intro + failure('TARGET_UNAVAILABLE');
      }
     } else {
      status.textContent = result.status === 'current'
@@ -877,6 +961,7 @@ export function createStudio(ctx) {
    setUILanguage(info.uiLanguage || 'de');
    if (info.theme) applyTheme(info.theme);
    await libraryScreen(true, info);
+   void beginStartupUpdateCheck();
   } catch (error) {
    if (!status?.isConnected) throw error;
    status.hidden = false;

@@ -16,11 +16,11 @@ The interface is available in English and German. The German edition of this pag
 
 ## Trying it on Windows
 
-Download **Draftbound-0.3.31-Setup.exe** from the [0.3.31 release](https://github.com/Chillnight/Draftbound/releases/tag/v0.3.31). The Windows x64 installer includes the German grammar checker. This build is unsigned, so Windows may show an unknown publisher warning.
+Download **Draftbound-0.3.31.1-Setup.exe** from the [0.3.31.1 release](https://github.com/Chillnight/Draftbound/releases/tag/v0.3.31.1). The Windows x64 installer includes the German grammar checker. This build is unsigned, so Windows may show an unknown publisher warning.
 
-Already using Draftbound? Save your project, make a backup and close the app. Run setup with the same Windows account and confirm the upgrade in your existing folder. You can upgrade directly from 0.3.29, 0.3.30 or any of its four maintenance releases.
+Already using Draftbound? Save your project, make a backup and close the app. Run setup with the same Windows account and confirm the upgrade in your existing folder. You can upgrade directly from 0.3.29, 0.3.30 through 0.3.30.4, or 0.3.31.
 
-In 0.3.31, **Updates → Download manually** takes you to [GitHub Releases](https://github.com/Chillnight/Draftbound/releases). You can download the installer without an account. Automatic update checks are still disabled in this version.
+On startup, Draftbound checks GitHub once for a newer version. Your project data stays on your computer. To turn this off, clear **Updates → Check for updates at startup**. You can still select **Check for updates** at any time. Choose **Download manually** to open [GitHub Releases](https://github.com/Chillnight/Draftbound/releases). No account is required.
 
 ## Running from source
 

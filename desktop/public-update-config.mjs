@@ -47,8 +47,8 @@ function configuration(values) {
   return result;
 }
 
-function notConfigured() {
-  return configuration({ configured: false, code: 'FEED_NOT_CONFIGURED', message: 'Public updates are not configured in this build.' });
+function notConfigured(githubAdvisory = false) {
+  return configuration({ configured: false, githubAdvisory, code: 'FEED_NOT_CONFIGURED', message: 'Public updates are not configured in this build.' });
 }
 
 function invalidConfiguration() {
@@ -59,7 +59,7 @@ export function createPublicFeedConfig(value) {
   if (!exactFields(value, ['feedBaseURL', 'publisherSpki'])) return invalidConfiguration();
   const { feedBaseURL, publisherSpki } = value;
   if (typeof feedBaseURL !== 'string' || typeof publisherSpki !== 'string') return invalidConfiguration();
-  if (feedBaseURL === '' && publisherSpki === '') return notConfigured();
+  if (feedBaseURL === '' && publisherSpki === '') return notConfigured(true);
   try {
     if (!isCanonicalBaseURL(feedBaseURL) || publisherSpki.length > 4096) return invalidConfiguration();
     const der = decodeCanonicalBase64(publisherSpki);
@@ -89,7 +89,14 @@ export async function loadPublicFeedConfig({ sourceRoot } = {}) {
     if (!info.isFile() || info.isSymbolicLink() || info.size > 8192) return invalidConfiguration();
     const bytes = await readFile(location);
     if (bytes.length !== info.size) return invalidConfiguration();
-    return createPublicFeedConfig(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    const config = createPublicFeedConfig(JSON.parse(text));
+    // JSON.parse collapses duplicate keys. Only an unambiguous empty pair opts into GitHub.
+    if (config.githubAdvisory &&
+        !/^\s*\{\s*"(feedBaseURL|publisherSpki)"\s*:\s*""\s*,\s*"(feedBaseURL|publisherSpki)"\s*:\s*""\s*\}\s*$/.test(text)) {
+      return invalidConfiguration();
+    }
+    return config;
   } catch (error) {
     return error.code === 'ENOENT' ? notConfigured() : invalidConfiguration();
   }

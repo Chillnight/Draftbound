@@ -25,6 +25,7 @@ import { createNoticeReader } from './offline-notices.mjs';
 import { assertProgramBoundary } from '../storage/program-boundary.mjs';
 import { readRegisteredPath } from './installation-path.mjs';
 import { connectUpdates, createUpdateCommit } from './update-bridge.mjs';
+import { startupCheckEnabled } from './update-checks.mjs';
 import {shortcutById,shortcutDisplay} from '../public/shortcut-registry.mjs';
 import {createLanguageHost} from './language-host.mjs';
 import releaseVersions from '../release-version.cjs';
@@ -461,8 +462,10 @@ async function start() {
       window.close();
     },
   });
-  const cancelUpdates = await connectUpdates({
+  const startupEnabled = () => startupCheckEnabled(preferences, preferenceReadFailed);
+  const { invalidate: cancelUpdates, source: updateSource, stopStartup } = await connectUpdates({
     app, window, shell, handleConcurrent, sourceRoot, version: applicationVersion,
+    startupEnabled,
     localAppDataDir, configDir, commit: updateCommit.commit, busy: updateBusy,
     projectIdentity: () => JSON.stringify([backend.dataDir, backend.projectId, backend.recoverySessionKey]),
     checkCache: async cache => {
@@ -582,10 +585,20 @@ async function start() {
     for (const key of ['updateCheckMode', 'updateCheckChoiceFingerprint', 'updateSnoozedVersion', 'updateSnoozedUntil',
       'updateConfigured', 'updateAutoInstall', 'updatePrivate', 'releasesURL']) delete savedPreferences[key];
     return { ...savedPreferences, theme: preferences.theme === 'light' ? 'light' : 'dark', uiLanguage: en() ? 'en' : 'de',
+      checkForUpdatesOnStartup: startupEnabled(), updateSource,
       appVersion: applicationVersion, configured: !!library, root: library?.root || preferences.projectRoot || '', defaultRoot };
   };
   const info = async () => ({ ...preferenceInfo(), ...await libraryView.list() });
   handle('preferences', preferenceInfo);
+  handle('set-startup-update-check', async enabled => {
+    if (typeof enabled !== 'boolean' || preferenceReadFailed) throw new Error('Invalid update preference');
+    if (!enabled) stopStartup();
+    const previous = preferences;
+    preferences = { ...preferences, checkForUpdatesOnStartup: enabled };
+    try { await persistPreferences(); }
+    catch (error) { preferences = previous; throw error; }
+    return enabled;
+  });
   handle('retry-library', libraryView.retry);
   handle('current-book', libraryView.current);
   function selectionGuard(id,selection) {

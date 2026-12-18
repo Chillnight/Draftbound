@@ -77,6 +77,8 @@ contextBridge.exposeInMainWorld('writingDesktop', {
     return () => ipcRenderer.removeListener('writing:corkboard-fullscreen-state', listener);
   },
   getPreferences: () => ipcRenderer.invoke('writing:preferences'),
+  checkStartupUpdates: () => ipcRenderer.invoke('writing:check-startup-updates'),
+  setStartupUpdateCheck: enabled => ipcRenderer.invoke('writing:set-startup-update-check', enabled),
   checkUpdates: () => ipcRenderer.invoke('writing:check-updates'),
   downloadUpdate: (id, version) => ipcRenderer.invoke('writing:download-update', id, version),
   installUpdate: (id, version) => ipcRenderer.invoke('writing:install-update', id, version),

@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { createPublicUpdater } from './public-updater.mjs';
+import { createUpdateChecks } from './update-checks.mjs';
 import { createPublicUpdateAdapter } from './public-update-feed.mjs';
 import { requestPublicUpdate } from './public-update-transport.mjs';
 import { loadPublicFeedConfig } from './public-update-config.mjs';
@@ -58,14 +59,15 @@ export function createUpdateCommit({ window, serial, busy, checkStorage, backup,
 
 export async function connectUpdates({
   app, window, shell, handleConcurrent, sourceRoot, version, localAppDataDir, configDir,
-  commit, busy, projectIdentity, checkCache,
+  commit, busy, projectIdentity, checkCache, startupEnabled,
 }) {
   const config = await loadPublicFeedConfig({ sourceRoot });
   const cache = path.join(localAppDataDir || configDir, 'Draftbound-Update-Cache');
+  const adapter = createPublicUpdateAdapter({ request: requestPublicUpdate });
   const updater = createPublicUpdater({
     currentVersion: version,
     config,
-    adapter: createPublicUpdateAdapter({ request: requestPublicUpdate }),
+    adapter,
     staging: createUpdateStaging(cache),
     canInstall: async () => {
       if (!await canHandOffUpdate({ packaged: app.isPackaged })) return false;
@@ -81,18 +83,22 @@ export async function connectUpdates({
       if (!window.isDestroyed()) window.webContents.send('writing:update-progress', entry);
     },
   });
-  const invalidate = () => updater.cancel();
+  const checks = createUpdateChecks({
+    version, config, packaged: app.isPackaged, enabled: startupEnabled, adapter, updater,
+  });
+  const invalidate = () => checks.cancel();
   window.webContents.on('did-start-navigation', (_event, _url, isInPlace, isMainFrame) => {
     if (isMainFrame !== false && !isInPlace) invalidate();
   });
   window.webContents.on('render-process-gone', invalidate);
   window.once('closed', invalidate);
-  handleConcurrent('check-updates', () => updater.check());
+  handleConcurrent('check-startup-updates', () => checks.startup());
+  handleConcurrent('check-updates', () => checks.check());
   handleConcurrent('download-update', (id, version) => updater.download(id, version));
   handleConcurrent('install-update', (id, version) => updater.install(id, version));
-  handleConcurrent('cancel-update', id => (id === undefined || typeof id === 'string') && updater.cancel(id));
+  handleConcurrent('cancel-update', id => (id === undefined || typeof id === 'string') && checks.cancel(id));
   handleConcurrent('open-update-releases', async () => {
     try { await shell.openExternal(releases); return true; } catch { return false; }
   });
-  return invalidate;
+  return { invalidate, source: checks.source, stopStartup: checks.stopStartup };
 }

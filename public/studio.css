@@ -31,3 +31,15 @@
 .update-view [hidden]{display:none}
 .update-actions,.update-fallback{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .update-fallback{padding-top:12px;border-top:1px solid var(--line)}
+
+.startup-update-notice{position:fixed;z-index:10;right:18px;bottom:18px;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 36px);padding:8px 10px 8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);box-shadow:0 6px 24px #0002;font-size:14px}
+body:not(.library-open) .editor-footer{anchor-name:--update-footer}
+body:not(.library-open) .startup-update-notice{bottom:calc(anchor(--update-footer top,6px) + 12px)}
+.startup-update-notice>span{overflow-wrap:anywhere}
+.startup-update-notice button{flex:none;min-width:32px;min-height:32px}
+.startup-update-notice button:last-child{font-size:19px}
+.startup-update-setting{display:grid;gap:6px;padding-top:16px;border-top:1px solid var(--line)}
+.startup-update-setting label{display:flex;align-items:center;gap:9px;font-weight:600;cursor:pointer}
+.startup-update-setting input[type=checkbox]{width:17px;height:17px;margin:0;flex:none}
+.startup-update-setting p{margin:0}
+.update-setting-status:empty{display:none}

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "product": {
     "name": "Draftbound",
-    "version": "0.3.31",
-    "buildVersion": "0.3.31.0",
+    "version": "0.3.31.1",
+    "buildVersion": "0.3.31.1",
     "generatedFromSnapshot": "2026-10-05"
   },
   "audit": {

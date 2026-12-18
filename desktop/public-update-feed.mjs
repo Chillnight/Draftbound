@@ -23,7 +23,7 @@ export function publicCheckFailure(currentVersion, code) {
   return { status: 'unavailable', currentVersion, code: knownCode, message: PUBLIC_CHECK_FAILURES[knownCode] };
 }
 
-async function consumePublicResponse(response, { limit, expectedSize, onChunk }) {
+export async function consumePublicResponse(response, { limit, expectedSize, onChunk }) {
   const isInstaller = expectedSize !== undefined;
   const invalidMessage = isInstaller ? 'The installer response could not be read safely.' : PUBLIC_CHECK_FAILURES.INVALID_RESPONSE;
   try {

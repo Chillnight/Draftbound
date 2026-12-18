@@ -40,7 +40,9 @@ The script cleans the crate target, builds twice offline and compares the result
 
 ### Public updates
 
-The [packaged configuration](desktop/public-feed.json) is deliberately empty. Opening the dialog makes no request. The manual option always points to the project's public Releases page. The in-app check reads a signed `latest.json` and the matching setup from one HTTPS directory without redirects. A GitHub release page is not a feed directory.
+The [packaged configuration](desktop/public-feed.json) contains two empty values. With that exact configuration, desktop builds check the latest published GitHub release once after the library opens. The request sends no project data, account details or installed version. Users can turn it off in **Updates** and still check manually. A missing or invalid configuration disables discovery. Opening the dialog itself makes no request.
+
+Only the fixed GitHub version lookup allows X25519 and AES-128-GCM over TLS 1.3 when the preferred suite is unavailable. The app reads the version from the release tag and discards links and assets. Users download the installer from the fixed Releases page. A configured signed feed replaces this lookup entirely. A failed signed check never switches to GitHub. Only an explicit signed check can offer installation.
 
 For a release, set `feedBaseURL` to an approved HTTPS directory ending in a slash and `publisherSpki` to the publisher's base64 DER public key before packaging. The publisher must keep its private key outside the checkout. The client never asks for it. Verify the origin with the packaged runtime and review the public key independently. The [transport](desktop/public-update-transport.mjs) requires TLS 1.3, X25519MLKEM768 and TLS_AES_256_GCM_SHA384 with certificate and hostname verification. The [manifest](desktop/public-update-metadata.mjs) uses ML-DSA-87 and binds the setup's SHA-384 digest, size, version, expiry and target.
 

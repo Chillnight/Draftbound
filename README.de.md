@@ -18,11 +18,11 @@ Die Oberfläche gibt es auf Deutsch und Englisch. Die [englische Seite](README.m
 
 ## Ausprobieren
 
-Auf der [Downloadseite für 0.3.31](https://github.com/Chillnight/Draftbound/releases/tag/v0.3.31) findest du **Draftbound-0.3.31-Setup.exe** für Windows x64. Das Setup enthält auch die deutsche Grammatikprüfung. Es ist noch nicht digital signiert. Windows kann beim Start einen unbekannten Herausgeber melden.
+Auf der [Downloadseite für 0.3.31.1](https://github.com/Chillnight/Draftbound/releases/tag/v0.3.31.1) findest du **Draftbound-0.3.31.1-Setup.exe** für Windows x64. Das Setup enthält auch die deutsche Grammatikprüfung. Es ist noch nicht digital signiert. Windows kann beim Start einen unbekannten Herausgeber melden.
 
-Wenn du bereits mit Draftbound schreibst, speichere dein Projekt und lege eine Sicherung an. Schließe Draftbound und starte das Setup mit demselben Windows-Konto wie bisher. Bestätige das Update im vorhandenen Programmordner. Du kannst direkt von 0.3.29 oder einer Version aus der Reihe 0.3.30 bis 0.3.30.4 wechseln.
+Wenn du bereits mit Draftbound schreibst, speichere dein Projekt und lege eine Sicherung an. Schließe Draftbound und starte das Setup mit demselben Windows-Konto wie bisher. Bestätige das Update im vorhandenen Programmordner. Du kannst direkt von 0.3.29, 0.3.30 bis 0.3.30.4 oder 0.3.31 wechseln.
 
-In 0.3.31 führt dich **Updates → Manuell herunterladen** zu den [Veröffentlichungen auf GitHub](https://github.com/Chillnight/Draftbound/releases). Dafür brauchst du kein Konto. Die automatische Update-Prüfung ist in dieser Version noch nicht aktiv.
+Beim Start fragt Draftbound einmal bei GitHub nach der neuesten Version. Deine Projektdaten bleiben auf deinem Rechner. Wenn du das nicht möchtest, entferne unter **Updates** den Haken bei **Beim Start nach Updates suchen**. Mit **Update prüfen** kannst du jederzeit selbst nachsehen. Über **Manuell herunterladen** kommst du ohne Konto zur [Downloadseite](https://github.com/Chillnight/Draftbound/releases).
 
 ## Aus dem Quellcode starten
 
