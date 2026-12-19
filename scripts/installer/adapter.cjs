@@ -22,6 +22,7 @@ const predecessors = [
   ['0.3.30.3', 'legacy-0.3.30.3.tsv', '6d1f49483bfcaab5a77d8fe55a0d4a156ec6c16d8e66a0f037bedcc731d66414fb4caa8bc50a9a312b8faacb80dab3b0'],
   ['0.3.30.4', 'legacy-0.3.30.4.tsv', '43b8fc53744f2be96463c574fb0662f834e68059f6a3a8ee576c9811716e025ddcd09dbdfc998723fd9e7c38dc402464'],
   ['0.3.31.0', 'legacy-0.3.31.0.tsv', '86c64032f16662f0ead3e26efaa51f1b2030a6dcd0184da261874cbf8f78c231dec473cec1bdfac0ce80ef812f750adf'],
+  ['0.3.31.1', 'legacy-0.3.31.1.tsv', 'fda4d71b5e95ffb2e3b65732edabb0afa090536fae62cebaf9f7a84ce652867e7d21be04eaaa023bece11cd69bb668b1'],
 ];
 
 function predecessorInventories(load = file => fs.readFileSync(path.join(__dirname, file))) {

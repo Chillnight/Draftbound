@@ -1,9 +1,9 @@
 appId: local.draftbound.novel
 productName: Draftbound
-buildVersion: 0.3.31.1
-buildNumber: '1'
+buildVersion: 0.3.32.0
+buildNumber: '0'
 directories:
-  output: release/0.3.31.1
+  output: release/0.3.32
   buildResources: desktop
 files:
   - desktop/**/*
@@ -82,7 +82,7 @@ win:
   icon: desktop/draftbound.ico
   signExecutable: false
 portable:
-  artifactName: Draftbound-0.3.31.1-Windows.exe
+  artifactName: Draftbound-0.3.32-Windows.exe
   requestExecutionLevel: user
 publish: null
 
@@ -95,7 +95,7 @@ nsis:
   installerIcon: desktop/draftbound.ico
   uninstallerIcon: desktop/draftbound.ico
   installerHeaderIcon: desktop/draftbound.ico
-  artifactName: Draftbound-0.3.31.1-Setup.exe
+  artifactName: Draftbound-0.3.32-Setup.exe
   oneClick: false
   perMachine: false
   allowElevation: false

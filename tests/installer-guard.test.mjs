@@ -106,7 +106,7 @@ test('legacy 0.3.29 inventory pins both installer extras and all 99 runtime file
 });
 
 test('each approved predecessor requires its exact bytes before either helper is built', () => {
-  const versions = ['0.3.29.0', '0.3.30.0', '0.3.30.1', '0.3.30.2', '0.3.30.3', '0.3.30.4', '0.3.31.0'];
+  const versions = ['0.3.29.0', '0.3.30.0', '0.3.30.1', '0.3.30.2', '0.3.30.3', '0.3.30.4', '0.3.31.0', '0.3.31.1'];
   const sections = adapter.predecessorInventories();
   assert.deepEqual(sections.map(section => section.split('\n')[0]), versions);
   for (const [index, version] of versions.entries()) {

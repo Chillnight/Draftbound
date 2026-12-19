@@ -136,7 +136,8 @@ test('F13 one card where the dialogue rule and the kernel make the same edit: th
     const { f7, live } = await lists(text);
     assert.deepEqual(
       f7.filter((row) => row.kind === 'error').map((row) => `${row.rule} ${row.certainty} ${row.values.join('|')}`),
-      ['OG-DE-KOMMA-0006 likely “,'],
+      // F14-K: OG-DE-KOMMA-0006 version 5 reports the voice verbs `stammeln` and `raunen` at error/certain (was likely).
+      ['OG-DE-KOMMA-0006 certain “,'],
       text
     );
     assert.deepEqual(of(live, 'KOMMA-0006').length, 1, text);

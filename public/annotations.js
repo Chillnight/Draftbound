@@ -21,6 +21,7 @@ const MAX_VISUAL_TEXT_NODE_LENGTH = 11000;
 export function createAnnotations({ editor, popover, getProject, getOwner, getChapter, getGeneration=()=>undefined, languageClient, onApplyCorrection, onWordReplacement, isEnabled, onAddWord, onAddPersonalWord, onLanguageExceptionChange, onCreateName, onEdit, onUsages, onComment, onScrap, onCopyIdea, background }) {
   let mentions = [], errors = [], regionalHits = [], nameHits = [], rawNameHits = [], retainedVisuals = [], timer, hideTimer, epoch = 0, shown, pinned = false, rectsDirty = true;
   let knownRects = [];
+  let scheduledCheck;
   let currentGeometry,mentionOffsets,mentionGroups=[],spellingOffsets,rawSpellingOffsets,regionalOffsets,rawRegionalOffsets;
   let contextMenu, activeContext, contextSerial = 0, rightMouseSnapshot, ignoredOwner, ignoredProjectId, onceIgnoreAnchors=[];
   const status = document.querySelector('#spell-status');
@@ -371,14 +372,19 @@ export function createAnnotations({ editor, popover, getProject, getOwner, getCh
       }
     }catch(e){if(mine===epoch){removeRetainedVisuals('spelling');removeRetainedVisuals('regional');rawSpellingOffsets=undefined;refreshExceptionOffsets();visibleMarks();status.textContent=germanSpellingUnavailable?tr('Teilweise geprüft · deutsches Wörterbuch nicht verfügbar','Partially checked · German dictionary unavailable'):'Wörterbuch nicht verfügbar';status.title=germanSpellingUnavailable?tr('Das deutsche Wörterbuch ist nicht verfügbar; ungeprüfte Wörter sind nicht verifiziert.','The German spelling dictionary is unavailable; unchecked words are unverified.'):String(e.message??e).slice(0,240);}}
   }
+  // The timer and an early right-click share one check for the current edit.
+  function checkNow() {
+    return scheduledCheck ??= refresh();
+  }
   function schedule(immediate = false,evidence) {
     clearTimeout(timer); epoch++; rectsDirty = true;hideRegionalTooltip(); hide(true); closeContextMenu();
+    scheduledCheck = undefined;
     syncIgnoredOwner();
     const owner=getOwner?.(),projectId=owner?.id??getProject()?.id;
     onceIgnoreAnchors=rebaseOnceIgnoreAnchors(onceIgnoreAnchors,{ownerIdentity:owner??ownerIdentity(),projectId,evidence});
     retainedVisuals=immediate?[]:preserveVisuals(evidence);
     mentions = []; errors = [];regionalHits=[];nameHits=[];rawNameHits=[];mentionOffsets=undefined;mentionGroups=[];spellingOffsets=undefined;rawSpellingOffsets=undefined;regionalOffsets=undefined;rawRegionalOffsets=undefined;currentGeometry=undefined; paint();
-    timer = setTimeout(refresh, immediate ? 0 : 650);
+    timer = setTimeout(checkNow, immediate ? 0 : 650);
   }
   function locate(x, y) {
     if (rectsDirty) {
@@ -820,6 +826,38 @@ export function createAnnotations({ editor, popover, getProject, getOwner, getCh
     if (saved && Math.abs(saved.x-event.clientX)<=2 && Math.abs(saved.y-event.clientY)<=2 && saved.projectIdentity===ownerIdentity() && saved.annotationEpoch===epoch && (saved.documentRevision===undefined||saved.documentRevision===getGeneration()) && (saved.grammarHits||[]).every(hit=>languageClient?.isCurrentHit?.(hit)) && (!saved.nameHint||currentNameHint(saved.nameHint))) return saved;
     return captureContextAt(event);
   }
+  function retainedMarkAt(draft) {
+    return supported && !draft.hit && retainedVisuals.some(item =>
+      item.root === draft.location.root && item.sceneId === draft.location.sceneId &&
+      visualRangeConnected(item) && pointIsSelected(item.range, draft.caret));
+  }
+  async function recheckContext(event, draft) {
+    // A retained underline is only a reason to check. It cannot authorize an edit.
+    event.preventDefault();
+    const revision = getGeneration();
+    const check = checkNow();
+    const pending = make('div', 'editor-context-menu');
+    pending.setAttribute('role', 'status');
+    pending.append(make('div', 'context-menu-status', tr('Wird geprüft …', 'Checking…')));
+    contextMenu = pending;
+    document.body.append(pending);
+    setMenuPosition(pending, draft.x, draft.y);
+    try {
+      await check;
+    } catch {
+      if (contextMenu === pending) closeContextMenu();
+      return;
+    }
+    // Escape, navigation, another click or another edit can dismiss this request.
+    if (contextMenu !== pending) return;
+    closeContextMenu();
+    if (scheduledCheck !== check || revision !== getGeneration() || draft.projectIdentity !== ownerIdentity()) return;
+    const current = captureContextAt(event);
+    if (!current || current.location.root !== draft.location.root || current.location.sceneId !== draft.location.sceneId ||
+        current.anchor?.start !== draft.anchor?.start || current.anchor?.end !== draft.anchor?.end ||
+        current.rangeText !== draft.rangeText) return;
+    return current;
+  }
   function position(hit, anchor) {
     const fragments=Array.from(hit.range.getClientRects());
     const target=anchor&&fragments.find(rect=>clientRectsContainPoint([rect],anchor.x,anchor.y));
@@ -897,9 +935,13 @@ export function createAnnotations({ editor, popover, getProject, getOwner, getCh
   editor.addEventListener('pointermove',updateRegionalTooltip);
   editor.addEventListener('pointerleave',hideRegionalTooltip);
   editor.addEventListener('mousedown', event => { if (event.button === 2) rightMouseSnapshot = captureContextAt(event); });
-  editor.addEventListener('contextmenu', event => {
-    hideRegionalTooltip();const draft = contextMenuForEvent(event); closeContextMenu();
+  editor.addEventListener('contextmenu', async event => {
+    hideRegionalTooltip();let draft = contextMenuForEvent(event); closeContextMenu();
     if (!draft || draft.projectIdentity !== ownerIdentity() || draft.annotationEpoch !== epoch) return;
+    if (retainedMarkAt(draft)) {
+      draft = await recheckContext(event, draft);
+      if (!draft || draft.annotationEpoch !== epoch) return;
+    }
     restoreContextSelection(draft);
     const hit = draft.hit, spellingHit = hit?.type === 'spelling' && isEnabled() ? hit : undefined, regionalHit=hit?.type==='regional'&&isEnabled()?hit:undefined, nameHit=currentNameHint(draft.nameHit?.nameHint)?draft.nameHit:undefined, worldHit = hit?.type === 'world' ? hit : undefined;
     renderContextMenu(draft,event,spellingHit,regionalHit,nameHit,worldHit);

@@ -71,7 +71,7 @@ fn qg5_registration_and_versions() {
         ("OG-DE-ZEICHEN-0011", 2),
         ("OG-DE-ZEICHEN-0017", 9), // F11: 9 (wrong closing glyph as a hint); F5b: low mark inside a word; F8b: the inch rule of the speech run
         ("OG-DE-KOMMA-0010", 4),
-        ("OG-DE-KOMMA-0018", 3),
+        ("OG-DE-KOMMA-0018", 4), // F14-K: the hint of case B only where the part ends
         ("OG-DE-HINWEIS-0007", 2),
         ("OG-DE-KOMMA-0070", 3),
     ] {

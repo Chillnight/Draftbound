@@ -20,9 +20,9 @@ use super::super::sicht::ViewCell;
 use super::super::Ctx;
 use super::verb_g3::{report_k, synth_target};
 use crate::contract::{token_flags, EditSafety, Replacement, Segmentation, Sentence};
-use crate::rules::clause::takes_infinitive;
+use crate::rules::clause::{clearly_finite, takes_infinitive, CLAUSE_COORDINATORS};
 use crate::rules::ev;
-use crate::rules::tags::{finite, nonfinite_verb};
+use crate::rules::tags::{finite, has_kom, nonfinite_verb};
 use crate::rules::words::{fin_list, An, Wd};
 
 /// GENRE: verb reading (finite or infinite) that rules out a preposition.
@@ -161,6 +161,58 @@ fn blockiert(w: &Wd) -> bool {
             && w.text.chars().all(|c| c.is_alphabetic()))
 }
 
+/// F14-K (OG-DE-KONGRUENZ-0025 version 4): the pronoun ws[i] stands behind `als` or `wie` of a comparison in the Vorfeld („Schneller als du
+/// läuft hier niemand.“): it is the compared element and takes the case of the element it is compared with; the subject of the verb
+/// ws[i + 1] stands behind the verb (grammis "Adjunktorphrase"; an `als`/`wie` phrase behind a noun belongs to its noun phrase). The head
+/// before the particle is ws[i - 2], or ws[i - 3] where ws[i - 2] reads as an adjective or adverb and ws[i - 3] is of the so-class: (a) a
+/// comparative reading or „eher“, (b) a form of „ander“/„anders“, (c) „so“, „ebenso“, „genauso“, „genau“, „gleich“, (d) a reading SUB, EIG,
+/// PRO:IND or PRO:DEM of a word without a finite reading. No word with a finite reading stands between the start of the part (or the last
+/// coordinator) and the head, and behind the verb follows a word that is no coordinator and not clearly finite (a verb-second clause).
+/// `als`/`wie` at the start of the part opens a clause and is no comparison here. O(w).
+fn compared_pronoun(ws: &[Wd], i: usize) -> bool {
+    if i < 2 || !matches!(ws[i - 1].lower().as_ref(), "als" | "wie") {
+        return false;
+    }
+    let so_class = |w: &Wd| {
+        matches!(
+            w.lower().as_ref(),
+            "so" | "ebenso" | "genauso" | "genau" | "gleich"
+        )
+    };
+    let head_word = |w: &Wd| {
+        let lower = w.lower();
+        w.has_tag(has_kom)
+            || lower == "eher"
+            || lower.starts_with("ander")
+            || so_class(w)
+            || (w.has_tag(|t| {
+                t.starts_with("SUB")
+                    || t.starts_with("EIG")
+                    || t.starts_with("PRO:IND")
+                    || t.starts_with("PRO:DEM")
+            }) && !w.an.iter().any(|a| finite(&a.tag).is_some()))
+    };
+    let head = if head_word(&ws[i - 2]) {
+        i - 2
+    } else if i >= 3
+        && ws[i - 2].has_tag(|t| t.starts_with("ADJ") || t.starts_with("ADV"))
+        && so_class(&ws[i - 3])
+    {
+        i - 3
+    } else {
+        return false;
+    };
+    let finite_before_head = ws[..head]
+        .iter()
+        .rev()
+        .take_while(|w| !CLAUSE_COORDINATORS.contains(&w.lower().as_ref()))
+        .any(|w| w.an.iter().any(|a| finite(&a.tag).is_some()));
+    let verb_second = ws.get(i + 2).is_some_and(|behind| {
+        !CLAUSE_COORDINATORS.contains(&behind.lower().as_ref()) && !clearly_finite(behind)
+    });
+    !finite_before_head && verb_second
+}
+
 /// Richtung der Nachbarschaft: das Pronomen steht vor oder nach dem Verb.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Direction {
@@ -253,7 +305,10 @@ pub fn check<'t>(
                     i == 0 || (i == 1 && ws[0].an.iter().any(|a| a.tag.starts_with("KON")));
                 let vorfeld_ok = pron.unambiguous
                     || (start_ok && !ws.iter().skip(i + 2).any(nominal_or_unknown));
-                if zwischen.chars().all(|c| c == ' ' || c == '\t') && vorfeld_ok {
+                if zwischen.chars().all(|c| c == ' ' || c == '\t')
+                    && vorfeld_ok
+                    && !compared_pronoun(ws, i)
+                {
                     pruefe(
                         ctx,
                         ws,

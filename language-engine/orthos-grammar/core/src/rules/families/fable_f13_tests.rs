@@ -17,7 +17,7 @@ fn version(id: &str) -> u16 {
 /// The three rules with a new version; OG-DE-VERB-0040 stays as F12 built it (addendum, section 2).
 #[test]
 fn f13_versions_of_the_three_rules() {
-    assert_eq!(version("OG-DE-KOMMA-0006"), 4);
+    assert_eq!(version("OG-DE-KOMMA-0006"), 5); // F14-K: the seven voice verbs
     assert_eq!(version("OG-DE-HINWEIS-0011"), 2);
     assert_eq!(version(ORTHO_0025), 5);
     assert_eq!(version("OG-DE-VERB-0040"), 8);
@@ -203,7 +203,6 @@ fn f13_full_verb_carrier_needs_the_comma() {
         "„Wir kommen morgen“ versprach sie.",
         "„Das passt“ lächelte sie.",
         "„Das war knapp“ dachte er.",
-        "„Komm her“ lachte er.",
         "„Ich bleibe hier“ beharrte sie.",
         "„Ich weiß es nicht“ gestand er.",
         "„Wir haben gewonnen“ jubelte er.",
@@ -213,7 +212,7 @@ fn f13_full_verb_carrier_needs_the_comma() {
         "Sie nickte. „Wir bleiben“ verkündete er.",
         "„Es reicht“ brüllte Herr Muster.",
         "„Wir kommen morgen“ versprach Herr Muster.",
-        "„Komm bald wieder!“ lachte sie.",
+        // F14-K: the two rows with „lachen“ moved to fable_f14_tests.rs (OG-DE-KOMMA-0006 version 5, error/certain).
         // W1
         "„Danke!“ strahlte sie.",
         "„Hilfe!“ brüllte er.",

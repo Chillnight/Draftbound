@@ -197,7 +197,7 @@ test('F12 the lists of the plan: both spellings, the verb first at an open place
     ['Ihr könnt die Teller edecken.', ['bedecken', 'decken', 'Decken', 'Gedecken', 'stecken']],
     ['Ich möchte das erschieben.', ['erschienen', 'herschieben', 'verschieben', 'erschießen', 'er schieben']],
     ['Er möchte ein Buch estellen.', ['erstellen', 'bestellen', 'stellen', 'Stellen', 'Gestellen']],
-    ['Sie will die Tür ufmachen.', ['aufmachen', 'gutmachen', 'Gutmachen', 'Ursachen', 'machen']],
+    ['Sie will die Tür ufmachen.', ['aufmachen', 'zumachen', 'gutmachen', 'Gutmachen', 'Ursachen']],
     ['Das erschieben des Termins war nötig.', ['erschienen', 'Herschieben', 'Verschieben', 'erschießen', 'er schieben']],
   ]) {
     const card = (await review(text)).find((c) => c.rule === 'DB-LEX-SPELL-0001');

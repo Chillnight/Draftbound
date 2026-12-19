@@ -12,6 +12,8 @@
 // ohne Befund. Dialogsegmente aus seg.dialogues; je Anführungszeichen höchstens ein Befund. O(n) je Satz.
 // F13 (version 4): Muster A trägt auch ein Vollverb außerhalb der Liste (carrier.rs, e/l) und liest eine Auslassung oder einen Gedankenstrich
 // vor dem schließenden Zeichen wie „!“/„?“. Muster C (OG-DE-HINWEIS-0011 version 2): ohne Schlusszeichen der Rede ein eigener Satz dahinter.
+// F14-K (version 5): the seven verbs of the voice (liste_m3::voice_verb) keep every condition of a full verb and report at the level of
+// the list verbs where they carry.
 use super::super::noun_group::nominative_group;
 use super::super::p18a::lz_word;
 use super::carrier::{self, Quotation, Subject};
@@ -127,6 +129,9 @@ fn pattern_a(ctx: &mut Ctx, seg: &Segmentation, k: usize, j: usize) {
         return;
     }
     let list_verb = is_sprechverb(ctx, tokens[q]);
+    // F14-K (version 5): a verb of the voice (liste_m3::voice_verb) is a full verb for every condition below and reports at the level of
+    // the list verbs where it carries.
+    let voice_verb = !list_verb && is_voice_verb(ctx, tokens[q]);
     if !list_verb && !is_full_verb(ctx, tokens[q]) {
         return;
     }
@@ -149,7 +154,7 @@ fn pattern_a(ctx: &mut Ctx, seg: &Segmentation, k: usize, j: usize) {
         ev("expected", "comma"),
         ev("structure", "carrier-after-quote"),
     ];
-    if !list_verb {
+    if !list_verb && !voice_verb {
         finding_word_token(ctx, ID_0006, &zeichen, KONF_FULL_VERB, evidence);
         return;
     }
@@ -408,6 +413,21 @@ fn is_sprechverb(ctx: &Ctx, t: Token) -> bool {
     }
     w.an.iter()
         .any(|a| m3::sprechverb(&a.lemma) && tags::finite(&a.tag).is_some())
+}
+
+/// F14-K: the word is a finite verb of the voice (lemma of liste_m3::voice_verb), read as is_sprechverb reads the list verbs.
+fn is_voice_verb(ctx: &Ctx, t: Token) -> bool {
+    if t.kind != TokenKind::Word {
+        return false;
+    }
+    let Some(w) = analyze(ctx.text, &t, false, ctx.lex, ctx.region) else {
+        return false;
+    };
+    if w.truncated || w.declared {
+        return false;
+    }
+    w.an.iter()
+        .any(|a| m3::voice_verb(&a.lemma) && tags::finite(&a.tag).is_some())
 }
 
 /// Indefinite pronouns for a thing: behind a speech verb they are its object, not the speaker („„Nein“ sagte ihm nichts.“).

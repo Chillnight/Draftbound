@@ -225,7 +225,7 @@ const RAW = [
   },
   {
     id: 'OG-DE-KOMMA-0004',
-    version: 4,
+    version: 5,
     family: 'KOMMA',
     category: 'PUNCTUATION',
     subcategory: 'COMMA',
@@ -235,7 +235,7 @@ const RAW = [
       'Katalog RK-E-031 (RW 2024 Teil E, E1901 gleich; Fachurteil G27); Q-N01 RW2024 § 73 E1 (Z. 13788–13830), 2.5.1 (Z. 14412–14446, je nachdem); Draftbound subordinate clause heuristic (M3-D7)',
     normShort: 'RW 2024 § 73 E1',
     sourceNote:
-      'Ein Nebensatz mit einleitendem Ausdruck (einleitende Konjunktion, Fragewort nach einem Verb des Sagens, Wissens oder Fragens, „ohne dass“, „je nachdem“) wird durch Komma abgegrenzt; Verbletzt-Nachweis erforderlich.',
+      'Ein Nebensatz mit einleitendem Ausdruck (einleitende Konjunktion, Fragewort nach einem Verb des Sagens, Wissens oder Fragens, „ohne dass“, „je nachdem“) wird durch Komma abgegrenzt; Verbletzt-Nachweis erforderlich. Version 5 (F14-K): Fragewort auch hinter einem Subjektpronomen direkt hinter dem Verb und hinter „sehen“, „hören“, „merken“, „bemerken“, „vergessen“, „entscheiden“, „erinnern“; dort hinter „sehen“ und „hören“ nur mit eindeutig finitem Satzende oder einem Personalpronomen im Nominativ am Satzanfang (kein AcI), kein Befund an einer „wie“-Stelle von OG-DE-KOMMA-0041 und keiner, wo ein Koordinator direkt vor dem finiten Wort steht oder den Satz eröffnet.',
   },
   {
     id: 'OG-DE-KOMMA-0005',
@@ -251,7 +251,7 @@ const RAW = [
   },
   {
     id: 'OG-DE-KOMMA-0006',
-    version: 4,
+    version: 5,
     family: 'KOMMA',
     category: 'PUNCTUATION',
     subcategory: 'COMMA',
@@ -260,7 +260,7 @@ const RAW = [
     normRef: 'Q-N01 RW2024 § 79 E1 (1)–(3) (Z. 15870–15940); Draftbound quotation heuristic (M3-D7)',
     normShort: 'RW 2024 § 79 E1',
     sourceNote:
-      'Nach dem schließenden Anführungszeichen steht ein Komma vor dem Trägersatz; ein eingeschobener Trägersatz ist links und rechts durch Komma abgegrenzt. Version 2 (F5b): Muster A meldet nur, wenn hinter dem Sprechverb ein eigenes Subjekt steht (Pronomen im Nominativ, Name, Kardinalzahl ohne Nomen, Nominalgruppe mit Nominativlesart in der Zahl des Verbs). Ohne Subjekt ist das Zitat Satzglied (RW 2024 § 79 (2)): kein Komma („„Ja“ sagt sich leicht.“). Eine Form, die auch Infinitiv ist, gilt als Infinitiv, wenn vor einem Subjekt ein finites Verb folgt („„Danke“ sagen kostet nichts.“). „nichts“, „etwas“, „alles“ zählen nicht als Subjekt. Version 3 (F5c): Ist das Sagen verneint (Subjekt „niemand“ oder eine Form von „kein“ ohne „als“ dahinter, „nie“, „niemals“, „nicht“ oder „nicht mehr“ am Ende des Begleitsatzes bis zum ersten Komma oder zur ersten Konjunktion), berichtet der Satz kein Sprechereignis: kein Befund („„Danke“ sagt hier niemand.“). Ist das Subjekt „man“ und das Verb im Präsens, ist der Befund ein Hinweis („„Danke“ sagt man hier selten.“); im Präteritum bleibt er ein Fehler. Version 4 (F13): Auch ein Vollverb außerhalb der Liste (kleingeschrieben, finit, kein Hilfs- oder Modalverb) trägt den Befund, als wahrscheinlicher Fehler: wenn der Begleitsatz ein Sprechereignis berichtet, direkt hinter dem Verb ein Personalpronomen im Nominativ (nicht „es“), ein Name oder ein Nomen mit einem Namen dahinter steht und die Anführung einen eigenen Satz enthält („„Das passt“ lächelte sie.“); hinter „!“, „?“, einer Auslassung oder einem Gedankenstrich auch bei einem Wort oder einer Wortgruppe und mit einer Begleitergruppe im Nominativ („„Ruhe!“ verlangte der Wirt.“). Nie bei „es“, „man“, einem Nomen ohne Begleiter oder einem Subjekt weiter hinten. Eine Auslassung („…“, drei Punkte) oder ein Gedankenstrich vor dem schließenden Zeichen zählt wie „!“ und „?“, wenn der Begleitsatz kleingeschrieben beginnt (RW 2024 § 78 E2, § 79 E1 (4)).',
+      'Nach dem schließenden Anführungszeichen steht ein Komma vor dem Trägersatz; ein eingeschobener Trägersatz ist links und rechts durch Komma abgegrenzt. Version 2 (F5b): Muster A meldet nur, wenn hinter dem Sprechverb ein eigenes Subjekt steht (Pronomen im Nominativ, Name, Kardinalzahl ohne Nomen, Nominalgruppe mit Nominativlesart in der Zahl des Verbs). Ohne Subjekt ist das Zitat Satzglied (RW 2024 § 79 (2)): kein Komma („„Ja“ sagt sich leicht.“). Eine Form, die auch Infinitiv ist, gilt als Infinitiv, wenn vor einem Subjekt ein finites Verb folgt („„Danke“ sagen kostet nichts.“). „nichts“, „etwas“, „alles“ zählen nicht als Subjekt. Version 3 (F5c): Ist das Sagen verneint (Subjekt „niemand“ oder eine Form von „kein“ ohne „als“ dahinter, „nie“, „niemals“, „nicht“ oder „nicht mehr“ am Ende des Begleitsatzes bis zum ersten Komma oder zur ersten Konjunktion), berichtet der Satz kein Sprechereignis: kein Befund („„Danke“ sagt hier niemand.“). Ist das Subjekt „man“ und das Verb im Präsens, ist der Befund ein Hinweis („„Danke“ sagt man hier selten.“); im Präteritum bleibt er ein Fehler. Version 4 (F13): Auch ein Vollverb außerhalb der Liste (kleingeschrieben, finit, kein Hilfs- oder Modalverb) trägt den Befund, als wahrscheinlicher Fehler: wenn der Begleitsatz ein Sprechereignis berichtet, direkt hinter dem Verb ein Personalpronomen im Nominativ (nicht „es“), ein Name oder ein Nomen mit einem Namen dahinter steht und die Anführung einen eigenen Satz enthält („„Das passt“ lächelte sie.“); hinter „!“, „?“, einer Auslassung oder einem Gedankenstrich auch bei einem Wort oder einer Wortgruppe und mit einer Begleitergruppe im Nominativ („„Ruhe!“ verlangte der Wirt.“). Nie bei „es“, „man“, einem Nomen ohne Begleiter oder einem Subjekt weiter hinten. Eine Auslassung („…“, drei Punkte) oder ein Gedankenstrich vor dem schließenden Zeichen zählt wie „!“ und „?“, wenn der Begleitsatz kleingeschrieben beginnt (RW 2024 § 78 E2, § 79 E1 (4)). Version 5 (F14-K): Die sieben Stimmverben „raunen“, „stammeln“, „zischen“, „hauchen“, „knurren“, „brummen“ und „lachen“ behalten jede Bedingung der Vollverben und melden dort als sicherer Fehler wie die Verben der Liste.',
   },
   {
     id: 'OG-DE-KOMMA-0007',
@@ -1756,7 +1756,7 @@ const RAW = [
   },
   {
     id: 'OG-DE-ORTHO-0017',
-    version: 2,
+    version: 3,
     family: 'ORTHO-KONTEXT',
     category: 'ORTHOGRAPHY',
     subcategory: 'WORD_REPEAT',
@@ -1766,7 +1766,7 @@ const RAW = [
       'Fachurteil J-0 nach G27 (Verdopplung geschlossener Wortklassen ist ein Tippfehler; Inhaltswörter nur Hinweis); Herkunft LT GermanWordRepeatRule (LGPL-2.1, G30)',
     normShort: 'J-0 GERMAN_WORD_REPEAT_RULE',
     sourceNote:
-      'Zwei gleiche Wörter direkt hintereinander. Geschlossene Klassen (Artikel, Pronomen, Konjunktion, Präposition, Hilfsverb) sind Fehler; Inhaltswörter sind Hinweis. Interjektionen, Lautmalerei und feste Wendungen ausgenommen.',
+      'Zwei gleiche Wörter direkt hintereinander. Geschlossene Klassen (Artikel, Pronomen, Konjunktion, Präposition, Hilfsverb) sind Fehler; Inhaltswörter sind Hinweis. Interjektionen, Lautmalerei und feste Wendungen ausgenommen. Version 3 (F14-K): hinter einem Einleiter im Satz (Subjunktion, „als“ und verwandte Wörter vor einem Subjekt, Relativpronomen, Fragewort, „so“ vor einem Adjektiv) sind zwei gleiche finite Formen ein wahrscheinlicher Fehler ohne Korrektur (Struktur doppelte-verbform): zwischen Neben- und Hauptsatz fehlt ein Komma, oder eine Form ist zu viel (RW 2024 § 73 E1).',
     kind: 'error',
   },
   {
@@ -1970,7 +1970,7 @@ const RAW = [
   },
   {
     id: 'OG-DE-KOMMA-0018',
-    version: 3,
+    version: 4,
     family: 'KOMMA',
     category: 'PUNCTUATION',
     subcategory: 'COMMA',
@@ -1979,7 +1979,7 @@ const RAW = [
     normRef: 'Katalog RK-E-040 (RW 2024 Teil E; Fachurteil G27); Herkunft Regelkatalog RK-E-040 (B-E1)',
     normShort: 'RK-E-040',
     sourceNote:
-      'Vergleiche mit „als“ oder „wie“ und einem Teilsatz mit finitem Verb erhalten ein Komma; ohne Teilsatz steht keines. Version 2 (QG5 M2): beim Hinweis „kein Komma ohne Teilsatz“ stehen die Wörter des Vergleichsteils, die ein Verb verdecken können (großgeschrieben mitten im Satz oder ohne Lesart), als verwandte Stellen im Befund; trägt eines einen Rechtschreibbefund, löst die Engine den Hinweis als Folgefehler auf. Version 3 (QG5 R1-1): der Hinweis trägt dazu das Merkmal reading = related.',
+      'Vergleiche mit „als“ oder „wie“ und einem Teilsatz mit finitem Verb erhalten ein Komma; ohne Teilsatz steht keines. Version 2 (QG5 M2): beim Hinweis „kein Komma ohne Teilsatz“ stehen die Wörter des Vergleichsteils, die ein Verb verdecken können (großgeschrieben mitten im Satz oder ohne Lesart), als verwandte Stellen im Befund; trägt eines einen Rechtschreibbefund, löst die Engine den Hinweis als Folgefehler auf. Version 3 (QG5 R1-1): der Hinweis trägt dazu das Merkmal reading = related. Version 4 (F14-K): der Hinweis von Fall B nur, wo der Vergleichsteil an . ! ? ; : oder einer schließenden Klammer endet oder an einem Komma, dem kein Relativpronomen, kein Fragewort und keine Nominalgruppe folgt (RW 2024 § 72 E1, E3; § 73 E1).',
     kind: 'error',
   },
   {
@@ -2110,7 +2110,7 @@ const RAW = [
   },
   {
     id: 'OG-DE-ZEICHEN-0020',
-    version: 1,
+    version: 2,
     family: 'ZEICHEN',
     category: 'PUNCTUATION',
     subcategory: 'SENTENCE_MARK',
@@ -2118,7 +2118,8 @@ const RAW = [
     title: 'Schlusszeichen der Rede nur einmal',
     normRef: 'Katalog RK-E-008 (RW 2024 Teil E; Fachurteil G27); Herkunft Regelkatalog RK-E-008 (B-E1)',
     normShort: 'RK-E-008',
-    sourceNote: 'Das Schlusszeichen steht innerhalb der Anführung; danach folgt kein zweites.',
+    sourceNote:
+      'Das Schlusszeichen steht innerhalb der Anführung; danach folgt kein zweites. Version 2 (F14-K): nur wo die Anführung ihren Satz eröffnet, hinter einem Doppelpunkt steht oder der zweite Teil einer Rede hinter einem eingeschobenen Begleitsatz ist (RW 2024 § 79 E1); ein Punkt hinter einer Zahl, einem Einzelbuchstaben oder einer Abkürzung ist kein Satzende. Eine Anführung als Teil des Satzes behält ihren Punkt (§ 79 (2)).',
     kind: 'error',
   },
   {
@@ -2150,7 +2151,7 @@ const RAW = [
   },
   {
     id: 'OG-DE-ZEICHEN-0023',
-    version: 2,
+    version: 3,
     family: 'ZEICHEN',
     category: 'PUNCTUATION',
     subcategory: 'QUOTE',
@@ -2159,7 +2160,7 @@ const RAW = [
     normRef: 'Katalog RK-E-101 (RW 2024 Teil E; Fachurteil G27); Herkunft Regelkatalog RK-E-101 (B-E1)',
     normShort: 'RK-E-101',
     sourceNote:
-      'Zwischen Anführungszeichen und dem zitierten Text steht kein Leerzeichen. Version 2 (F5c): gemeldet wird nur die Innenseite; ein Leerzeichen vor “, ” oder « in öffnender Stellung (direkt dahinter Wort, Zahl oder öffnendes Zeichen) ist der Wortabstand vor der Anführung (Paare «…» und “…”, RW 2024 § 79).',
+      'Zwischen Anführungszeichen und dem zitierten Text steht kein Leerzeichen. Version 2 (F5c): gemeldet wird nur die Innenseite; ein Leerzeichen vor “, ” oder « in öffnender Stellung (direkt dahinter Wort, Zahl oder öffnendes Zeichen) ist der Wortabstand vor der Anführung (Paare «…» und “…”, RW 2024 § 79). Version 3 (F14-K): öffnend steht ein Zeichen vor jedem Inhalt außer Leerraum, den Satzzeichen , . ; : ! ? und schließenden Klammern und den Zeichen “ und ”; eine Auslassung oder ein Strich hinter “ schließt, wenn davor ein deutsches „ offen ist.',
     kind: 'error',
   },
   {
@@ -3465,12 +3466,13 @@ const RAW = [
     family: 'VERB',
     category: 'GRAMMAR',
     subcategory: 'VERB_FORM',
-    version: 1,
+    version: 2,
     taxonomy: { main: 'GRAMMAR', sub: 'VERB_FORM' },
     title: 'Hilfs- oder Modalverb unmittelbar wiederholt (habe habe)',
     normRef: 'Katalog RK-G3-049; Fachurteil G27 (Haiku, Opus-Prüfung offen)',
     normShort: 'VERB-0023',
-    sourceNote: 'Das zweite Wort entfällt.',
+    sourceNote:
+      'Das zweite Wort entfällt. Version 2 (F14-K): kein Befund hinter einem Einleiter im Satz; dort meldet OG-DE-ORTHO-0017 die Stelle.',
   },
   {
     id: 'OG-DE-VERB-0024',
@@ -4006,7 +4008,7 @@ const RAW = [
   },
   {
     id: 'OG-DE-KONGRUENZ-0025',
-    version: 3,
+    version: 4,
     family: 'KONGRUENZ',
     category: 'GRAMMAR',
     subcategory: 'AGREEMENT',
@@ -4015,7 +4017,8 @@ const RAW = [
     normRef:
       'Fachurteil G27 (Opus, Paket 1 R2: Personalpronomen im Nominativ und finites Verb ohne gemeinsame Lesart; PAKET1 §2 R2)',
     normShort: 'G27',
-    sourceNote: 'Paket-1-Leitfaden §2 R2; Fälle in tests/w7-rk-p1-faelle.tsv.',
+    sourceNote:
+      'Paket-1-Leitfaden §2 R2; Fälle in tests/w7-rk-p1-faelle.tsv. Version 4 (F14-K): kein Befund für ein Pronomen hinter „als“ oder „wie“ eines Vergleichs im Vorfeld, außer ein eindeutig finites Wort folgt dem Verb.',
     kind: 'error',
   },
   // >>> P1 END

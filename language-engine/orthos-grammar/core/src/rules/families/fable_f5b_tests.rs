@@ -582,7 +582,7 @@ fn f5b_quotation_as_a_constituent_takes_no_comma() {
         assert_silent(text, &[]);
     }
     // F5c: version 3 (negated saying, generic „man“ in the present tense).
-    assert_eq!(version(KOMMA_0006), 4); // F13: full verbs outside the list, ellipsis and dash
+    assert_eq!(version(KOMMA_0006), 5); // F13: full verbs outside the list, ellipsis and dash; F14-K: the seven voice verbs
 }
 
 /// The sentences of the guide that were silent before stay silent.

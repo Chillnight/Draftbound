@@ -2228,6 +2228,14 @@ const VORLAGEN = Object.freeze({
           en: 'Two identical content words stand in a row; if the doubling is intended, it stays correct.',
           kurz: { de: 'Hinweis: doppeltes Wort.', en: 'Note: doubled word.' },
         };
+      // F14-K (version 3): two equal finite forms behind an opener, a likely error without a value (release decision 3).
+      if (m.structure === 'doppelte-verbform')
+        return {
+          id: 'OG-TPL-ORTHO-0017-V',
+          de: 'Zwei gleiche Verbformen stehen hintereinander: Fehlt zwischen Nebensatz und Hauptsatz ein Komma, oder ist eine Form zu viel?',
+          en: 'Two identical verb forms stand side by side: is the comma between the subordinate clause and the main clause missing, or is one form too many?',
+          kurz: { de: 'Doppelte Verbform.', en: 'Doubled verb form.' },
+        };
       return null;
     },
   },

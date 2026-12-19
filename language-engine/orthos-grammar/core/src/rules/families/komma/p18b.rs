@@ -378,19 +378,63 @@ fn np_nominativ(sub: &[Wd]) -> bool {
         .any(|f| f.person == b'3')
 }
 
-/// Personalpronomen im Nominativ als erstes Wort des Nebensatzes.
-fn personalsubjekt(x: &Wd) -> bool {
+/// Personalpronomen im Nominativ als erstes Wort des Nebensatzes. F14-K: also read by konjunktion.rs (OG-DE-KOMMA-0004, X7 condition (a)).
+pub(super) fn personalsubjekt(x: &Wd) -> bool {
     !x.declared
         && tags::personal_subject_ci(x.text)
         && x.text != "ihr"
         && x.has_tag(|t| t.starts_with("PRO:PER:NOM"))
 }
 
+/// OG-DE-KOMMA-0041 at the word w[i] (lower-case text `lx`): reports the second reading that second_reading finds. F14-K: the decision
+/// moved into the pure second_reading, unchanged, so that konjunktion.rs can ask it (wie_second_reading); the findings are bit-identical.
 fn zweitlesart(ctx: &mut Ctx, w: &[Wd], i: usize, lx: &str) {
+    let Some(pronomen_start) = second_reading(w, i, lx) else {
+        return;
+    };
+    let (x, p) = (&w[i], &w[i - 1]);
+    let Some(last) = w.last() else { return };
+    let konf = if pronomen_start {
+        KONF_SICHER
+    } else {
+        KONF_WAHRSCHEINLICH
+    };
+    let evidence = vec![
+        ev("anchor", p.text),
+        ev("conjunction", x.text),
+        ev("verb", last.text),
+        ev("expected", "comma"),
+        ev("structure", "subordinate-verbletzt"),
+    ];
+    // Vergleichs- und Modalsätze mit „wie“ („Liebenswürdig und bescheiden wie er war“) lässt die ältere Prosa oft ohne Komma: Hinweis statt Fehler.
+    if lx == "wie" {
+        finding_word_kind(ctx, ID_0041, p, KONF_WAHRSCHEINLICH, evidence, Kind::Hint);
+    } else {
+        finding_word(ctx, ID_0041, p, konf, evidence);
+    }
+}
+
+/// F14-K (OG-DE-KOMMA-0004 version 5, X7 condition (b)): OG-DE-KOMMA-0041 reads its second reading at the word w[i] „wie“ of a part outside
+/// speech: the tests of `check` before zweitlesart (a part of at least two words; a known lower-case word that is no number) and the
+/// decision of second_reading. The caller asks whether the part is speech (`check` skips speech before these tests). Pure. O(w).
+pub(super) fn wie_second_reading(w: &[Wd], i: usize) -> bool {
+    let Some(x) = w.get(i) else {
+        return false;
+    };
+    i >= 1
+        && w.len() >= 2
+        && !(x.declared || x.truncated || x.first_upper() || x.number)
+        && lowercase(x.text) == "wie"
+        && second_reading(w, i, "wie").is_some()
+}
+
+/// The decision of OG-DE-KOMMA-0041 at the word w[i] (`lx`: its lower-case text; i >= 1): Some(the clause opens with a personal pronoun)
+/// where the second reading as a subordinate clause holds, else None. Pure (F14-K: cut out of zweitlesart without a change).
+fn second_reading(w: &[Wd], i: usize, lx: &str) -> Option<bool> {
     let x = &w[i];
     let sub = &w[i + 1..];
     if sub.len() < 2 {
-        return;
+        return None;
     }
     let relativ = matches!(lx, "wo" | "was");
     let konj = match lx {
@@ -399,19 +443,19 @@ fn zweitlesart(ctx: &mut Ctx, w: &[Wd], i: usize, lx: &str) {
         _ => x.has_tag(|t| t.starts_with("KON:UNT")),
     };
     if !konj {
-        return;
+        return None;
     }
     let p = &w[i - 1];
     let pl = lowercase(p.text);
     if anker_unbrauchbar(p) || zweiwort_einleiter(w, i) || offener_nebensatz(w, i) {
-        return;
+        return None;
     }
     // Relativsatz mit "wo" (nach Ortsnomen oder Ortsadverb) und "was" (nach alles, nichts, etwas, "das" oder substantiviertem Superlativ).
     if lx == "wo"
         && !(p.first_upper() && p.has_tag(|t| t.starts_with("SUB:") || t.starts_with("EIG:"))
             || matches!(&*pl, "dort" | "da" | "hier" | "überall"))
     {
-        return;
+        return None;
     }
     if lx == "was"
         && !(matches!(
@@ -429,13 +473,13 @@ fn zweitlesart(ctx: &mut Ctx, w: &[Wd], i: usize, lx: &str) {
         ) || (p.first_upper()
             && p.has_tag(|t| t.starts_with("SUB:") && t.ends_with(":ADJ") && t.contains(":SUP"))))
     {
-        return;
+        return None;
     }
     // Zeit- und Maßangaben vor temporalem „bis“, „seit“, „während“ („drei Tage bis …“).
     if matches!(lx, "bis" | "seit" | "während")
         && (tags::time_measure(p.text) || p.number || tags::time_word(p.text))
     {
-        return;
+        return None;
     }
     // Das Subjekt des Nebensatzes: für „als“ und „wie“ nur ein Personalpronomen (sonst Vergleichsphrase), sonst auch Artikel + Nomen.
     let pronomen_start = personalsubjekt(&sub[0]);
@@ -457,12 +501,12 @@ fn zweitlesart(ctx: &mut Ctx, w: &[Wd], i: usize, lx: &str) {
             )
             || (i >= 2 && matches!(&*lowercase(w[i - 2].text), "so" | "genauso" | "ebenso")))
     {
-        return;
+        return None;
     }
     if lx == "damit" {
         // Pronominaladverb "damit" ohne Subjekt davor/danach bleibt still; die Konjunktion braucht ein Personalpronomen als Subjekt ("damit er den Zug nicht verpasste").
         if !pronomen_start {
-            return;
+            return None;
         }
     } else if lx == "als" && !pronomen_start {
         // "als die Sonne aufging": Artikel + Nomen + (ein Wort) + Verb; kein Komparativ oder Vergleich davor, keine weitere Nominalgruppe.
@@ -493,18 +537,18 @@ fn zweitlesart(ctx: &mut Ctx, w: &[Wd], i: usize, lx: &str) {
             || w.iter()
                 .any(|v| v.has_tag(|t| t.starts_with("KOM") || tags::has_kom(t)))
         {
-            return;
+            return None;
         }
     } else if matches!(lx, "als" | "wie" | "wo" | "was") {
         if !pronomen_start && !(relativ && clause_opens_with_subject(sub) && !sub[0].first_upper())
         {
-            return;
+            return None;
         }
     } else if !(pronomen_start || np_nominativ(sub)) {
-        return;
+        return None;
     }
     // Verbletzt: das letzte Wort ist klar finit, davor steht kein weiteres Finitum und keine Konjunktion.
-    let Some(last) = sub.last() else { return };
+    let last = sub.last()?;
     // Mit Personalpronomen als Subjekt trägt auch eine Form mit Partizip-Nebenlesart ("verpasste") das Finitum: davor steht sonst kein Verb.
     if last.declared
         || last.first_upper()
@@ -514,7 +558,7 @@ fn zweitlesart(ctx: &mut Ctx, w: &[Wd], i: usize, lx: &str) {
             clearly_finite(last)
         })
     {
-        return;
+        return None;
     }
     let inner = &sub[..sub.len() - 1];
     if inner.iter().any(|v| {
@@ -522,30 +566,13 @@ fn zweitlesart(ctx: &mut Ctx, w: &[Wd], i: usize, lx: &str) {
             || v.has_tag(|t| t.starts_with("KON"))
             || lists::has(lists::INTERROGATIVES, &lowercase(v.text))
     }) {
-        return;
+        return None;
     }
     // „bis“ und „seit“ nach Nomen oder Verb in Präpositionsgruppen („von … bis er …“ ist selten, aber „ab … bis“ bleibt außen vor).
     if lx == "wie" && matches!(&*pl, "so" | "genauso" | "ebenso") {
-        return;
+        return None;
     }
-    let konf = if pronomen_start {
-        KONF_SICHER
-    } else {
-        KONF_WAHRSCHEINLICH
-    };
-    let evidence = vec![
-        ev("anchor", p.text),
-        ev("conjunction", x.text),
-        ev("verb", last.text),
-        ev("expected", "comma"),
-        ev("structure", "subordinate-verbletzt"),
-    ];
-    // Vergleichs- und Modalsätze mit „wie“ („Liebenswürdig und bescheiden wie er war“) lässt die ältere Prosa oft ohne Komma: Hinweis statt Fehler.
-    if lx == "wie" {
-        finding_word_kind(ctx, ID_0041, p, KONF_WAHRSCHEINLICH, evidence, Kind::Hint);
-    } else {
-        finding_word(ctx, ID_0041, p, konf, evidence);
-    }
+    Some(pronomen_start)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------

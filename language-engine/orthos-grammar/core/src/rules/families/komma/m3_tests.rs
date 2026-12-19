@@ -68,9 +68,10 @@ fn m3_regelindex_und_metadaten() {
         // GL-2a (Runde 1): OG-DE-KOMMA-0004 ist ausgebaut; P2b (K4): Regelversion 3 (Rede, Verbgruppe, Vergleichssatz);
         // P3b (K4): Regelversion 4 (Teilsatzkette über Einschübe und Koordination, Koordination im Nebensatz).
         // F5b: OG-DE-KOMMA-0006 is version 2 (carrier clause needs a subject behind the speech verb); F5c: version 3; F13: version 4.
+        // F14-K: OG-DE-KOMMA-0006 version 5 (voice verbs), OG-DE-KOMMA-0004 version 5 (question-word clause).
         let version = match id {
-            "OG-DE-KOMMA-0004" => 4,
-            "OG-DE-KOMMA-0006" => 4,
+            "OG-DE-KOMMA-0004" => 5,
+            "OG-DE-KOMMA-0006" => 5,
             _ => 1,
         };
         assert_eq!(RULES[idx as usize].version, version);

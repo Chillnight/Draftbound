@@ -28,9 +28,9 @@ use crate::contract::{Lexicon, Token, TokenKind};
 use crate::unicode::is_upper;
 use std::rc::Rc;
 
-/// What stands directly before the stop.
+/// What stands directly before the stop. F14-K: crate-visible with dotted_token (OG-DE-ZEICHEN-0020 reads a stop before a quotation).
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum DottedToken {
+pub(crate) enum DottedToken {
     Number,
     /// A word of one UTF-16 unit (`C.`, `z.`).
     Letter,
@@ -65,7 +65,7 @@ const CHAIN_PARTS: usize = 4;
 const CHAIN_PART_UNITS: usize = 3;
 
 /// Reads the token before a stop: a dotted token or none. Complexity O(length of the word).
-pub(super) fn dotted_token(token: &Token, text: &str) -> Option<DottedToken> {
+pub(crate) fn dotted_token(token: &Token, text: &str) -> Option<DottedToken> {
     match token.kind {
         TokenKind::Number => Some(DottedToken::Number),
         TokenKind::Word if utf16_len(text) == 1 => Some(DottedToken::Letter),

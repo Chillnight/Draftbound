@@ -70,7 +70,7 @@ fn qg2_registration_and_versions() {
         ("OG-DE-KOMMA-0046", 2),
         ("OG-DE-KASUS-0005", 2),
         ("OG-DE-KOMMA-0070", 3),
-        ("OG-DE-KONGRUENZ-0025", 3),
+        ("OG-DE-KONGRUENZ-0025", 4), // F14-K: a pronoun of a comparison in the Vorfeld
     ] {
         let idx = rule_index(id).unwrap_or_else(|| panic!("{id}: nicht in RULES"));
         assert_eq!(RULES[idx as usize].version, version, "{id}: Version");

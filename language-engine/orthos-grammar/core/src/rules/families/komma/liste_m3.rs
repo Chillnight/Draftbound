@@ -63,6 +63,17 @@ pub fn fragegebend(lemma: &str) -> bool {
     )
 }
 
+/// F14-K (OG-DE-KOMMA-0004 version 5): verbs before an indirect question beyond `fragegebend` (lemma). Source: the matrix verbs of the
+/// rule RK-E-034 (zeichen/e_regeln.rs MATRIX_FRAGE) that `fragegebend` lacks (`sehen`, `merken`, `vergessen`, `entscheiden`, `erinnern`),
+/// and `hören`, `bemerken` (the plan of F12). Read only by konjunktion.rs `fragegebend_links_f14`, whose findings carry the conditions of the
+/// new branch; `fragegebend` stays as it is.
+pub fn fragegebend_added(lemma: &str) -> bool {
+    matches!(
+        lemma,
+        "sehen" | "hören" | "merken" | "bemerken" | "vergessen" | "entscheiden" | "erinnern"
+    )
+}
+
 /// Wörter, die zwischen einem fragegebenden Verb und dem Fragewort stehen dürfen (Reflexiv- und Dativpronomen,
 /// Negation, Gradpartikeln). Eigene Liste ohne Belegpflicht: sie lässt nur die Lücke zu, erzeugt keinen Befund.
 /// GL-2a (Glossarzeile 12.17): Akkusativpronomen (mich, dich, ihn, es, sie) ergänzt, z. B. „Er fragte mich wo ich wohne.“.
@@ -123,6 +134,17 @@ pub fn sprechverb(lemma: &str) -> bool {
             | "sprechen"
             | "versichern"
             | "wiederholen"
+    )
+}
+
+/// F14-K (OG-DE-KOMMA-0006 version 5): verbs of the voice as the carrier of direct speech (lemma). Closed by its source: the past forms of
+/// the dialogue rule DB-DE-DIALOG-0001 (additional-rules.mjs) whose lemma `sprechverb` lacks; all seven are verbs of saying of the product's
+/// own list DIALOG_VERBS (analysis/alternatives/dialog-verb-nuances.mjs, groups low and feeling). They keep every condition of a full verb
+/// (rede.rs) and report at the level of the list verbs: a choice of level, not of the norm (RW 2024 § 79 (1)).
+pub fn voice_verb(lemma: &str) -> bool {
+    matches!(
+        lemma,
+        "raunen" | "stammeln" | "zischen" | "hauchen" | "knurren" | "brummen" | "lachen"
     )
 }
 

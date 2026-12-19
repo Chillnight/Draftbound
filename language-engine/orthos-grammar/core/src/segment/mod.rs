@@ -17,6 +17,8 @@ mod util;
 pub(crate) use util::low_mark_as_apostrophe;
 // F4: the capitalised nouns of the abbreviation list, for the sentence-start reading of OG-DE-ORTHO-0001.
 pub(crate) use boundary::noun_homograph;
+// F14-K: the token before a stop that shows no sentence end (a number, a single letter, an abbreviation), for OG-DE-ZEICHEN-0020.
+pub(crate) use boundary::dotted_token;
 
 #[cfg(test)]
 mod boundary_tests;

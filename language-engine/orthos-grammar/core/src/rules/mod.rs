@@ -464,7 +464,7 @@ pub static RULES: &[RuleDecl] = &[
     },
     RuleDecl {
         id: "OG-DE-KOMMA-0004",
-        version: 4,
+        version: 5,
         family: "KOMMA",
         category: "PUNCTUATION",
         depends_on: &["token", "sentence"],
@@ -480,7 +480,7 @@ pub static RULES: &[RuleDecl] = &[
     },
     RuleDecl {
         id: "OG-DE-KOMMA-0006",
-        version: 4,
+        version: 5,
         family: "KOMMA",
         category: "PUNCTUATION",
         depends_on: &["token", "sentence"],
@@ -1334,7 +1334,7 @@ pub static RULES: &[RuleDecl] = &[
     },
     RuleDecl {
         id: "OG-DE-ORTHO-0017",
-        version: 2,
+        version: 3,
         family: "ORTHO-KONTEXT",
         category: "ORTHOGRAPHY",
         depends_on: &["token", "sentence"],
@@ -1459,7 +1459,7 @@ pub static RULES: &[RuleDecl] = &[
     },
     RuleDecl {
         id: "OG-DE-KOMMA-0018",
-        version: 3,
+        version: 4,
         family: "KOMMA",
         category: "PUNCTUATION",
         depends_on: &["token", "sentence"],
@@ -1539,7 +1539,7 @@ pub static RULES: &[RuleDecl] = &[
     },
     RuleDecl {
         id: "OG-DE-ZEICHEN-0020",
-        version: 1,
+        version: 2,
         family: "ZEICHEN",
         category: "PUNCTUATION",
         depends_on: &["token", "sentence"],
@@ -1563,7 +1563,7 @@ pub static RULES: &[RuleDecl] = &[
     },
     RuleDecl {
         id: "OG-DE-ZEICHEN-0023",
-        version: 2,
+        version: 3,
         family: "ZEICHEN",
         category: "PUNCTUATION",
         depends_on: &["token", "sentence"],
@@ -2318,7 +2318,7 @@ pub static RULES: &[RuleDecl] = &[
     },
     RuleDecl {
         id: "OG-DE-VERB-0023",
-        version: 1,
+        version: 2,
         family: "VERB",
         category: "GRAMMAR",
         depends_on: &["token", "sentence", "lexicon"],
@@ -2650,7 +2650,7 @@ pub static RULES: &[RuleDecl] = &[
     },
     RuleDecl {
         id: "OG-DE-KONGRUENZ-0025",
-        version: 3,
+        version: 4,
         family: "KONGRUENZ",
         category: "GRAMMAR",
         depends_on: &["token", "sentence", "lexicon"],

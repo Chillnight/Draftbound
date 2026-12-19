@@ -4,12 +4,25 @@
 // Präposition, Hilfsverb; geschlossene Liste unten): Befund error (Konfidenz 900), Vorschlag das erste Wort. Inhaltswörter:
 // Hinweis (Konfidenz 850), weil Verdopplung als Stilmittel vorkommt. Ausgenommen: Einzelbuchstaben, zwei großgeschriebene Wörter
 // (Namen wie „Phi Phi“), Interjektionen und Lautmalerei, feste Wendungen (Fachurteil nach G27, geschlossene Liste).
+// F14-K (version 3): behind an opener in the sentence two equal finite forms may end a verb-final clause and open the main clause with the
+// comma between them missing (rules/clause.rs doubled_form_behind_opener): one likely error without a value (structure
+// `doppelte-verbform`), whatever the class of the word, so that no click deletes a verb and the place is marked while typing.
+// Rework 1: whether the rule runs, which pair it reads and the opener before the first form are tests of rules/clause.rs that OG-DE-VERB-0023
+// asks too (clause::doubled_verb_form_reported): that rule gives up its report only where this one gives the finding of decision 3.
 use crate::contract::{EditSafety, Kind, Replacement, Segmentation, Sentence, Token, TokenKind};
-use crate::rules::{ev, rule_index, Ctx, Finding, NO_INSERTION};
+use crate::rules::clause::{
+    doubled_word_rule, first_form_behind_opener, pair_read_by_doubled_word,
+};
+use crate::rules::sicht::SatzView;
+use crate::rules::{ev, Ctx, Finding, NO_INSERTION};
 
 /// Konfidenz sicherer Fehler (certain) und Hinweis (unter 900).
 const KONF_FEHLER: u16 = 900;
 const KONF_HINWEIS: u16 = 850;
+/// F14-K: confidence of the doubled verb form behind an opener (error/likely, G34: shown as a likely error, never applied by a click).
+const KONF_VERBFORM: u16 = 850;
+/// F14-K: the structure of that finding (its own template in explain.mjs).
+const DOPPELTE_VERBFORM: &str = "doppelte-verbform";
 
 /// Geschlossene Wortklassen (Artikel, Pronomen, Konjunktionen, Präpositionen, Hilfsverben), Kleinschreibung.
 const GESCHLOSSEN: &[&str] = &[
@@ -95,30 +108,22 @@ fn before_without_whitespace(seg: &Segmentation, k: usize) -> Option<usize> {
     })
 }
 
-/// Prüft einen Satz auf doppelte Wörter direkt hintereinander (OG-DE-ORTHO-0017).
-pub fn check(ctx: &mut Ctx, seg: &Segmentation, satz: &Sentence) {
-    let Some(regel) = rule_index("OG-DE-ORTHO-0017") else {
+/// Prüft einen Satz auf doppelte Wörter direkt hintereinander (OG-DE-ORTHO-0017). F14-K: `view` is the shared word view of the sentence
+/// (None where it is invalid: every place reads as before).
+pub fn check(ctx: &mut Ctx, seg: &Segmentation, satz: &Sentence, view: Option<&SatzView<'_>>) {
+    // Rework 1: modern spelling and not switched off (shared with OG-DE-VERB-0023; ortho.rs calls this check only in modern spelling).
+    let Some(regel) = doubled_word_rule(ctx) else {
         return;
     };
-    if ctx.disabled.is_from(regel) {
-        return;
-    }
     let text = ctx.text;
     let from = satz.tok_start as usize;
     let to = (satz.tok_end as usize).min(seg.tokens.len());
     for k in from..to.saturating_sub(2) {
-        let (Some(a), Some(leer), Some(b)) = (
-            seg.tokens.get(k),
-            seg.tokens.get(k + 1),
-            seg.tokens.get(k + 2),
-        ) else {
+        let (Some(a), Some(b)) = (seg.tokens.get(k), seg.tokens.get(k + 2)) else {
             break;
         };
-        if a.kind != TokenKind::Word
-            || leer.kind != TokenKind::Space
-            || tok_text(text, leer) != " "
-            || b.kind != TokenKind::Word
-        {
+        // Rework 1: two word tokens with exactly one blank between them (the pair test shared with OG-DE-VERB-0023).
+        if !pair_read_by_doubled_word(text, seg, k) {
             continue;
         }
         let (wa, wb) = (tok_text(text, a), tok_text(text, b));
@@ -201,11 +206,26 @@ pub fn check(ctx: &mut Ctx, seg: &Segmentation, satz: &Sentence) {
                 continue;
             }
         }
+        let anker = format!("{wa} {wb}");
+        // F14-K (version 3): the first form may end a verb-final clause behind an opener (doubled_form_behind_opener on its word in the
+        // view; the test is shared with OG-DE-VERB-0023): one likely error without a value instead of today's finding (release decision 3).
+        if view.is_some_and(|view| first_form_behind_opener(view, k)) {
+            ctx.push(Finding {
+                rule: regel,
+                start: a.start,
+                end: b.end,
+                insertion: NO_INSERTION,
+                related: Vec::new(),
+                repl: Vec::new(),
+                konfidenz: KONF_VERBFORM,
+                evidence: vec![ev("anchor", &anker), ev("structure", DOPPELTE_VERBFORM)],
+            });
+            continue;
+        }
         // Mehrdeutig: „sie sie“ und „er er“ (Subjekt und Objekt) und „ihr ihr“ (Dativ und Possessiv) sind grammatisch möglich;
         // die Befundart ist dann nur ein Hinweis (G24).
         let ambiguous = matches!(klein.as_str(), "sie" | "er" | "ihr");
         let closed = GESCHLOSSEN.contains(&klein.as_str()) && !ambiguous;
-        let anker = format!("{wa} {wb}");
         let b_finding = Finding {
             rule: regel,
             start: a.start,

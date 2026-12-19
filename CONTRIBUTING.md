@@ -32,7 +32,7 @@ Install Rust 1.97.0 with the wasm32-unknown-unknown target and the components in
 npm run test:grammar
 ```
 
-The script cleans the crate target, builds twice offline and compares the results. It passes `--remap-path-prefix=<absolute core directory>=orthos-core` to Rust. The 0.3.31 module has SHA-256 `c45c8bfc6858b8aaa129726a56be222df651c97e0104a5722cc77dbfee914460`. Check the output for local paths and review both loader pins before shipping. Keep binaries out of source commits.
+The script cleans the crate target, builds twice offline and compares the results. It passes `--remap-path-prefix=<absolute core directory>=orthos-core` to Rust. The 0.3.32 module has SHA-256 `e3a79ad161a341d6139b0306cd8e56720ff3b1b878a712b73165857c0f719386`. Check the output for local paths and review both loader pins before shipping. Keep binaries out of source commits.
 
 ## Windows packaging
 

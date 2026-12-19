@@ -539,3 +539,11 @@ mod fable_f12_tests;
 // direct speech with a full verb or behind an ellipsis or a dash (OG-DE-KOMMA-0006) (families/fable_f13_tests.rs).
 #[cfg(test)]
 mod fable_f13_tests;
+// F14-K: the seven voice verbs behind a quotation (OG-DE-KOMMA-0006) and the question-word clause behind a subject pronoun and seven added
+// verbs (OG-DE-KOMMA-0004) (families/fable_f14_tests.rs).
+#[cfg(test)]
+mod fable_f14_tests;
+// F14-K: five rules that report wrongly today: OG-DE-ZEICHEN-0023, -0020, OG-DE-KOMMA-0018 (case B), OG-DE-KONGRUENZ-0025, OG-DE-ORTHO-0017
+// with OG-DE-VERB-0023 (families/fable_f14_regeln_tests.rs).
+#[cfg(test)]
+mod fable_f14_regeln_tests;

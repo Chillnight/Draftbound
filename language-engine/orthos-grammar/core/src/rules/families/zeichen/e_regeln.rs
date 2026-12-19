@@ -8,17 +8,19 @@
 // Epoche: Regeln ohne Vermerk „E1901 gleich“ schweigen in Epoche 1901 (E-ZEICHENSETZUNG.md, Kopf). Lesen nur über die
 // Satzsicht (Tokens, Wortanalysen); keine eigene Tokenisierung, kein eigener Satzschnitt. Präzision vor Recall: wo ein
 // Gegenfall nicht sicher ausgeschlossen werden kann, bleibt die Regel stumm.
-use super::quote_role::stands_opening;
+use super::quote_role::{double_mark_opens, opening_of, stands_opening};
 use super::sicht::Sicht;
 use crate::contract::{
     token_flags, EditSafety, Kind, Replacement, Segmentation, Sentence, Token, TokenKind,
 };
-use crate::rules::clause::clearly_finite;
+use crate::rules::clause::{clearly_finite, relative_pronoun, CLAUSE_COORDINATORS};
+use crate::rules::families::komma::liste_m3::sprechverb;
 use crate::rules::lists::INTERROGATIVES;
 use crate::rules::tags;
 use crate::rules::unicode::CowAsStr;
 use crate::rules::words::analyze;
 use crate::rules::{epoche_modern, ev, rule_index, Ctx, Finding, NO_INSERTION};
+use crate::segment::dotted_token;
 
 /// Konfidenz (Tausendstel) für sichere Fehler (certain).
 const KONF_SICHER: u16 = 900;
@@ -636,11 +638,13 @@ fn closing_rede(ctx: &mut Ctx, seg: &Segmentation, g: usize, modern: bool) {
     }
     let vor = g - 1;
     // RK-E-008: doppeltes Schlusszeichen `„Ich komme.“.` – das zweite Zeichen entfällt (moderne Schreibung).
+    // F14-K (OG-DE-ZEICHEN-0020 version 2): only where the quotation ends the whole sentence (quotation_ends_sentence).
     if modern
         && gdirekt(seg, g)
         && gpunkt(text, seg, g + 1, &["."])
         && gpunkt(text, seg, vor, &[".", "!", "?", "…"])
         && gdirekt(seg, vor)
+        && quotation_ends_sentence(ctx, seg, g)
     {
         let ev_ = vec![
             ev("anchor", gtext(text, seg, g + 1)),
@@ -701,6 +705,82 @@ fn closing_rede(ctx: &mut Ctx, seg: &Segmentation, g: usize, modern: bool) {
             }
         }
     }
+}
+
+/// Quotation marks of every form, double and single: a mark directly behind an end mark ends a quotation that ends its sentence.
+const QUOTATION_MARKS: &[&str] = &["„", "“", "”", "\"", "«", "»", "‚", "‘", "’", "'", "‹", "›"];
+
+/// F14-K (OG-DE-ZEICHEN-0020 version 2): the quotation that the closing mark at token g ends also ends the whole sentence, so the full stop
+/// behind its closing mark is one too many (RW 2024 § 79 E1 (1), (6)). Read by what stands before its opening mark (quote_role::opening_of)
+/// in the paragraph, blanks and line breaks passed over: nothing or a colon (a speech behind its carrier); `!`, `?`, `…`, or a quotation
+/// mark directly behind one of `. ! ? …` (the quotation is a sentence of its own); `.` unless directly behind a number, a single letter
+/// or an abbreviation (segment::dotted_token: such a stop shows no sentence end, § 82 E1, § 67 E4); or the comma that closes a carrier
+/// inserted between two parts of a speech (inserted_carrier, § 79 E1 (3)). A word, another comma, a dash or a bracket before it makes the
+/// quotation a part of its sentence, which keeps its own full stop (§ 79 (2)); without an opening mark the place stays silent. O(g).
+fn quotation_ends_sentence(ctx: &Ctx, seg: &Segmentation, g: usize) -> bool {
+    let text = ctx.text;
+    let Some(opening) = opening_of(text, seg, g) else {
+        return false;
+    };
+    let Some(p) = (0..opening)
+        .rev()
+        .find(|&j| !matches!(seg.tokens[j].kind, TokenKind::Space | TokenKind::SoftBreak))
+    else {
+        return true;
+    };
+    match seg.tokens[p].kind {
+        TokenKind::BlockBreak => return true,
+        TokenKind::Punct => {}
+        _ => return false,
+    }
+    let ends = |i: usize| gpunkt(text, seg, i, &[".", "!", "?", "…"]);
+    match gtext(text, seg, p) {
+        ":" | "!" | "?" | "…" => true,
+        "." => {
+            !(p >= 1
+                && gdirekt(seg, p - 1)
+                && dotted_token(&seg.tokens[p - 1], gtext(text, seg, p - 1)).is_some())
+        }
+        "," => inserted_carrier(ctx, seg, p),
+        mark if QUOTATION_MARKS.contains(&mark) => p >= 1 && gdirekt(seg, p - 1) && ends(p - 1),
+        _ => false,
+    }
+}
+
+/// F14-K (OG-DE-ZEICHEN-0020 version 2): the comma at token p closes a carrier inserted between two parts of a speech (RW 2024 § 79 E1 (3)):
+/// back from p only words and blanks, at least one word with a reading of a verb of saying (komma::liste_m3::sprechverb) that is finite or
+/// a participle II, and then a comma directly behind a closing quotation mark or a closing quotation mark directly behind a comma (a double
+/// mark that does not open, quote_role::double_mark_opens). O(p).
+fn inserted_carrier(ctx: &Ctx, seg: &Segmentation, p: usize) -> bool {
+    let text = ctx.text;
+    let mut saying = false;
+    let mut j = p;
+    let other = loop {
+        let Some(prev) = j.checked_sub(1) else {
+            return false;
+        };
+        j = prev;
+        let t = &seg.tokens[j];
+        match t.kind {
+            TokenKind::Space => {}
+            TokenKind::Word => {
+                saying = saying
+                    || analyze(text, t, false, ctx.lex, ctx.region).is_some_and(|w| {
+                        w.an.iter().any(|a| {
+                            sprechverb(&a.lemma)
+                                && (tags::finite(&a.tag).is_some() || a.tag.starts_with("VER:PA2"))
+                        })
+                    });
+            }
+            _ => break j,
+        }
+    };
+    let closing = |i: usize| double_mark_opens(text, seg, i) == Some(false);
+    saying
+        && other >= 1
+        && gdirekt(seg, other - 1)
+        && ((gpunkt(text, seg, other, &[","]) && closing(other - 1))
+            || (closing(other) && gpunkt(text, seg, other - 1, &[","])))
 }
 
 /// Öffnende Anführung („ oder »), zu der die schließende Anführung g gehört: die nächste öffnende im selben Absatz; steht vorher
@@ -2070,7 +2150,7 @@ fn comparison(ctx: &mut Ctx, s: &Sicht, k: usize) {
                 let finit = (a + 1..ende).any(|m| {
                     is_word(s, m) && s.wort(m).is_some_and(|w| w.any_finite() && !w.declared)
                 });
-                if !finit {
+                if !finit && comparison_part_ends(s, ende) {
                     let ev_ = vec![
                         ev("anchor", t(s, k)),
                         ev("conjunction", t(s, a)),
@@ -2108,4 +2188,38 @@ fn comparison(ctx: &mut Ctx, s: &Sicht, k: usize) {
             }
         }
     }
+}
+
+/// F14-K (OG-DE-KOMMA-0018 version 4, case B): the comparison part ends at token `ende` of the view where the hint may stand: at `.`, `!`,
+/// `?`, `;`, `:` or `)`, or at a comma that no relative pronoun, question word or noun group follows (group_behind_comma). There the part is
+/// a group set off on both sides, or a comparative clause follows whose verb stands behind an insertion, and the comma is right (RW 2024
+/// § 72 E1, E3; § 73 E1). At a quotation mark and where the view ends without a mark: no hint. O(1).
+fn comparison_part_ends(s: &Sicht, ende: usize) -> bool {
+    match s.toks.get(ende).map(|x| x.text) {
+        Some("." | "!" | "?" | ";" | ":" | ")") => true,
+        Some(",") => !nach(s, ende).is_some_and(|m| group_behind_comma(s, m)),
+        _ => false,
+    }
+}
+
+/// F14-K: the word at token m behind the closing comma of a comparison part opens a relative clause (der, die, das, dem, den, deren,
+/// dessen, denen, welch-), a question-word clause (FRAGEWORT) or a noun group (a reading ART, PRO:DEM, PRO:IND, PRO:POS, SUB or EIG, or a
+/// capitalised word), and it is no coordinator and has no finite reading (an inserted remark such as „glaube ich“ keeps the hint). O(K).
+fn group_behind_comma(s: &Sicht, m: usize) -> bool {
+    if !is_word(s, m) {
+        return false;
+    }
+    let lower = klein(s, m);
+    let word = s.wort(m);
+    if CLAUSE_COORDINATORS.contains(&lower.as_str()) || word.is_some_and(|w| w.any_finite()) {
+        return false;
+    }
+    relative_pronoun(&lower)
+        || FRAGEWORT.contains(&lower.as_str())
+        || word.is_some_and(|w| {
+            w.has_tag(|t| {
+                tags::any_prefix(t, &["ART", "PRO:DEM", "PRO:IND", "PRO:POS", "SUB", "EIG"])
+            })
+        })
+        || gross(s, m)
 }

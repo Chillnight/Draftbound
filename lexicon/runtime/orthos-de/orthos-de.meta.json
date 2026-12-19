@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "artifactVersion": "orthos-de-2026.11.3",
+  "artifactVersion": "orthos-de-2026.12.1",
   "product": "Draftbound Orthos",
   "dictionary": "orthos-de",
   "language": "de",
@@ -23,7 +23,7 @@
     "official": 30,
     "morphology": 31
   },
-  "payloadCount": 1069,
+  "payloadCount": 1059,
   "compoundMin": 2,
   "maxCompoundParts": 12,
   "breakChars": [
@@ -2116,7 +2116,7 @@
       "middle": 16489,
       "end": 444220,
       "forbidden": 1102,
-      "nosuggest": 74754,
+      "nosuggest": 74361,
       "inflected": 1234564,
       "officialOnly": 1066,
       "reviewedOnly": 2229,
@@ -2131,7 +2131,7 @@
       "middle": 17412,
       "end": 447121,
       "forbidden": 1102,
-      "nosuggest": 74470,
+      "nosuggest": 74075,
       "inflected": 1236882,
       "officialOnly": 1066,
       "reviewedOnly": 4146,
@@ -2146,7 +2146,7 @@
       "middle": 16847,
       "end": 445933,
       "forbidden": 1097,
-      "nosuggest": 74221,
+      "nosuggest": 73826,
       "inflected": 1235301,
       "officialOnly": 1059,
       "reviewedOnly": 2959,
@@ -2209,9 +2209,9 @@
     "sharpAndSsGroups": 18972,
     "formsInSharpAndSsGroups": 51822,
     "valueTable": {
-      "entries": 1069,
-      "distinctPayloads": 331,
-      "distinctPayloadRankPairs": 1069
+      "entries": 1059,
+      "distinctPayloads": 334,
+      "distinctPayloadRankPairs": 1059
     }
   },
   "compoundRoles": {
@@ -2464,8 +2464,8 @@
     "zeroPayloadFormsNotStored": 1,
     "tooLongOrNulFormsNotStored": 0,
     "dafsaKeys": 1538326,
-    "dafsaNodes": 691331,
-    "dafsaTransitions": 1260944,
+    "dafsaNodes": 691361,
+    "dafsaTransitions": 1261030,
     "dafsaMaxKeyLength": 83,
     "collisions": {
       "DE": {
@@ -2485,6 +2485,14 @@
         "nfcCollisions": 0,
         "nfcConflicts": 0,
         "emptyDropped": 0
+      }
+    },
+    "nosuggestRelease": {
+      "minRank": 1,
+      "released": {
+        "DE": 393,
+        "AT": 395,
+        "CH": 395
       }
     },
     "policyNote": "KNOWN_MISSPELLING and HISTORICAL targets are taken from spelling_policies.targets_json and known_misspellings.canonical_surface."

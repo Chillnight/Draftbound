@@ -1,7 +1,7 @@
 {
   "name": "draftbound",
-  "version": "0.3.31",
-  "draftboundBuildRevision": 1,
+  "version": "0.3.32",
+  "draftboundBuildRevision": 0,
   "main": "desktop/main.mjs",
   "private": true,
   "description": "A desktop writing app for novels, with scene cards and local project backups.",

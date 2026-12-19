@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const files = readdirSync(new URL('../tests/', import.meta.url)).filter(file => file.endsWith('.test.mjs')).sort();
 const group = process.argv[2] ?? 'source';
 const category = file => {
-  if (file === 'analysis-kernel-forms.test.mjs' || /^fable-f1[23]-/.test(file)) return 'grammar';
+  if (file === 'analysis-kernel-forms.test.mjs' || /^fable-f1[234]-/.test(file)) return 'grammar';
   if (['installer-guard.test.mjs', 'release-build-receipt.test.mjs'].includes(file)) return 'packaging';
   return 'source';
 };

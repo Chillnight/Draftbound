@@ -22,13 +22,13 @@ const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const {releaseVersion, windowsBuildVersion} = releaseVersionModule;
 const LT_COMMIT = 'd342d2beca4b288e3034d0d2f35fdf58be583fa1';
 export const ORTHOS_SOURCE_BUNDLE = Object.freeze({
-  version: 'orthos-de-2026.11.3',
-  sourcePath: 'LICENSES/source-runtime/orthos-de-2026.11.3-source.zip',
-  companionPath: 'source-bundles/orthos-de-2026.11.3-source.zip',
-  name: 'Orthos 2026.11.3 corresponding source bundle',
-  size: 36445421,
-  sha256: '5cd92f0ae89ac3040b4b0151f39b0c097e78678a7368d32060156214e6692f5b',
-  runtimeManifestSha256: '7c1cfed235e6de91b33ec8b6e5f83b203a1720a183fd061fc3ad6bcce816b035'
+  version: 'orthos-de-2026.12.1',
+  sourcePath: 'LICENSES/source-runtime/orthos-de-2026.12.1-source.zip',
+  companionPath: 'source-bundles/orthos-de-2026.12.1-source.zip',
+  name: 'Orthos 2026.12.1 corresponding source bundle',
+  size: 36498656,
+  sha256: 'edb01192d4e70e88df2083af1f8d64ca7aae247f73fcbfd791feed4a31b3e685',
+  runtimeManifestSha256: '3392068c2a9745f0dc509132cd5d042531bebcf5c7a00c7426dba78b2c2228da'
 });
 export const ORTHOS_DATA_SOURCES = Object.freeze([
   Object.freeze({
@@ -434,9 +434,9 @@ export async function buildManifest({projectRoot = defaultRoot, readExternalSour
   const orthosNames = ['NOTICE.txt', 'manifest.json', 'orthos-de.dafsa', 'orthos-de.payloads.bin', 'orthos-de.ranks.bin', 'orthos-de.meta.json'];
   if (orthosFiles.length !== 6 || orthosFiles.some(file => !orthosNames.includes(path.basename(file.path)))) fail('Unreviewed Orthos artifact file');
   const orthosManifestBytes = await fs.readFile(path.join(projectRoot, 'lexicon/runtime/orthos-de/manifest.json'));
-  if (sha256(orthosManifestBytes) !== ORTHOS_SOURCE_BUNDLE.runtimeManifestSha256) fail('Orthos 2026.11.3 manifest pin changed');
+  if (sha256(orthosManifestBytes) !== ORTHOS_SOURCE_BUNDLE.runtimeManifestSha256) fail('Orthos 2026.12.1 manifest pin changed');
   const orthosManifest = JSON.parse(orthosManifestBytes);
-  if (orthosManifest.artifactVersion !== ORTHOS_SOURCE_BUNDLE.version || orthosManifest.files.length !== 5) fail('Orthos artifact is not the reviewed 2026.11.3 six-file runtime set');
+  if (orthosManifest.artifactVersion !== ORTHOS_SOURCE_BUNDLE.version || orthosManifest.files.length !== 5) fail('Orthos artifact is not the reviewed 2026.12.1 six-file runtime set');
   for (const pin of orthosManifest.files) {
     const record = orthosFiles.find(file => path.basename(file.path) === pin.name);
     if (!record || record.size !== pin.bytes || record.sha256 !== pin.sha256) fail(`Orthos artifact mismatch: ${pin.name}`);
@@ -500,7 +500,7 @@ export async function buildManifest({projectRoot = defaultRoot, readExternalSour
     && !file.path.startsWith('lexicon/runtime/spelling-policy-v1/') && !file.path.startsWith('lexicon/runtime/thesaurus/')
     && !file.path.startsWith('lexicon/runtime/valency/'));
   const fileGroups = [
-    {id: 'draftbound-orthos-de', licenseScope: 'Composite Orthos 2026.11.3 runtime. The derived frami word-form work uses GPL-3.0-only; the selected official wordlist, Wiktionary facts, german-pos-dict and wordfreq contributions retain their distinct CC BY 4.0 or CC BY-SA 4.0 attribution as documented in NOTICE. The Haustein Duden lookup and Ortstein Wiktionary revision 9508271 are listed separately in the German spelling runtime component dataSources. No single CC BY-SA license is assigned to the complete artifact.', files: orthosFiles},
+    {id: 'draftbound-orthos-de', licenseScope: 'Composite Orthos 2026.12.1 runtime. The derived frami word-form work uses GPL-3.0-only; the selected official wordlist, Wiktionary facts, german-pos-dict and wordfreq contributions retain their distinct CC BY 4.0 or CC BY-SA 4.0 attribution as documented in NOTICE. The Haustein Duden lookup and Ortstein Wiktionary revision 9508271 are listed separately in the German spelling runtime component dataSources. No single CC BY-SA license is assigned to the complete artifact.', files: orthosFiles},
     {id: 'authored-misspelling-examples', licenseScope: 'Eight original synthetic typo/correction examples designated CC0-1.0; advisory only', files: typoFiles},
     {id: 'reviewed-german-lexicon', licenseScope: 'Reviewed morphology facts adapted from German Wiktionary under CC-BY-SA-4.0; source revisions and attribution retained. This group excludes the separately classified dialect, historical, valency, spelling-policy and thesaurus data, and excludes Draftbound code.', files: reviewedMorphologyFiles},
     {id: 'extracted-german-pos-dict', licenseScope: 'Byte-identical german-pos-dict 1.2.4 dictionaries under CC-BY-SA-4.0; NOTICE and existing corresponding source archive retained', files: morphologyFiles},

@@ -20,13 +20,14 @@
 // nicht geprüft, weil die Listen nur Formen melden, die in allen Epochen falsch sind. Befunde mit Konfidenz 900 sind sicher.
 // Komplexität je Teilsatz O(w · (Liste + Analysen)); die Paradigmenliste wird nur für unbekannte Wörter mit Endung te/ten
 // durchsucht.
-use super::super::sicht::ViewCell;
+use super::super::sicht::{SatzView, ViewCell};
 use super::super::words::Wd;
 use super::super::{ev, rule_index, Ctx, Finding, NO_INSERTION};
 use super::verb_g3_daten::STARKE_VERBEN;
 use crate::contract::{
     Boundary, Certainty, EditSafety, Kind, Lexicon, Replacement, Segmentation, Sentence,
 };
+use crate::rules::clause::doubled_verb_form_reported;
 use crate::rules::tags;
 
 /// Vokalwechsel-Tabelle (falsche Form, richtige Form, Personalpronomen davor): „du“ = 2. Person Singular, „er“ = 3. Person
@@ -393,7 +394,7 @@ pub fn check<'t>(
         um_infinitiv(ctx, ws);
         trennbar_zweitstellung(ctx, ws);
         untrennbar_getrennt(ctx, ws);
-        doppelhilfsverb(ctx, ws);
+        doppelhilfsverb(ctx, seg, ws, (sicht, part.start));
     }
     plusquamperfekt_nachdem(ctx, sicht);
     // Gegenfall Mundart in direkter Rede (Katalog G3-002): die bestehende Regel DB-DE-AGREE-0002 meldet „lauft“ auch in der
@@ -1107,11 +1108,23 @@ fn untrennbar_getrennt(ctx: &mut Ctx, ws: &[Wd]) {
 }
 
 /// OG-DE-VERB-0023: unmittelbar wiederholtes Hilfs- oder Modalverb („habe habe“): das zweite Wort entfällt.
-fn doppelhilfsverb(ctx: &mut Ctx, ws: &[Wd]) {
+/// F14-K (version 2): no finding where OG-DE-ORTHO-0017 gives this very pair the finding of release decision 3 (the first form behind an
+/// opener; clause::doubled_verb_form_reported on the view `sicht`, whose word `offset` opens the part `ws`): that is the one finding of the
+/// place. Rework 1: only there; where OG-DE-ORTHO-0017 does not give it (anything but exactly one blank between the forms, the spellings
+/// 1996 and 1901, OG-DE-ORTHO-0017 switched off), this rule reports as before version 2, so that a doubled verb never falls silent.
+fn doppelhilfsverb(
+    ctx: &mut Ctx,
+    seg: &Segmentation,
+    ws: &[Wd],
+    (sicht, offset): (&SatzView<'_>, usize),
+) {
     for k in 0..ws.len().saturating_sub(1) {
         let a = &ws[k];
         let b = &ws[k + 1];
         if a.declared || b.declared || a.text != b.text || !klein(a) || !klein(b) {
+            continue;
+        }
+        if doubled_verb_form_reported(ctx, seg, sicht, offset + k) {
             continue;
         }
         // Lemmaprüfung: „habe“ hat das Lemma „haben“; nur finite Lesarten mit Hilfs- oder Modallemma zählen.

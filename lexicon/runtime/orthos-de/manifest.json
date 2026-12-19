@@ -1,39 +1,39 @@
 {
   "schemaVersion": 1,
-  "artifactVersion": "orthos-de-2026.11.3",
+  "artifactVersion": "orthos-de-2026.12.1",
   "product": "Draftbound Orthos",
   "dictionary": "orthos-de",
   "files": [
     {
       "name": "orthos-de.dafsa",
-      "bytes": 10331032,
-      "sha256": "a16df13cbe6bf1c48f01bc84a36171502f88d6855d872e70eda84f2214f793f1"
+      "bytes": 10331668,
+      "sha256": "a0372af561a386584fad2d3eb216a96572a70870b1b04b13bce92bc2d499aa81"
     },
     {
       "name": "orthos-de.payloads.bin",
-      "bytes": 4276,
-      "sha256": "de9e585c584de2ad1b0f18bafd94a4ca7cc3c742e301d0551965a95a65e416b9"
+      "bytes": 4236,
+      "sha256": "0bb5d6340eb5c0c68fce937f7acc5ac4c9c4f8bd52ee2eaf9cf6a57710d93421"
     },
     {
       "name": "orthos-de.ranks.bin",
-      "bytes": 1069,
-      "sha256": "57b78cd7d5687ea96522b9320b84a90d3c287328880ce240ec3a9f1595a6290a"
+      "bytes": 1059,
+      "sha256": "835ae09ec57913240cd4d071c5a1477ab06dc16ba1821d7e26cc3ec9efd37a83"
     },
     {
       "name": "orthos-de.meta.json",
-      "bytes": 292947,
-      "sha256": "e083ccb32d207f918f705fe6ea8103cdf1379038b791f5c1f10bd3a15257a0a1"
+      "bytes": 293084,
+      "sha256": "ac3e941d3b1b38e161d8b19c996a9334c4a079cb2e1961044ebb4cb9e35ed8cf"
     },
     {
       "name": "NOTICE.txt",
       "bytes": 10948,
-      "sha256": "b4567c0b677bdad1ac5409b16f35f1faf0052b74105bf7d4c402a2af81e65678"
+      "sha256": "9b2b3c1aa7e674462f492c7438d47f0981134ef1ebdbd579ff8a52cecaf4e35e"
     }
   ],
   "buildTools": [
     {
       "path": "tools/speller/expand.mjs",
-      "sha256": "ab8605a0d281d6e95e8806aee053a5e82eedf3335d8d5f5535d98700eeea309a"
+      "sha256": "e91d5905f6d29d440d26d3d5697a4e9d8bc54c32ad51820f088ff9f38f450a17"
     },
     {
       "path": "tools/speller/source-model.mjs",
@@ -69,7 +69,7 @@
     },
     {
       "path": "tools/speller/build-artifact.mjs",
-      "sha256": "507a98912004dc54a5daf456a278f77efd9b3ea8a01d6362187cf32a89938476"
+      "sha256": "8dc928ee97d2930b07d5e6efdb74104a9c23366cb306b47334fe390fb70cf495"
     }
   ],
   "masterDb": {

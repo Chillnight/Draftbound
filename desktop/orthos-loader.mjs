@@ -10,8 +10,8 @@ import { createOrthos } from '../language-engine/orthos/engine.mjs';
 
 // Pins of the artifact version this build expects. manifestSha256 is the SHA-256 of manifest.json itself.
 export const ORTHOS_ARTIFACT_PINS = Object.freeze({
-  artifactVersion: 'orthos-de-2026.11.3',
-  manifestSha256: '7c1cfed235e6de91b33ec8b6e5f83b203a1720a183fd061fc3ad6bcce816b035',
+  artifactVersion: 'orthos-de-2026.12.1',
+  manifestSha256: '3392068c2a9745f0dc509132cd5d042531bebcf5c7a00c7426dba78b2c2228da',
 });
 const REGIONS = Object.freeze(['DE', 'AT', 'CH']);
 // Hard size caps per file. The manifest supplies the exact byte count, the cap only bounds what a manifest may demand.

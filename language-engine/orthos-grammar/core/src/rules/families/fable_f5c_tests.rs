@@ -42,7 +42,7 @@ const LIKELY: (Kind, Certainty) = (Kind::Error, Certainty::Likely);
 
 #[test]
 fn f5c_versions_of_the_changed_rules() {
-    assert_eq!(version(ZEICHEN_0023), 2);
+    assert_eq!(version(ZEICHEN_0023), 3); // F14-K: content behind the mark
     assert_eq!(version(AGREE_0001), 5);
     assert_eq!(version(KONGRUENZ_0029), 4);
     assert_eq!(version(KONGRUENZ_0038), 2);
@@ -738,7 +738,7 @@ const HINT: (Kind, Certainty) = (Kind::Hint, Certainty::Likely);
 
 #[test]
 fn f5c_version_of_the_quotation_comma() {
-    assert_eq!(version(KOMMA_0006), 4); // F13: full verbs outside the list, ellipsis and dash
+    assert_eq!(version(KOMMA_0006), 5); // F13: full verbs outside the list, ellipsis and dash; F14-K: the seven voice verbs
 }
 
 /// Red before (error/certain): the saying is negated, so no speech event is reported and no comma stands.

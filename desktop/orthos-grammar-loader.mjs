@@ -9,8 +9,8 @@ import { loadLexicalData } from '../language-engine/context/lexical-data.mjs';
 
 /** Pin der ausgelieferten Kern-WASM-Datei (SCHNITTSTELLEN.md §2b). Bei jedem Neubau des Kerns neu zu setzen. */
 export const ORTHOS_GRAMMAR_PINS = Object.freeze({
-  sha256: 'c45c8bfc6858b8aaa129726a56be222df651c97e0104a5722cc77dbfee914460',
-  buildRevision: 'ogc/0.1.0/3b81590d8c96bd29/rules:472/table:71bdad5be2f7f837',
+  sha256: 'e3a79ad161a341d6139b0306cd8e56720ff3b1b878a712b73165857c0f719386',
+  buildRevision: 'ogc/0.1.0/e37c57c7a08c97fe/rules:472/table:71bdad5be2f7f837',
 });
 export const ORTHOS_GRAMMAR_WASM = new URL(
   '../language-engine/orthos-grammar/core/dist/orthos_grammar_core.wasm',

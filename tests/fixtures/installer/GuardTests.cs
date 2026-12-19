@@ -356,19 +356,19 @@ internal static class Fixture {
         Reject(() => Guard.CheckRequest(user, false, target, "", target+"x", false, "", false), "unexpected /D");
         Reject(() => Guard.CheckRequest(user, false, target, "", "", true, target+"x", false), "unexpected _?=");
         Reject(() => Guard.CheckRequest(null, false, target, "", "", false, "", true), "no registration");
-        var current = new Version(0,3,31,1);
-        foreach (var previous in new [] { new Version(0,3,30,0), new Version(0,3,30,1), new Version(0,3,30,2), new Version(0,3,30,3), new Version(0,3,30,4), new Version(0,3,31,0) }) {
+        var current = new Version(0,3,32,0);
+        foreach (var previous in new [] { new Version(0,3,30,0), new Version(0,3,30,1), new Version(0,3,30,2), new Version(0,3,30,3), new Version(0,3,30,4), new Version(0,3,31,0), new Version(0,3,31,1) }) {
             Guard.CheckUpgrade(current, previous, Guard.Canonical(previous), false);
             Guard.CheckUpgrade(current, previous, previous.ToString(4), false);
             Reject(() => Guard.CheckUpgrade(current, previous, previous.ToString(), true), "cannot remove a predecessor");
         }
-        Guard.CheckUpgrade(current, current, "0.3.31.1", true);
+        Guard.CheckUpgrade(current, current, "0.3.32", true);
         Reject(() => Guard.CheckUpgrade(current, new Version(0,3,30,3), "0.3.30", false), "truncated revision");
         Reject(() => Guard.CheckUpgrade(current, new Version(0,3,30,3), "0.3.30.2", false), "revision mismatch");
         Reject(() => Guard.CheckUpgrade(current, new Version(0,3,29,1), "0.3.29.1", false), "unknown corrective version");
-        Reject(() => Guard.CheckUpgrade(current, current, "0.3.31.1", false), "same revision");
+        Reject(() => Guard.CheckUpgrade(current, current, "0.3.32", false), "same revision");
         Reject(() => Guard.CheckUpgrade(current, new Version(0,3,30,5), "0.3.30.5", false), "unknown corrective version");
-        Reject(() => Guard.CheckUpgrade(current, new Version(0,3,31,2), "0.3.31.2", false), "revision downgrade");
+        Reject(() => Guard.CheckUpgrade(current, new Version(0,3,32,1), "0.3.32.1", false), "revision downgrade");
         var old = new Version(0,3,29,0);
         Guard.CheckUpgrade(new Version(0,3,29,1), old, "0.3.29", false);
         Guard.CheckUpgrade(old, old, "0.3.29", true);
@@ -396,12 +396,12 @@ internal static class Fixture {
         using (var stream = typeof(Fixture).Assembly.GetManifestResourceStream("inventory"))
         using (var reader = new StreamReader(stream)) manifest = reader.ReadToEnd();
         var versions = Guard.ParsePredecessors(manifest.Split('\n'), 0);
-        Check(versions.Count == 7 && versions.Values.Select(files => files[Registration.Uninstaller].Hash).Distinct().Count() == 7,
+        Check(versions.Count == 8 && versions.Values.Select(files => files[Registration.Uninstaller].Hash).Distinct().Count() == 8,
             "separate predecessor inventories");
         foreach (string invalid in new [] {
             manifest.Replace("0.3.30.1\n", "0.3.30.2\n"), manifest.Replace("0.3.30.1\n", "0.3.31.0\n"),
             manifest.Replace("0.3.30.0\n", "0.3.30\n"), manifest.Replace("Uninstall Draftbound.exe\t", "Other.exe\t"),
-            manifest.Substring(0, manifest.IndexOf("0.3.31.0\n", StringComparison.Ordinal)),
+            manifest.Substring(0, manifest.IndexOf("0.3.31.1\n", StringComparison.Ordinal)),
             manifest.TrimEnd('\n'), manifest + "\n"
         }) Reject(() => Guard.ParsePredecessors(invalid.Split('\n'), 0), "malformed predecessor block");
     }

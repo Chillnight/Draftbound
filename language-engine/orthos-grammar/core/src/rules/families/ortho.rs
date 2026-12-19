@@ -237,8 +237,11 @@ pub fn check<'t>(
     }
     // J-1 (Gruppe B): getrennte Komposita aus der Wortliste (OG-DE-ORTHO-0016) und doppeltes Wort (OG-DE-ORTHO-0017); eigene Module.
     komposita::check(ctx, seg, satz);
-    wiederholung::check(ctx, seg, satz);
-    let Some(basis) = cell.fetch(ctx, seg, part_idx) else {
+    // F14-K: the shared view is fetched before the doubled word (it is built once per sentence), so that the doubled word can read the
+    // clause before it (OG-DE-ORTHO-0017 version 3).
+    let basis = cell.fetch(ctx, seg, part_idx);
+    wiederholung::check(ctx, seg, satz, basis);
+    let Some(basis) = basis else {
         return;
     };
     let Some(sicht) = Sicht::from_cell(seg, satz, basis) else {

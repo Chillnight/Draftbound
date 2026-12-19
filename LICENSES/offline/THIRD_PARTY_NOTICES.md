@@ -26,7 +26,7 @@ dictionary-en 4.0.0 contains MIT/BSD wrapper and SCOWL-derived data with multipl
 
 ## W6 data components
 
-The Orthos 2026.11.3 artifact is a composite of separately attributed sources. The manifest selects GPL-3.0-only for the derived frami word-form work. The original dictionaries retain their GPL alternatives. The official wordlist by the Rat für deutsche Rechtschreibung is used under CC BY 4.0. German POS, wordfreq by Robyn Speer et al., German Wiktionary and Wikipedia contributions retain CC BY-SA 4.0 attribution. See lexicon/runtime/orthos-de/NOTICE.txt for selections, flags, ranking, changes and revisions. See LICENSES/text/Wiktionary-credits.txt for revisions and changes to historical forms, dialect markers and verb data. Editorial material and spelling policy references are identified separately.
+The Orthos 2026.12.1 artifact is a composite of separately attributed sources. The manifest selects GPL-3.0-only for the derived frami word-form work. The original dictionaries retain their GPL alternatives. The official wordlist by the Rat für deutsche Rechtschreibung is used under CC BY 4.0. German POS, wordfreq by Robyn Speer et al., German Wiktionary and Wikipedia contributions retain CC BY-SA 4.0 attribution. See lexicon/runtime/orthos-de/NOTICE.txt for selections, flags, ranking, changes and revisions. See LICENSES/text/Wiktionary-credits.txt for revisions and changes to historical forms, dialect markers and verb data. Editorial material and spelling policy references are identified separately.
 
 The 2026.10.6 standalone input adds Haustein based on one Duden online lookup dated 2026-10-12. Only standalone noun and inflection facts are retained; no Duden article text or examples are included, and provider-page reuse licensing was not assessed. Ortstein is based on German Wiktionary revision 9508271 under CC BY-SA 4.0; only standalone noun and inflection facts are retained. These source-specific facts are separately listed in the language manifest. Duden references in the generated runtime NOTICE remain scoped to authored genre records.
 
@@ -55,7 +55,7 @@ Available original copyright and permission notices are copied in LICENSES/npm-o
 ## Corresponding source archives
 
 - OpenThesaurus-Textversion.zip — OpenThesaurus original text export and license; SHA-256 e7004d4d57a0de9226ccf5176aa589a49a85282b38866a5b5697fd3e9272d253
-- orthos-de-2026.11.3-source.zip — Orthos 2026.11.3 corresponding source bundle; SHA-256 5cd92f0ae89ac3040b4b0151f39b0c097e78678a7368d32060156214e6692f5b
+- orthos-de-2026.12.1-source.zip — Orthos 2026.12.1 corresponding source bundle; SHA-256 edb01192d4e70e88df2083af1f8d64ca7aae247f73fcbfd791feed4a31b3e685
 - german-pos-dict-1.2.4-source-a0d7adc94c13c0532e087b839159452663f7ea93.zip — german-pos-dict 1.2.4; SHA-256 9ddd243f4b5ea6b5e9b61164cfb9325ab56de8da610c998f639802cd9566c6d5
 - hunspell-asm-v4.0.2-source.zip — hunspell-asm 4.0.2; SHA-256 2f130a201bc62ee5874bea2cdfd44feeee0cd10333747586d92f7b4c4723111b
 - hunspell-v1.6.2-source.zip — Hunspell 1.6.2; SHA-256 13a3620bafdd59a1b0aea2a746f1f63c75050127aa2386b7d4e6e423ae1deecd

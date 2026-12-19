@@ -3,11 +3,13 @@
 // clauseOpensWithSubject, copulaBefore, parallelContrast, focusBelongsToMainClause, isTimeOrMeasure,
 // infinitiveIntroducerAt, cleanInfinitiveGroup, zuInfinitiveEnd (german-syntax.mjs). Kein Woerterbuchzugriff;
 // Eingaben sind Wortsichten je Teilsatz. Komplexitaet je Teilsatz O(w), constituent O(w) je Startposition.
+use super::families::komma::liste_m3::einleitende_konjunktion;
 use super::lists;
 use super::sicht::SatzView;
 use super::tags;
 use super::words::{fin_list, Wd};
-use crate::contract::Boundary;
+use super::{epoche_modern, rule_index, Ctx};
+use crate::contract::{Boundary, Segmentation, TokenKind};
 
 /// JS: clearlyFinite – finite Lesart und keine nichtfinite oder klar nominale/adverbiale Lesart.
 pub fn clearly_finite(w: &Wd) -> bool {
@@ -589,4 +591,149 @@ pub fn zu_infinitive_end(ws: &[Wd]) -> Option<usize> {
         }
     }
     None
+}
+
+/// F14-K: coordinators that join clauses or their parts (lower case). Read by the comparison of OG-DE-KONGRUENZ-0025 (kongruenz_p1.rs),
+/// the hint of OG-DE-KOMMA-0018 (zeichen/e_regeln.rs) and doubled_form_behind_opener.
+pub const CLAUSE_COORDINATORS: &[&str] =
+    &["und", "oder", "aber", "sondern", "denn", "doch", "sowie"];
+
+/// F14-K: the lower-case word is a relative pronoun (der, die, das, dem, den, deren, dessen, denen, and the forms of „welch-“). Whether it
+/// stands as one is the caller's question (its place behind a comma or a dash).
+pub fn relative_pronoun(lower: &str) -> bool {
+    matches!(
+        lower,
+        "der" | "die" | "das" | "dem" | "den" | "deren" | "dessen" | "denen"
+    ) || lower.starts_with("welch")
+}
+
+/// F14-K (OG-DE-ORTHO-0017 version 3, OG-DE-VERB-0023 version 2): of two equal word forms side by side, the first `view.worte[i1]` is a
+/// lower-case word with a finite reading and an opener stands before it in its sentence, so the pair may be the end of a verb-final clause
+/// and the verb of the main clause with the comma between them missing (RW 2024 § 73 E1: „Was ihm gefällt, wusste er genau.“). An opener
+/// is a word `worte[k]`, k < i1: (a) a subjunction of liste_m3::einleitende_konjunktion with a reading KON:UNT; (b) `als`, `bis`, `da`,
+/// `seit`, `während` or `wie` before the start of a subject `worte[k + 1]` (k + 1 < i1; subject_start); (c) a relative pronoun as the first
+/// word of a part behind a comma or a dash, or behind one preposition there; (d) a question word of lists::INTERROGATIVES other than `wie`;
+/// (e) `so` as the first word of a part or behind a coordinator, before a word with an ADJ or ADV reading (k + 1 < i1). Complexity O(W · P)
+/// with W words and P parts of the sentence.
+pub fn doubled_form_behind_opener(view: &SatzView<'_>, i1: usize) -> bool {
+    let Some(first) = view.worte.get(i1) else {
+        return false;
+    };
+    first.any_finite() && !first.first_upper() && (0..i1).any(|k| opener_at(view, k, i1))
+}
+
+/// F14-K rework 1 (OG-DE-ORTHO-0017 version 3, OG-DE-VERB-0023 version 2): OG-DE-ORTHO-0017 runs on this check: in modern spelling (ortho.rs
+/// runs the rules of its family other than OG-DE-ORTHO-0001 only there) and not switched off. Its rule index; None where it does not run.
+/// One of the three shared tests of the doubled word (with pair_read_by_doubled_word and first_form_behind_opener): ortho/wiederholung.rs
+/// runs by it, and doubled_verb_form_reported asks it for OG-DE-VERB-0023.
+pub(super) fn doubled_word_rule(ctx: &Ctx) -> Option<u16> {
+    let regel = rule_index("OG-DE-ORTHO-0017")?;
+    (epoche_modern(ctx) && !ctx.disabled.is_from(regel)).then_some(regel)
+}
+
+/// F14-K rework 1: OG-DE-ORTHO-0017 reads the word tokens `k` and `k + 2` of the segmentation as a pair: exactly one blank (a space token
+/// " ") stands between two word tokens. Two or more blanks, a tab, a line break, a mark or any other token between two forms make no pair of
+/// that rule. ortho/wiederholung.rs reads its pairs with this test, and doubled_verb_form_reported asks it for OG-DE-VERB-0023.
+pub fn pair_read_by_doubled_word(text: &str, seg: &Segmentation, k: usize) -> bool {
+    let (Some(first), Some(gap), Some(second)) = (
+        seg.tokens.get(k),
+        seg.tokens.get(k + 1),
+        seg.tokens.get(k + 2),
+    ) else {
+        return false;
+    };
+    first.kind == TokenKind::Word
+        && gap.kind == TokenKind::Space
+        && text.get(gap.start as usize..gap.end as usize) == Some(" ")
+        && second.kind == TokenKind::Word
+}
+
+/// F14-K: the first form of the pair on the word token `k` stands behind an opener: doubled_form_behind_opener on the first word of the view
+/// that stands on that token. OG-DE-ORTHO-0017 gives its finding of release decision 3 by this test (ortho/wiederholung.rs), and
+/// doubled_verb_form_reported asks it for OG-DE-VERB-0023 (rework 1).
+pub fn first_form_behind_opener(view: &SatzView<'_>, k: usize) -> bool {
+    view.tok
+        .iter()
+        .position(|&t| t as usize == k)
+        .is_some_and(|i1| doubled_form_behind_opener(view, i1))
+}
+
+/// F14-K rework 1 (OG-DE-VERB-0023 version 2): OG-DE-ORTHO-0017 gives the two neighbouring words `view.worte[i1]` and `view.worte[i1 + 1]`
+/// the finding of release decision 3: they stand on the word tokens `k` and `k + 2`, and the three tests by which ortho/wiederholung.rs gives
+/// that finding hold for the pair (doubled_word_rule, pair_read_by_doubled_word, first_form_behind_opener). The other exceptions of that rule
+/// (single letters, interjections, literary repetition, fixed phrases, `nicht nicht`, `sie sie`, two capitalised words, a pronoun pair behind
+/// a clause word) hold no lower-case finite form of an auxiliary or modal verb, the only pairs OG-DE-VERB-0023 reads. Only where this holds
+/// does OG-DE-VERB-0023 give up its report (verb_g3.rs doppelhilfsverb); elsewhere (anything but exactly one blank between the forms, the
+/// spellings 1996 and 1901, OG-DE-ORTHO-0017 switched off) it reports as before version 2, so that a doubled verb never falls silent.
+pub(super) fn doubled_verb_form_reported(
+    ctx: &Ctx,
+    seg: &Segmentation,
+    view: &SatzView<'_>,
+    i1: usize,
+) -> bool {
+    let (Some(&first), Some(&second)) = (view.tok.get(i1), view.tok.get(i1 + 1)) else {
+        return false;
+    };
+    let k = first as usize;
+    second as usize == k + 2
+        && doubled_word_rule(ctx).is_some()
+        && pair_read_by_doubled_word(ctx.text, seg, k)
+        && first_form_behind_opener(view, k)
+}
+
+/// F14-K: the word view.worte[k] opens a clause in the sense of doubled_form_behind_opener; i1 is the first of the two forms (k < i1).
+fn opener_at(view: &SatzView<'_>, k: usize, i1: usize) -> bool {
+    let words = &view.worte;
+    let w = &words[k];
+    let lower = w.lower();
+    let before_the_form = |at: usize| (at < i1).then(|| &words[at]);
+    // The part that starts at word `at` stands behind a comma or a dash.
+    let behind_comma_or_dash = |at: usize| {
+        view.parts.iter().enumerate().any(|(n, part)| {
+            part.start == at
+                && n >= 1
+                && matches!(view.parts[n - 1].boundary, Boundary::Comma | Boundary::Dash)
+        })
+    };
+    let part_initial = view.parts.iter().any(|part| part.start == k);
+    if einleitende_konjunktion(&lower) && w.has_tag(|t| t.starts_with("KON:UNT")) {
+        return true;
+    }
+    if matches!(
+        lower.as_ref(),
+        "als" | "bis" | "da" | "seit" | "während" | "wie"
+    ) && k + 1 < i1
+        && subject_start(words, k + 1)
+    {
+        return true;
+    }
+    if relative_pronoun(&lower)
+        && (behind_comma_or_dash(k)
+            || (k >= 1
+                && behind_comma_or_dash(k - 1)
+                && words[k - 1].has_tag(|t| t.starts_with("PRP"))))
+    {
+        return true;
+    }
+    if lower != "wie" && lists::has(lists::INTERROGATIVES, &lower) {
+        return true;
+    }
+    let behind_coordinator =
+        !part_initial && k >= 1 && CLAUSE_COORDINATORS.contains(&words[k - 1].lower().as_ref());
+    lower == "so"
+        && (part_initial || behind_coordinator)
+        && before_the_form(k + 1)
+            .is_some_and(|next| next.has_tag(|t| t.starts_with("ADJ") || t.starts_with("ADV")))
+}
+
+/// F14-K: a subject begins at `words[at]`: a subject pronoun (tags::personal_subject_ci), a nominative (nominative_at), a name (a reading
+/// EIG), or a capitalised word without a reading or declared by the project (a name the dictionary does not know).
+fn subject_start(words: &[Wd], at: usize) -> bool {
+    let Some(w) = words.get(at) else {
+        return false;
+    };
+    tags::personal_subject_ci(w.text)
+        || nominative_at(words, at)
+        || w.has_tag(|t| t.starts_with("EIG"))
+        || (w.first_upper() && (w.an.is_empty() || w.declared))
 }

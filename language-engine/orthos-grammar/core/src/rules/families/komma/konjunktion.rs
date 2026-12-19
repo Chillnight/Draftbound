@@ -8,12 +8,16 @@
 // an einer Form mit zusätzlicher Infinitivlesart (Plural „zahlen“), trägt sie nur mit einem Subjekt davor und nicht nach
 // „zu“. Konjunktion oder Fragewort im Nebensatz, Koordination nach dem Verb und mehrdeutige Lesarten ergeben keinen
 // Befund. Komplexität je Teilsatz O(w).
+// F14-K (OG-DE-KOMMA-0004 version 5): the question word also behind a subject pronoun directly behind the verb and behind seven added verbs
+// (fragegebend_links_f14), with the conditions of added_branch_silent (no AcI behind `sehen`/`hören`, KOMMA-0041's „wie“ point, no
+// coordinator before the finite word or at the clause start).
 use super::hilfe;
 use super::liste_m3 as m3;
 use super::lowercase;
+use super::p18b;
 use super::{finding_word, Part};
 use crate::contract::Boundary;
-use crate::rules::clause::clearly_finite;
+use crate::rules::clause::{clearly_finite, takes_infinitive};
 use crate::rules::families::teilkette;
 use crate::rules::lists;
 use crate::rules::tags;
@@ -59,6 +63,8 @@ struct Introduction {
     start: usize,
     text: String,
     struktur: &'static str,
+    /// F14-K (version 5): the index of the verb that `fragegebend_links_f14` found; None for every branch of version 4.
+    added_verb: Option<usize>,
 }
 
 /// Prüft die Teilsätze eines Satzes auf Konjunktionskommas (0004) und Nebensatzabschlüsse (0005). O(w) je Teilsatz.
@@ -98,6 +104,11 @@ pub fn check(ctx: &mut Ctx, parts: &[Part]) {
             let Some((f, schliesst)) = verbletzt_end(k, 0) else {
                 continue;
             };
+            if e.added_verb
+                .is_some_and(|verb| added_branch_silent(w, i, verb, k, f, part.rede))
+            {
+                continue;
+            }
             let evidence = vec![
                 ev("anchor", w[e.anker].text),
                 ev("conjunction", &e.text),
@@ -195,6 +206,7 @@ fn introduction(w: &[Wd], i: usize) -> Option<Introduction> {
                     start: i + 2,
                     text: format!("{} {}", x.text, n.text),
                     struktur: "subordinate",
+                    added_verb: None,
                 });
             }
         }
@@ -212,6 +224,7 @@ fn introduction(w: &[Wd], i: usize) -> Option<Introduction> {
                     start,
                     text: format!("{} {}", x.text, n.text),
                     struktur: "je_nachdem",
+                    added_verb: None,
                 });
             }
         }
@@ -274,6 +287,7 @@ fn introduction(w: &[Wd], i: usize) -> Option<Introduction> {
             start: i + 1,
             text: x.text.to_string(),
             struktur: "subordinate",
+            added_verb: None,
         });
     }
     // GL-2a (Glossarzeile 14.14, Ergänzung): „als“ leitet einen Nebensatz ein, wenn direkt danach ein Subjektpronomen im Nominativ
@@ -290,15 +304,23 @@ fn introduction(w: &[Wd], i: usize) -> Option<Introduction> {
             start: i + 1,
             text: x.text.to_string(),
             struktur: "subordinate",
+            added_verb: None,
         });
     }
-    // Fragewort eines indirekten Fragesatzes nach einem fragegebenden Verb.
-    if lists::has(lists::INTERROGATIVES, &lx) && fragegebend_links(w, i) {
+    // Fragewort eines indirekten Fragesatzes nach einem fragegebenden Verb. F14-K (version 5): where fragegebend_links fails, the wider window
+    // of fragegebend_links_f14 (a subject pronoun behind the verb, seven added verbs); its finding carries the conditions of check.
+    if lists::has(lists::INTERROGATIVES, &lx) {
+        let added_verb = if fragegebend_links(w, i) {
+            None
+        } else {
+            Some(fragegebend_links_f14(w, i)?)
+        };
         return Some(Introduction {
             anker,
             start: i + 1,
             text: x.text.to_string(),
             struktur: "interrogative",
+            added_verb,
         });
     }
     // Hinweis: „das“ für „dass“ (Katalog Nr. 10) bleibt bei OG-DE-KONTEXT-0001 mit dem kombinierten Ersatz „, dass“; ein
@@ -514,6 +536,69 @@ fn comparison_case_a(w: &[Wd], anker: usize) -> bool {
 
 fn konjunktion_lesart(x: &Wd) -> bool {
     !x.declared && x.has_tag(|t| t.starts_with("KON:UNT"))
+}
+
+/// F14-K (version 5): the verb of the wider window: a known word with a VER reading whose lemma is of liste_m3::fragegebend or
+/// liste_m3::fragegebend_added (as fragegebend_links reads its class).
+fn class_verb(x: &Wd) -> bool {
+    !x.declared
+        && x.has_tag(|t| t.starts_with("VER"))
+        && x.an
+            .iter()
+            .any(|a| m3::fragegebend(&a.lemma) || m3::fragegebend_added(&a.lemma))
+}
+
+/// F14-K (OG-DE-KOMMA-0004 version 5, X7): asked only where fragegebend_links fails. At most three words left of the question word w[i]:
+/// a verb of class_verb is the verb (its index is returned); a subject pronoun (tags::personal_subject_ci) directly behind that verb in a
+/// finite reading is passed over and not counted (the window of the plan, reading r2); every other word must be one of between_fragewort.
+/// O(1).
+fn fragegebend_links_f14(w: &[Wd], i: usize) -> Option<usize> {
+    let mut k = i;
+    let mut counted = 0;
+    while counted < 3 {
+        k = k.checked_sub(1)?;
+        let x = w.get(k)?;
+        if x.declared {
+            return None;
+        }
+        if class_verb(x) {
+            return Some(k);
+        }
+        let behind_the_verb = k
+            .checked_sub(1)
+            .and_then(|v| w.get(v))
+            .is_some_and(|v| class_verb(v) && v.any_finite());
+        if tags::personal_subject_ci(x.text) && behind_the_verb {
+            continue;
+        }
+        if !m3::between_fragewort(&lowercase(x.text)) {
+            return None;
+        }
+        counted += 1;
+    }
+    None
+}
+
+/// F14-K (OG-DE-KOMMA-0004 version 5, X7): the question-word clause that fragegebend_links_f14 opened (verb w[verb], question word w[i],
+/// clause k with its finite word k[f], f >= 1) gives no finding, neither OG-DE-KOMMA-0004 nor -0005, where (a) the verb takes a bare
+/// infinitive (`sehen`, `hören`; clause::takes_infinitive), the clause does not end in a clearly finite word and does not open with a
+/// personal pronoun in the nominative: its last word is the infinitive of an AcI, no clause (RW 2024 § 73 E1: an infinitive clause has the
+/// zu-infinitive); (b) the question word is „wie“ outside speech and OG-DE-KOMMA-0041 reads its second reading there: the point stays with
+/// that rule (p18b.rs wie_second_reading); (c) a coordinator (teilkette::koordinator) stands directly before the finite word or opens the
+/// clause (release decision 1): the question word is a pronoun of the main clause, the coordinator joins its predicates or its main
+/// clauses (RW 2024 § 71, § 71 E2, E3). O(w).
+fn added_branch_silent(w: &[Wd], i: usize, verb: usize, k: &[&Wd], f: usize, speech: bool) -> bool {
+    let (Some(&finite), Some(&before), Some(&first)) =
+        (k.get(f), k.get(f.wrapping_sub(1)), k.first())
+    else {
+        return true;
+    };
+    let infinitive_construction = w.get(verb).is_some_and(takes_infinitive)
+        && !clearly_finite(finite)
+        && !p18b::personalsubjekt(first);
+    let shared_with_0041 = !speech && p18b::wie_second_reading(w, i);
+    let coordinated = teilkette::koordinator(before) || teilkette::koordinator(first);
+    infinitive_construction || shared_with_0041 || coordinated
 }
 
 /// Ein fragegebendes Verb steht höchstens drei Wörter links von w[i], dazwischen nur Wörter aus der Lückenliste.
