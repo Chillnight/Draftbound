@@ -40,9 +40,10 @@ namespace Draftbound.Setup {
         static readonly Version LegacyVersion = new Version(0, 3, 29, 0);
         static readonly Version PublicRelease = new Version(0, 3, 31, 0);
         static readonly Version PublicMaintenanceRelease = new Version(0, 3, 31, 1);
+        static readonly Version Release032 = new Version(0, 3, 32, 0);
         static readonly Version[] SupportedPredecessors = {
             LegacyVersion, new Version(0, 3, 30, 0), new Version(0, 3, 30, 1), new Version(0, 3, 30, 2),
-            new Version(0, 3, 30, 3), new Version(0, 3, 30, 4), PublicRelease, PublicMaintenanceRelease
+            new Version(0, 3, 30, 3), new Version(0, 3, 30, 4), PublicRelease, PublicMaintenanceRelease, Release032
         };
 
         internal static Dictionary<Version, Dictionary<string, Member>> ParsePredecessors(string[] lines, int cursor) {
@@ -53,7 +54,7 @@ namespace Draftbound.Setup {
                 int end = Array.IndexOf(lines, "", cursor);
                 Require(end > cursor, "predecessor-section");
                 var files = Member.Parse(lines.Skip(cursor).Take(end - cursor));
-                int expectedCount = version == LegacyVersion ? 101 : (version == PublicRelease || version == PublicMaintenanceRelease) ? 155 : 153;
+                int expectedCount = version == LegacyVersion ? 101 : (version == PublicRelease || version == PublicMaintenanceRelease || version == Release032) ? 155 : 153;
                 Require(files.ContainsKey(Registration.Uninstaller) && files.Count == expectedCount,
                     "predecessor-files");
                 inventories.Add(version, files);

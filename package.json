@@ -1,6 +1,6 @@
 {
   "name": "draftbound",
-  "version": "0.3.32",
+  "version": "0.3.33",
   "draftboundBuildRevision": 0,
   "main": "desktop/main.mjs",
   "private": true,

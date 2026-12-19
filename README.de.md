@@ -24,7 +24,11 @@ Das Setup enthält auch die deutsche Grammatikprüfung. Es ist noch nicht digita
 
 Du nutzt Draftbound schon? In den Versionshinweisen steht, ob du von deiner Version direkt wechseln kannst. Speichere dein Projekt, lege eine Sicherung an und schließe Draftbound. Starte das Setup mit demselben Windows-Konto wie bisher und bestätige das Update im vorhandenen Programmordner.
 
-Beim Start fragt Draftbound einmal bei GitHub nach der neuesten Version. Deine Projektdaten bleiben auf deinem Rechner. Wenn du das nicht möchtest, entferne unter **Updates** den Haken bei **Beim Start nach Updates suchen**. Mit **Update prüfen** kannst du jederzeit selbst nachsehen. Über **Manuell herunterladen** kommst du ohne Konto zur Downloadseite.
+Beim Start fragt Draftbound einmal bei GitHub nach der neuesten Version. Deine Projektdaten bleiben auf deinem Rechner. Wenn du das nicht möchtest, entferne unter **Updates** den Haken bei **Beim Start nach Updates suchen**.
+
+Erscheint ein Hinweis, klicke auf **Update prüfen**. Mit **Installieren** lädt Draftbound das Setup herunter und überprüft es. Anschließend speichert Draftbound deine Arbeit, legt Sicherungen an und schließt sich. Bestätige das Update im Windows-Setup. Ein GitHub-Konto brauchst du dafür nicht.
+
+Fehlt die Schaltfläche **Installieren**, wähle **Manuell herunterladen**. Von älteren Versionen musst du einmal von Hand auf eine Ausgabe wechseln, die signierte Updates unterstützt. Auch bei der portablen Ausgabe und bei Installationen für alle Benutzer lädst du Updates manuell herunter.
 
 ## Aus dem Quellcode starten
 

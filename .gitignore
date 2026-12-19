@@ -32,6 +32,7 @@ electron-builder.env
 *.p12
 *.pem
 *.key
+*.dpapi
 
 # Local tooling and operating system files
 /.claude/

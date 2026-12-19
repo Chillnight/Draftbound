@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { UpdaterError, writeInstallerAtomically, writeInstallerChunk } from './updater.mjs';
 import { validatePublicFeedConfig } from './public-update-config.mjs';
-import { MAX_PUBLIC_ENVELOPE_BYTES, parsePublicUpdateEnvelope, publicUpdateFromEnvelope } from './public-update-metadata.mjs';
+import { requestGitHubAsset, requestGitHubRelease } from './public-update-transport.mjs';
+import { isCanonicalPublicVersion, MAX_PUBLIC_ENVELOPE_BYTES, parsePublicUpdateEnvelope, publicUpdateFromEnvelope } from './public-update-metadata.mjs';
 
 const FEED_TIMEOUT_MS = 12_000;
 const INSTALLER_TIMEOUT_MS = 15 * 60_000;
@@ -71,21 +72,55 @@ export async function consumePublicResponse(response, { limit, expectedSize, onC
   }
 }
 
+// The GitHub API supplies a version label only. Ignore all remote links, asset names and text.
+export async function readGitHubVersion(signal, request) {
+  const response = await request(signal);
+  const chunks = [];
+  const size = await consumePublicResponse(response, {
+    limit: 256 * 1024, onChunk: chunk => chunks.push(chunk),
+  });
+  signal?.throwIfAborted();
+  const bytes = Buffer.concat(chunks, size);
+  const release = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  const tag = release?.tag_name;
+  if (release?.draft !== false || release.prerelease !== false ||
+      typeof release.published_at !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(release.published_at) ||
+      !Number.isFinite(Date.parse(release.published_at)) ||
+      typeof tag !== 'string' || !tag.startsWith('v') || !isCanonicalPublicVersion(tag.slice(1))) {
+    throw new UpdaterError('INVALID_RELEASE', 'Invalid release information.');
+  }
+  return tag.slice(1);
+}
+
 /** Network adapter for the public updater. Request policy and clock are fixed by the caller. */
-export function createPublicUpdateAdapter({ request, now = Date.now } = {}) {
+export function createPublicUpdateAdapter({
+  request, now = Date.now, requestRelease = requestGitHubRelease, requestAsset = requestGitHubAsset,
+} = {}) {
   if (typeof request !== 'function' || typeof now !== 'function') throw new TypeError('A public update transport and clock are required.');
 
   async function fetchUpdateImpl(currentVersion, { releaseConfig, signal } = {}) {
     const config = validatePublicFeedConfig(releaseConfig);
     if (!config.configured) return { status: 'unavailable', currentVersion, code: config.code, message: config.message };
+    const deadline = AbortSignal.timeout(FEED_TIMEOUT_MS);
+    const budget = signal ? AbortSignal.any([signal, deadline]) : deadline;
     try {
-      const response = await request(new URL('latest.json', config.feedBaseURL), { signal, timeoutMs: FEED_TIMEOUT_MS });
+      const tag = config.githubAssets ? await readGitHubVersion(budget, requestRelease) : undefined;
+      budget.throwIfAborted();
+      const options = { signal: budget, timeoutMs: FEED_TIMEOUT_MS };
+      const response = config.githubAssets
+        ? await requestAsset(tag, 'manifest', options)
+        : await request(new URL('latest.json', config.feedBaseURL), options);
       const chunks = [];
       const size = await consumePublicResponse(response, { limit: MAX_PUBLIC_ENVELOPE_BYTES, onChunk: chunk => chunks.push(chunk) });
       const envelope = parsePublicUpdateEnvelope(Buffer.concat(chunks, size));
-      return publicUpdateFromEnvelope(envelope, config, currentVersion, now());
+      budget.throwIfAborted();
+      const release = publicUpdateFromEnvelope(envelope, config, currentVersion, now());
+      if (config.githubAssets && release.latestVersion !== tag) {
+        throw new UpdaterError('INVALID_RELEASE', 'The signed release does not match the GitHub version.');
+      }
+      return release;
     } catch (error) {
-      return publicCheckFailure(currentVersion, error?.code || 'NETWORK_ERROR');
+      return publicCheckFailure(currentVersion, signal?.aborted ? 'ABORTED' : deadline.aborted ? 'TIMEOUT' : error?.code || 'NETWORK_ERROR');
     }
   }
 
@@ -109,7 +144,10 @@ export function createPublicUpdateAdapter({ request, now = Date.now } = {}) {
     };
     try {
       return await writeInstallerAtomically(destinationDirectory, fileName, async file => {
-        const response = await request(new URL(fileName, config.feedBaseURL), { signal, timeoutMs: INSTALLER_TIMEOUT_MS });
+        const options = { signal, timeoutMs: INSTALLER_TIMEOUT_MS };
+        const response = config.githubAssets
+          ? await requestAsset(verified.latestVersion, 'installer', options)
+          : await request(new URL(fileName, config.feedBaseURL), options);
         const hash = createHash('sha384');
         reportProgress(0);
         const size = await consumePublicResponse(response, {

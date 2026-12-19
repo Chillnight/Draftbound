@@ -1,7 +1,9 @@
 import { Agent, request } from 'node:https';
 import { Readable } from 'node:stream';
 import { connect } from 'node:tls';
-import { UpdaterError } from './updater.mjs';
+import { GITHUB_RELEASE_BASE } from './public-update-config.mjs';
+import { isCanonicalPublicVersion } from './public-update-metadata.mjs';
+import { expectedInstallerName, UpdaterError } from './updater.mjs';
 
 const REQUIRED_GROUP = 'X25519MLKEM768';
 const REQUIRED_CIPHER = 'TLS_AES_256_GCM_SHA384';
@@ -27,16 +29,16 @@ function transportError(error, operationSignal, callerSignal) {
   return new UpdaterError('NETWORK_ERROR', 'Could not reach the Draftbound update server.');
 }
 
-function verifyConnection(socket, advisory) {
+function verifyConnection(socket, github) {
   if (!socket.authorized || socket.getProtocol() !== 'TLSv1.3') return false;
   const group = socket.getEphemeralKeyInfo()?.name;
   const negotiated = socket.getCipher();
   const cipher = negotiated?.standardName ?? negotiated?.name;
-  return (group === REQUIRED_GROUP || (advisory && group === 'X25519'))
-    && (cipher === REQUIRED_CIPHER || (advisory && cipher === 'TLS_AES_128_GCM_SHA256'));
+  return (group === REQUIRED_GROUP || (github && group === 'X25519'))
+    && (cipher === REQUIRED_CIPHER || (github && cipher === 'TLS_AES_128_GCM_SHA256'));
 }
 
-function createAgent(url, operationSignal, callerSignal, ca, advisory) {
+function createAgent(url, operationSignal, callerSignal, ca, github) {
   const agent = new Agent({ keepAlive: false, maxCachedSessions: 0 });
   agent.createConnection = (_options, callback) => {
     let socket;
@@ -47,8 +49,8 @@ function createAgent(url, operationSignal, callerSignal, ca, advisory) {
         servername: url.hostname,
         minVersion: 'TLSv1.3',
         maxVersion: 'TLSv1.3',
-        ecdhCurve: advisory ? REQUIRED_GROUP + ':X25519' : REQUIRED_GROUP,
-        ciphers: advisory ? REQUIRED_CIPHER + ':TLS_AES_128_GCM_SHA256' : REQUIRED_CIPHER,
+        ecdhCurve: github ? REQUIRED_GROUP + ':X25519' : REQUIRED_GROUP,
+        ciphers: github ? REQUIRED_CIPHER + ':TLS_AES_128_GCM_SHA256' : REQUIRED_CIPHER,
         ALPNProtocols: ['http/1.1'],
         rejectUnauthorized: true,
         ...(ca === undefined ? {} : { ca }),
@@ -74,7 +76,7 @@ function createAgent(url, operationSignal, callerSignal, ca, advisory) {
     const abort = () => finish(operationSignal.reason);
     const authorize = () => {
       try {
-        if (verifyConnection(socket, advisory)) {
+        if (verifyConnection(socket, github)) {
           finish();
           return;
         }
@@ -119,83 +121,121 @@ async function* completeBody(response, operationSignal, callerSignal) {
   }
 }
 
-/** Tests may inject an isolated CA. The desktop entry point uses the default system trust. */
-export function createPublicUpdateRequest({ ca } = {}) {
-  return createRequest(ca, false);
+function invalidURL() {
+  return new UpdaterError('INVALID_RESPONSE', 'The update URL could not be verified.');
 }
 
-function createRequest(ca, advisory) {
-  return async function requestPublicUpdate(input, { signal, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
-    const url = URL.parse(input);
-    if (!url || url.protocol !== 'https:' || url.username || url.password || url.search || url.hash ||
-        (advisory && url.href !== RELEASE_INFO_URL)) {
-      throw new UpdaterError('INVALID_RESPONSE', 'The update URL could not be verified.');
-    }
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > MAX_TIMEOUT_MS) {
-      throw new RangeError('The update request timeout is out of range.');
-    }
-    const deadline = AbortSignal.timeout(timeoutMs);
-    const operationSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
-    const agent = createAgent(url, operationSignal, signal, ca, advisory);
-    return new Promise((resolve, reject) => {
-      let receivedResponse = false;
-      const fail = (error) => {
-        agent.destroy();
-        reject(transportError(error, operationSignal, signal));
-      };
-      const outgoing = request(url, {
-        method: 'GET',
-        agent,
-        signal: operationSignal,
-        maxHeaderSize: MAX_HEADER_BYTES,
-        headers: advisory
-          ? { Accept: 'application/vnd.github+json', 'User-Agent': 'Draftbound', 'Accept-Encoding': 'identity' }
-          : { Accept: '*/*', 'Accept-Encoding': 'identity' },
-      });
-      // The byte cap bounds headers without letting Node hide trailing fields.
-      outgoing.maxHeadersCount = 0;
-      outgoing.once('error', fail);
-      outgoing.once('upgrade', (_response, socket) => {
-        socket.destroy();
-        fail(new UpdaterError('INVALID_RESPONSE', 'The update server attempted to change protocols.'));
-      });
-      outgoing.once('close', () => {
-        if (!receivedResponse) fail(new UpdaterError('INVALID_RESPONSE', 'The update server closed the connection before responding.'));
-      });
-      outgoing.once('response', (incoming) => {
-        receivedResponse = true;
-        const headers = new Headers();
-        for (const [name, values] of Object.entries(incoming.headersDistinct)) {
-          for (const value of values) headers.append(name, value);
-        }
-        const status = incoming.statusCode;
-        if (status !== 200) {
-          incoming.destroy();
-          agent.destroy();
-          resolve({ status, ok: false, headers, body: null });
-          return;
-        }
-        if (!isIdentityResponse(incoming.headersDistinct)) {
-          incoming.destroy();
-          fail(new UpdaterError('INVALID_RESPONSE', 'The update server returned unsupported response framing.'));
-          return;
-        }
-        incoming.once('close', () => agent.destroy());
-        const stream = Readable.from(completeBody(incoming, operationSignal, signal), { objectMode: false });
-        const body = Readable.toWeb(stream, {
-          strategy: { highWaterMark: STREAM_BUFFER_BYTES, size: (chunk) => chunk.byteLength },
-        });
-        resolve({ status, ok: true, headers, body });
-      });
-      outgoing.end();
+// Only the first GitHub hop may redirect. Its temporary query stays inside this transport.
+function releaseAssetRedirect(locations) {
+  if (locations?.length !== 1) return null;
+  const raw = locations[0];
+  const prefix = 'https://release-assets.githubusercontent.com/github-production-release-asset/1501195931/';
+  if (typeof raw !== 'string' || raw.length > 8192 || !raw.startsWith(prefix) ||
+      !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\?[^\s#\\,]+$/u.test(raw.slice(prefix.length))) return null;
+  const url = URL.parse(raw);
+  return url?.href === raw ? url : null;
+}
+
+function requestBudget({ signal, timeoutMs = DEFAULT_TIMEOUT_MS }) {
+  if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > MAX_TIMEOUT_MS) {
+    throw new RangeError('The update request timeout is out of range.');
+  }
+  const deadline = AbortSignal.timeout(timeoutMs);
+  const operationSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
+  return { signal, operationSignal };
+}
+
+async function requestHop(url, mode, { signal, operationSignal }, send = request, ca) {
+  if (operationSignal.aborted) throw transportError(operationSignal.reason, operationSignal, signal);
+  const agent = createAgent(url, operationSignal, signal, ca, mode !== 'direct');
+  return new Promise((resolve, reject) => {
+    let receivedResponse = false;
+    const fail = (error) => {
+      agent.destroy();
+      reject(transportError(error, operationSignal, signal));
+    };
+    const outgoing = send(url, {
+      method: 'GET',
+      agent,
+      signal: operationSignal,
+      maxHeaderSize: MAX_HEADER_BYTES,
+      headers: mode === 'api'
+        ? { Accept: 'application/vnd.github+json', 'User-Agent': 'Draftbound', 'Accept-Encoding': 'identity' }
+        : { Accept: '*/*', 'Accept-Encoding': 'identity' },
     });
+    // The byte cap bounds headers without letting Node hide trailing fields.
+    outgoing.maxHeadersCount = 0;
+    outgoing.once('error', fail);
+    outgoing.once('upgrade', (_response, socket) => {
+      socket.destroy();
+      fail(new UpdaterError('INVALID_RESPONSE', 'The update server attempted to change protocols.'));
+    });
+    outgoing.once('close', () => {
+      if (!receivedResponse) fail(new UpdaterError('INVALID_RESPONSE', 'The update server closed the connection before responding.'));
+    });
+    outgoing.once('response', (incoming) => {
+      receivedResponse = true;
+      if (mode === 'asset' && incoming.statusCode === 302) {
+        const locations = incoming.headersDistinct.location;
+        incoming.destroy();
+        agent.destroy();
+        const target = releaseAssetRedirect(locations);
+        if (!target) return fail(invalidURL());
+        resolve({ redirect: target });
+        return;
+      }
+      const headers = new Headers();
+      for (const [name, values] of Object.entries(incoming.headersDistinct)) {
+        for (const value of values) headers.append(name, value);
+      }
+      const status = incoming.statusCode;
+      if (status !== 200) {
+        incoming.destroy();
+        agent.destroy();
+        resolve({ status, ok: false, headers: new Headers(), body: null });
+        return;
+      }
+      if (!isIdentityResponse(incoming.headersDistinct)) {
+        incoming.destroy();
+        fail(new UpdaterError('INVALID_RESPONSE', 'The update server returned unsupported response framing.'));
+        return;
+      }
+      incoming.once('close', () => agent.destroy());
+      const stream = Readable.from(completeBody(incoming, operationSignal, signal), { objectMode: false });
+      const body = Readable.toWeb(stream, {
+        strategy: { highWaterMark: STREAM_BUFFER_BYTES, size: (chunk) => chunk.byteLength },
+      });
+      resolve({ status, ok: true, headers, body });
+    });
+    outgoing.end();
+  });
+}
+
+/** Tests may inject an isolated CA. Other signed feeds retain the strict hybrid-only transport. */
+export function createPublicUpdateRequest({ ca } = {}) {
+  return async function requestPublicUpdate(input, options = {}) {
+    const url = URL.parse(input);
+    if (!url || url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) throw invalidURL();
+    return requestHop(url, 'direct', requestBudget(options), request, ca);
   };
 }
 
 export const requestPublicUpdate = createPublicUpdateRequest();
 
-// Only this fixed, anonymous version lookup may negotiate GitHub's conventional TLS suite.
-const requestAdvisory = createRequest(undefined, true);
 export function requestGitHubRelease(signal) {
-  return requestAdvisory(RELEASE_INFO_URL, { signal });
+  return requestHop(new URL(RELEASE_INFO_URL), 'api', requestBudget({ signal }));
 }
+
+// The application supplies only a canonical release and a purpose, never a URL from a response or renderer.
+export function createGitHubAssetRequest(send = request) {
+  return async function requestAsset(version, kind, options = {}) {
+    if (!isCanonicalPublicVersion(version) || (kind !== 'manifest' && kind !== 'installer')) throw invalidURL();
+    const name = kind === 'manifest' ? 'latest.json' : expectedInstallerName(version);
+    const url = new URL('v' + version + '/' + name, GITHUB_RELEASE_BASE);
+    const budget = requestBudget(options);
+    const first = await requestHop(url, 'asset', budget, send);
+    return first.redirect ? requestHop(first.redirect, 'cdn', budget, send) : first;
+  };
+}
+
+export const requestGitHubAsset = createGitHubAssetRequest();

@@ -40,13 +40,23 @@ The script cleans the crate target, builds twice offline and compares the result
 
 ### Public updates
 
-The [packaged configuration](desktop/public-feed.json) contains two empty values. With that exact configuration, desktop builds check the latest published GitHub release once after the library opens. The request sends no project data, account details or installed version. Users can turn it off in **Updates** and still check manually. A missing or invalid configuration disables discovery. Opening the dialog itself makes no request.
+The Windows app uses the [packaged GitHub repository and public key](desktop/public-feed.json). After the library opens, it looks up the latest stable tag and verifies the signed release information. It sends no project data, account details or installed version. Users can turn off startup checks. Opening Updates from the menu stays local. Only **Check for updates** can prepare an installation, and only **Install** starts the installer download.
 
-Only the fixed GitHub version lookup allows X25519 and AES-128-GCM over TLS 1.3 when the preferred suite is unavailable. The app reads the version from the release tag and discards links and assets. Users download the installer from the fixed Releases page. A configured signed feed replaces this lookup entirely. A failed signed check never switches to GitHub. Only an explicit signed check can offer installation.
+The GitHub API supplies a version label. The [transport](desktop/public-update-transport.mjs) builds both asset paths from that version and allows one HTTPS redirect to the repository's directory on the GitHub release CDN. Each connection verifies the certificate and host, requires TLS 1.3 and prefers X25519MLKEM768 with AES-256-GCM. Only these GitHub requests may also use X25519 and AES-128-GCM. A separately configured HTTPS directory still requires the hybrid group and AES-256-GCM without redirects. Two empty settings enable version notices only. Missing or invalid settings disable checks.
 
-For a release, set `feedBaseURL` to an approved HTTPS directory ending in a slash and `publisherSpki` to the publisher's base64 DER public key before packaging. The publisher must keep its private key outside the checkout. The client never asks for it. Verify the origin with the packaged runtime and review the public key independently. The [transport](desktop/public-update-transport.mjs) requires TLS 1.3, X25519MLKEM768 and TLS_AES_256_GCM_SHA384 with certificate and hostname verification. The [manifest](desktop/public-update-metadata.mjs) uses ML-DSA-87 and binds the setup's SHA-384 digest, size, version, expiry and target.
+The [signed manifest](desktop/public-update-metadata.mjs) binds the repository and public key, version, platform, installer name, size, SHA-384 digest and validity period using ML-DSA-87. A missing or invalid manifest cannot authorize a download or installation. An authenticated release manifest is independent of Windows Authenticode.
 
-After checking the build receipt, use `node scripts/generate-public-update-feed.mjs --build-id <id> --key-file <absolute-external-path> --notes-file <release-notes>` to prepare metadata locally. This command does not publish anything. Verify the release on a separate test installation before distribution. Keep the approved origin and public key stable across upgrades. Plan any change of trust separately.
+#### Publishing updates
+
+1. Keep the private key outside the checkout, build inputs, CI and release files. Verify the public key fingerprint independently before packaging. The Windows maintainer can use a protected **.dpapi** file bound to the current Windows user. Keep a separate recovery plan. Changing the trust anchor requires a planned migration.
+2. Build the installer and verify the build receipt. Run the command below with the receipt ID, the absolute path to the external publisher key and a plain-text changelog.
+
+```powershell
+node scripts/generate-public-update-feed.mjs --build-id <id> --key-file <absolute-external-path> --notes-file <release-notes>
+```
+
+3. This creates **latest.json** locally. Attach it and the exact verified **Draftbound-<version>-Setup.exe** to the same draft release as the source companion and checksums. Include latest.json in the checksums. Verify the draft before publishing it as **v<version>**.
+4. Verify the public release and test an upgrade with a separate per-user Windows installation. Refresh the signed manifest or ship a new signed release before the metadata expires, at most 90 days after signing. The first release that includes the public key requires a manual installation for earlier users.
 
 The [source archive inventory](LICENSES/SOURCES.md) describes the language resources. To prepare and then verify the matching companion from the repository root, run
 

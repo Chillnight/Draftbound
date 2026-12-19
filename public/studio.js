@@ -149,8 +149,10 @@ export function createStudio(ctx) {
   notice.setAttribute('role','status');
   const dismiss = button('×','×',dismissStartupNotice,'quiet-button');
   dismiss.setAttribute('aria-label',tr('Hinweis schließen','Dismiss notification'));
-  notice.append(n('span','',availableMessage(startupUpdateResult)),
-   button('Details','Details',updates,'quiet-button'),dismiss);
+  const action = ['signed','github-signed'].includes(startupUpdateResult.source)
+   ? button('Update prüfen','Check for updates',()=>updates(true),'quiet-button')
+   : button('Details','Details',updates,'quiet-button');
+  notice.append(n('span','',availableMessage(startupUpdateResult)),action,dismiss);
   document.body.append(notice);
  }
  async function beginStartupUpdateCheck() {
@@ -532,7 +534,7 @@ export function createStudio(ctx) {
    if(pageView&&spellingOwner===project())ctx.setPageView(pageView.value==='pages');
    setUILanguage(language.value);applyTheme(theme.value);ctx.setModalCancel(undefined);ctx.clearModalDirty();close();if(document.body.classList.contains('library-open'))libraryScreen(true);}catch(e){toast(e.message);}});
  }
- async function updates(){
+ async function updates(checkNow = false){
   if (ctx.modalDirty()) {
    toast(tr('Speichere oder schließe zuerst das offene Formular.', 'Save or close the open form first.'));
    return;
@@ -561,7 +563,7 @@ export function createStudio(ctx) {
   actions.append(install,check,button('Schließen','Close',()=>ctx.closeModal()));
   fallback.append(manual,copy);
   host.append(installed,status,progress,actions,fallback);
-  if (desktop?.setStartupUpdateCheck && ['github','signed'].includes(libraryInfo?.updateSource)) {
+  if (desktop?.setStartupUpdateCheck && ['github','signed','github-signed'].includes(libraryInfo?.updateSource)) {
    const setting = n('div','startup-update-setting');
    const label = n('label');
    const checkbox = n('input');
@@ -570,11 +572,11 @@ export function createStudio(ctx) {
    checkbox.checked = libraryInfo.checkForUpdatesOnStartup === true;
    label.htmlFor = checkbox.id;
    label.append(checkbox,n('span','',tr('Beim Start nach Updates suchen','Check for updates at startup')));
-   const explanation = libraryInfo.updateSource === 'github'
-    ? tr('Draftbound fragt bei GitHub nach der neuesten Version. Es werden keine Projektdaten gesendet. Den Download startest du selbst.',
-        'Draftbound checks GitHub for the latest version without sending any project data. You decide when to download it.')
-    : tr('Draftbound prüft beim Start nur die Version. Den Download startest du selbst.',
-        'Draftbound only checks the version at startup. You decide when to download it.');
+   const explanation = libraryInfo.updateSource === 'signed'
+    ? tr('Draftbound prüft beim Start die signierten Update-Informationen. Das Setup wird erst nach deinem Klick auf „Installieren“ geladen.',
+        'Draftbound checks signed release information on startup. The installer downloads only when you choose Install.')
+    : tr('Draftbound fragt bei GitHub nach der neuesten Version. Es werden keine Projektdaten gesendet. Den Download startest du selbst.',
+        'Draftbound checks GitHub for the latest version without sending any project data. You decide when to download it.');
    const feedback = n('p','update-setting-status');
    feedback.setAttribute('role','status');
    setting.append(label,n('p','helper',explanation),feedback);
@@ -615,7 +617,7 @@ export function createStudio(ctx) {
   function failure(code) {
    switch (code) {
     case 'FEED_NOT_CONFIGURED': return tr('Die Update-Prüfung ist für diese Ausgabe noch nicht eingerichtet.','Update checks are not configured for this edition yet.');
-    case 'NO_RELEASE': return tr('Es ist noch keine Version zum Download verfügbar.','There are no releases to download yet.');
+    case 'NO_RELEASE': return tr('Für diese Version ist kein Direktdownload verfügbar. Du kannst auf GitHub nachsehen.','No in-app download is available for this release. You can check GitHub manually.');
     case 'INVALID_RELEASE': return tr('Das Update konnte nicht sicher bestätigt werden.','The update could not be verified.');
     case 'TARGET_UNAVAILABLE': return tr('Bitte lade das Setup für diese Installation manuell herunter.','Download setup manually for this installation.');
     case 'BUSY': return tr('Ein anderer Vorgang läuft. Versuche es gleich noch einmal.','Another operation is in progress. Try again shortly.');
@@ -699,6 +701,7 @@ export function createStudio(ctx) {
    showActions();
    status.textContent = result?.opened ? tr('Das Setup wurde geöffnet.','Setup has opened.') : failure(result?.code);
   }
+  if (checkNow === true) await checkUpdates();
  }
  function sceneTools(projection){
   const c=projection?.project?.chapters?.[0] ?? chapter();if(!c)return;

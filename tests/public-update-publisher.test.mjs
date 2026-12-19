@@ -8,6 +8,7 @@ import test from 'node:test';
 import { createPublicFeedConfig } from '../desktop/public-update-config.mjs';
 import { parsePublicUpdateEnvelope, verifyPublicUpdateEnvelope } from '../desktop/public-update-metadata.mjs';
 import { runPublicUpdateFeedCli } from '../scripts/generate-public-update-feed.mjs';
+import { protectPublisherKey } from '../scripts/windows-publisher-key.mjs';
 import receiptTools from '../scripts/release-build-receipt.cjs';
 import { BUILD_ID, OTHER_BUILD_ID, validFixture } from './release-build-receipt-fixture.mjs';
 
@@ -28,7 +29,7 @@ setup.writeUInt16LE(0x014c, 132);
 const portable = Buffer.from(setup);
 portable[0x11] = 0xff;
 
-async function publisherFixture(t) {
+async function publisherFixture(t, packagedSettings = JSON.stringify(publicSettings)) {
   const outer = await mkdtemp(path.join(os.tmpdir(), 'draftbound-feed-publisher-'));
   t.after(() => rm(outer, { recursive: true, force: true }));
   const projectRoot = path.join(outer, 'checkout');
@@ -50,7 +51,7 @@ async function publisherFixture(t) {
     writeFile(path.join(projectRoot, 'scripts', 'build-windows.cjs'), 'synthetic wrapper'),
     writeFile(path.join(projectRoot, 'scripts', 'release-build-receipt.cjs'), 'synthetic recorder'),
     writeFile(path.join(projectRoot, 'desktop/public-feed.json'), JSON.stringify(publicSettings)),
-    writeFile(path.join(asarSource, 'desktop/public-feed.json'), JSON.stringify(publicSettings)),
+    writeFile(path.join(asarSource, 'desktop/public-feed.json'), packagedSettings),
     writeFile(path.join(asarSource, 'package.json'), packageJson),
     writeFile(path.join(output, fileName), setup),
     writeFile(path.join(output, portableName), portable),
@@ -76,6 +77,27 @@ async function publisherFixture(t) {
   const args = ['--build-id', BUILD_ID, '--key-file', keyFile, '--notes-file', notesFile, '--valid-days', '15'];
   return { outer, projectRoot, output, receipt, receiptFile, keyFile, notesFile, options, args };
 }
+
+test('publisher rejects duplicate packaged settings even when JSON.parse would select the correct public key', async t => {
+  const duplicate = '{"publisherSpki":"ignored",' + JSON.stringify(publicSettings).slice(1);
+  const { args, options } = await publisherFixture(t, duplicate);
+  await assert.rejects(runPublicUpdateFeedCli(args, options), { code: 'PUBLIC_FEED_PACKAGED_CONFIG_MISMATCH' });
+});
+
+test('Windows publisher signs from a protected key and refuses damaged key material', { skip: process.platform !== 'win32' }, async t => {
+  const { args, options, outer } = await publisherFixture(t);
+  const keyFile = path.join(outer, 'test.dpapi');
+  const protectedKey = protectPublisherKey(privateKey);
+  const keyArgs = [...args];
+  keyArgs[keyArgs.indexOf('--key-file') + 1] = keyFile;
+  await writeFile(keyFile, protectedKey, { flag: 'wx' });
+  const output = await runPublicUpdateFeedCli(keyArgs, options);
+  const envelope = parsePublicUpdateEnvelope(await readFile(output));
+  assert.equal(verifyPublicUpdateEnvelope(envelope, createPublicFeedConfig(publicSettings), now).version, releaseVersion);
+  protectedKey[protectedKey.length - 1] ^= 1;
+  await writeFile(keyFile, protectedKey);
+  await assert.rejects(runPublicUpdateFeedCli(keyArgs, options), { code: 'INVALID_PUBLISHER_KEY' });
+});
 
 test('maintainer CLI writes a consumable envelope for the selected verified build', async t => {
   const { args, options, output } = await publisherFixture(t);

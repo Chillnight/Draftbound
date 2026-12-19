@@ -40,7 +40,9 @@ test('alte Update-Einstellungen können keinen Netzwerk- oder Setup-Aufruf ausl�
 });
 
 test('Versionsdialog bleibt lokal und bietet deutsche und englische Release-Information', () => {
-  const informationDialog = section(studio, ' async function updates(){', ' function sceneTools(');
+  const informationDialog = section(studio, ' async function updates(', ' function sceneTools(');
+  assert.match(informationDialog, /updates\(checkNow = false\)/u);
+  assert.match(informationDialog, /if \(checkNow === true\) await checkUpdates\(\);/u);
   assert.match(informationDialog, /Installierte Version/u);
   assert.match(informationDialog, /Installed version/u);
   assert.match(informationDialog, /Update prüfen/u);
@@ -50,7 +52,7 @@ test('Versionsdialog bleibt lokal und bietet deutsche und englische Release-Info
   assert.match(informationDialog, /navigator\.clipboard\.writeText\(releasesUrl\)/u);
   assert.doesNotMatch(informationDialog, /\bhref\s*=|window\.open|shell\.openExternal|\bfetch\s*\(/u);
 
-  const settings = section(studio, ' async function options(){', ' async function updates(){');
+  const settings = section(studio, ' async function options(){', ' async function updates(');
   assert.match(settings, /desktop\.setUI\(\{uiLanguage:language\.value,theme:theme\.value\}\)/u);
   assert.match(settings, /setUILanguage\(language\.value\)/u);
   assert.doesNotMatch(settings, /updateCheckMode|updateSnoozed|setUpdateMode|Update checks|Update-Prüfung/u);

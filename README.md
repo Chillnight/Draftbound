@@ -22,7 +22,11 @@ The installer includes the German grammar checker. It’s currently unsigned, so
 
 Already using Draftbound? Check the release notes to see if you can upgrade directly from your version. Save your project, make a backup and close the app. Run setup with the same Windows account and confirm the upgrade in your existing folder.
 
-On startup, Draftbound checks GitHub once for a newer version. Your project data stays on your computer. To turn this off, clear **Updates → Check for updates at startup**. You can still select **Check for updates** at any time. Choose **Download manually** to open GitHub Releases. No account is required.
+Draftbound checks GitHub once at startup. Your project data stays on your computer. To turn this off, clear **Updates → Check for updates at startup**.
+
+If you see an update notice, choose **Check for updates**. When **Install** is available, Draftbound downloads and verifies the installer, saves your work, creates backups and closes. Confirm the upgrade in Windows setup. You don’t need a GitHub account.
+
+If you don’t see **Install**, use **Download manually**. Older versions need one manual upgrade to a build that supports signed updates. Portable and all-users installations also use manual downloads.
 
 ## Running from source
 

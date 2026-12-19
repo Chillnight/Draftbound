@@ -1,10 +1,8 @@
 import { validatePublicFeedConfig } from './public-update-config.mjs';
-import { consumePublicResponse, publicCheckFailure } from './public-update-feed.mjs';
-import { isCanonicalPublicVersion } from './public-update-metadata.mjs';
+import { readGitHubVersion, publicCheckFailure } from './public-update-feed.mjs';
 import { requestGitHubRelease } from './public-update-transport.mjs';
-import { compareVersions, UpdaterError } from './updater.mjs';
+import { compareVersions } from './updater.mjs';
 
-const MAX_ADVISORY_BYTES = 256 * 1024;
 const skipped = Object.freeze({ status: 'skipped' });
 const unavailable = code => ({ status: 'unavailable', code });
 
@@ -17,22 +15,7 @@ export function startupCheckEnabled(preferences, readFailed = false) {
 // GitHub can supply a version label, never an installer, offer ID, link or release text.
 export async function checkGitHubVersion(currentVersion, signal, request = requestGitHubRelease) {
   try {
-    const response = await request(signal);
-    const chunks = [];
-    const size = await consumePublicResponse(response, {
-      limit: MAX_ADVISORY_BYTES, onChunk: chunk => chunks.push(chunk),
-    });
-    signal?.throwIfAborted();
-    const bytes = Buffer.concat(chunks, size);
-    const release = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-    const tag = release?.tag_name;
-    if (release?.draft !== false || release.prerelease !== false ||
-        typeof release.published_at !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(release.published_at) ||
-        !Number.isFinite(Date.parse(release.published_at)) ||
-        typeof tag !== 'string' || !tag.startsWith('v') || !isCanonicalPublicVersion(tag.slice(1))) {
-      throw new UpdaterError('INVALID_RELEASE', 'Invalid release information.');
-    }
-    const latestVersion = tag.slice(1);
+    const latestVersion = await readGitHubVersion(signal, request);
     const status = compareVersions(latestVersion, currentVersion) > 0 ? 'available' : 'current';
     return { status, currentVersion, latestVersion, source: 'github', canInstall: false };
   } catch (error) {
@@ -43,14 +26,16 @@ export async function checkGitHubVersion(currentVersion, signal, request = reque
 // Owned by the desktop process. Reopening the library or reloading a document cannot start a second request.
 export function createUpdateChecks({ version, config, packaged, enabled, adapter, updater, request }) {
   const trusted = validatePublicFeedConfig(config);
-  const source = trusted.configured ? 'signed' : trusted.githubAdvisory ? 'github' : 'unavailable';
+  const source = trusted.configured
+    ? (trusted.githubAssets ? 'github-signed' : 'signed')
+    : (trusted.githubAdvisory ? 'github' : 'unavailable');
   let consumed = !packaged || !enabled() || source === 'unavailable';
   let pending;
   let manual;
 
   async function discover(signal) {
     if (source === 'github') return checkGitHubVersion(version, signal, request);
-    if (source !== 'signed') return unavailable(trusted.code);
+    if (!trusted.configured) return unavailable(trusted.code);
     const result = await adapter.fetchUpdateImpl(version, { releaseConfig: trusted, signal });
     if (result.status !== 'available' && result.status !== 'current') return unavailable(result.code);
     return { status: result.status, latestVersion: result.latestVersion, currentVersion: version, source, canInstall: false };

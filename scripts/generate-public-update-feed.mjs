@@ -5,13 +5,14 @@ import { lstat, open, realpath, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { createPublicFeedConfig, loadPublicFeedConfig } from '../desktop/public-update-config.mjs';
+import { parsePublicFeedConfig, loadPublicFeedConfig } from '../desktop/public-update-config.mjs';
 import { PUBLIC_UPDATE_POLICY, signPublicUpdateEnvelope } from '../desktop/public-update-metadata.mjs';
 import { expectedInstallerName, MAX_CHANGELOG_BYTES, MAX_INSTALLER_BYTES } from '../desktop/updater.mjs';
 import releaseVersions from '../release-version.cjs';
 import receiptTools from './release-build-receipt.cjs';
 import { evaluateBuildRunReceipt, receiptFileName } from './release-build-receipt-check.mjs';
 import { inspectPeFile, readArchiveFile } from './release-package-checks.mjs';
+import { openPublisherKey } from './windows-publisher-key.mjs';
 
 const REPO_ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -117,7 +118,7 @@ async function verifyPublicationArtifacts({ root, outputDirectory, version, buil
   if (evaluation.status !== 'passed') throw failure('PUBLIC_FEED_RECEIPT_MISMATCH');
   const archiveConfig = readArchiveFile(asar, asarPath, 'desktop/public-feed.json');
   if (archiveConfig.length > MAX_PACKAGED_CONFIG_BYTES) throw failure('PUBLIC_FEED_PACKAGED_CONFIG_MISMATCH');
-  const packagedConfig = createPublicFeedConfig(JSON.parse(fatalUtf8.decode(archiveConfig)));
+  const packagedConfig = parsePublicFeedConfig(archiveConfig);
   const metadata = JSON.parse(fatalUtf8.decode(readArchiveFile(asar, asarPath, 'package.json')));
   if (!packagedConfig.configured || packagedConfig.id !== config.id || releaseVersions.releaseVersion(metadata) !== version) {
     throw failure('PUBLIC_FEED_PACKAGED_CONFIG_MISMATCH');
@@ -138,6 +139,7 @@ async function externalKeyInput(root, keyFile) {
 async function loadExternalKey({ keyPath, keyInfo }) {
   const bytes = await readLimited(keyPath, MAX_PRIVATE_KEY_BYTES, keyInfo);
   try {
+    if (path.extname(keyPath).toLowerCase() === '.dpapi') return openPublisherKey(bytes);
     const pemPrefix = Buffer.from('-----BEGIN PRIVATE KEY-----');
     return bytes.subarray(0, pemPrefix.length).equals(pemPrefix)
       ? createPrivateKey({ key: bytes, format: 'pem' })

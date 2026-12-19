@@ -10,6 +10,7 @@ export const PUBLIC_UPDATE_POLICY = Object.freeze({
   target: 'win32-x64',
 });
 
+export const GITHUB_RELEASE_BASE = 'https://github.com/Chillnight/Draftbound/releases/download/';
 const publicConfigurations = new WeakSet();
 const DNS_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const PATH_SEGMENT = /^[A-Za-z0-9._~-]+$/;
@@ -69,7 +70,7 @@ export function createPublicFeedConfig(value) {
     }
     const { schemaVersion, product, channel, target } = PUBLIC_UPDATE_POLICY;
     const id = createHash('sha384').update(JSON.stringify([schemaVersion, product, channel, target, feedBaseURL, publisherSpki])).digest('hex');
-    return configuration({ configured: true, feedBaseURL, publisherSpki, publicKey, id });
+    return configuration({ configured: true, githubAssets: feedBaseURL === GITHUB_RELEASE_BASE, feedBaseURL, publisherSpki, publicKey, id });
   } catch {
     return invalidConfiguration();
   }
@@ -78,6 +79,20 @@ export function createPublicFeedConfig(value) {
 /** Reuse only results constructed from local packaged settings or trusted composition. */
 export function validatePublicFeedConfig(value) {
   return publicConfigurations.has(value) ? value : invalidConfiguration();
+}
+
+/** The publisher and the installed application must interpret the exact same bytes. */
+export function parsePublicFeedConfig(bytes) {
+  try {
+    if (bytes.byteLength > 8192) return invalidConfiguration();
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    // Both fields have canonical ASCII values. Reject duplicates before JSON.parse collapses keys.
+    const pair = /^\s*\{\s*"(feedBaseURL|publisherSpki)"\s*:\s*"[^"\\]*"\s*,\s*"(feedBaseURL|publisherSpki)"\s*:\s*"[^"\\]*"\s*\}\s*$/u.exec(text);
+    if (!pair || pair[1] === pair[2]) return invalidConfiguration();
+    return createPublicFeedConfig(JSON.parse(text));
+  } catch {
+    return invalidConfiguration();
+  }
 }
 
 /** Load the packaged settings only. No user-data directory or fallback provider is accepted. */
@@ -89,14 +104,7 @@ export async function loadPublicFeedConfig({ sourceRoot } = {}) {
     if (!info.isFile() || info.isSymbolicLink() || info.size > 8192) return invalidConfiguration();
     const bytes = await readFile(location);
     if (bytes.length !== info.size) return invalidConfiguration();
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-    const config = createPublicFeedConfig(JSON.parse(text));
-    // JSON.parse collapses duplicate keys. Only an unambiguous empty pair opts into GitHub.
-    if (config.githubAdvisory &&
-        !/^\s*\{\s*"(feedBaseURL|publisherSpki)"\s*:\s*""\s*,\s*"(feedBaseURL|publisherSpki)"\s*:\s*""\s*\}\s*$/.test(text)) {
-      return invalidConfiguration();
-    }
-    return config;
+    return parsePublicFeedConfig(bytes);
   } catch (error) {
     return error.code === 'ENOENT' ? notConfigured() : invalidConfiguration();
   }
